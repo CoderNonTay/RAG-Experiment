@@ -1,0 +1,814 @@
+{
+  "inputs": {
+    "llm_metadata_store": "C:\\Users\\phungddd\\Desktop\\Project\\RAG\\storage\\stores\\llm_metadata_store.json",
+    "entity_index": "C:\\Users\\phungddd\\Desktop\\Project\\RAG\\storage\\stores\\entity_index.json",
+    "graph_store": "C:\\Users\\phungddd\\Desktop\\Project\\RAG\\storage\\stores\\graph_store.json"
+  },
+  "summary": {
+    "total_raw_relations": 709,
+    "usable_for_graph_count": 501,
+    "dropped_count": 208,
+    "usable_ratio": 0.706629,
+    "edge_type_counts": {
+      "llm_extracted": 470
+    }
+  },
+  "classification_counts": {
+    "usable_for_graph": 501,
+    "dropped_target_not_found": 173,
+    "dropped_source_not_found": 32,
+    "dropped_blacklisted_entity": 3
+  },
+  "drop_reasons": {
+    "target endpoint not found": 173,
+    "source endpoint not found": 32,
+    "target endpoint was filtered": 1,
+    "generic endpoint is blacklisted": 1,
+    "source endpoint was filtered": 1
+  },
+  "dropped_relation_examples": [
+    {
+      "chunk_id": "adaptive_rag_c005",
+      "position": 1,
+      "source": "Adaptive Retrieval-Augmented Generation (Adaptive-RAG)",
+      "relation": "improves",
+      "target": "overall efficiency and accuracy",
+      "classification": "valid_relation",
+      "status": "dropped_target_not_found",
+      "reason": "target endpoint not found",
+      "raw": {
+        "source": "Adaptive Retrieval-Augmented Generation (Adaptive-RAG)",
+        "relation": "improves",
+        "target": "overall efficiency and accuracy",
+        "evidence": "thus significantly enhancing the overall efficiency and accuracy."
+      }
+    },
+    {
+      "chunk_id": "adaptive_rag_c007",
+      "position": 3,
+      "source": "reader",
+      "relation": "addresses",
+      "target": "hallucination problem",
+      "classification": "valid_relation",
+      "status": "dropped_target_not_found",
+      "reason": "target endpoint not found",
+      "raw": {
+        "source": "reader",
+        "relation": "addresses",
+        "target": "hallucination problem",
+        "evidence": "mitigating the hallucination problem from LLMs through strengthened reasoning abilities of the reader"
+      }
+    },
+    {
+      "chunk_id": "adaptive_rag_c009",
+      "position": 0,
+      "source": "Mallen et al. 2023",
+      "relation": "other",
+      "target": "query complexity based on entity frequency",
+      "classification": "valid_relation",
+      "status": "dropped_target_not_found",
+      "reason": "target endpoint not found",
+      "raw": {
+        "source": "Mallen et al. 2023",
+        "relation": "proposes",
+        "target": "query complexity based on entity frequency",
+        "evidence": "decide the query’s complexity level based on the frequency of its entities"
+      }
+    },
+    {
+      "chunk_id": "adaptive_rag_c009",
+      "position": 1,
+      "source": "Qi et al. 2021",
+      "relation": "other",
+      "target": "fixed operations for queries",
+      "classification": "valid_relation",
+      "status": "dropped_source_not_found",
+      "reason": "source endpoint not found",
+      "raw": {
+        "source": "Qi et al. 2021",
+        "relation": "proposes",
+        "target": "fixed operations for queries",
+        "evidence": "performs a fixed set of operations (retrieving, reading, and reranking)"
+      }
+    },
+    {
+      "chunk_id": "adaptive_rag_c009",
+      "position": 2,
+      "source": "Asai et al. 2024",
+      "relation": "other",
+      "target": "dynamic retrieval and generation",
+      "classification": "valid_relation",
+      "status": "dropped_target_not_found",
+      "reason": "target endpoint not found",
+      "raw": {
+        "source": "Asai et al. 2024",
+        "relation": "suggests",
+        "target": "dynamic retrieval and generation",
+        "evidence": "training a sophisticated model to dynamically retrieve, critique, and generate the text"
+      }
+    },
+    {
+      "chunk_id": "adaptive_rag_c012",
+      "position": 3,
+      "source": "LLM",
+      "relation": "improves",
+      "target": "concurrency",
+      "classification": "valid_relation",
+      "status": "dropped_target_not_found",
+      "reason": "target endpoint not found",
+      "raw": {
+        "source": "LLM",
+        "relation": "improves",
+        "target": "concurrency",
+        "evidence": "which can subsequently improve the accuracy and concurrency of LLMs for QA."
+      }
+    },
+    {
+      "chunk_id": "adaptive_rag_c015",
+      "position": 0,
+      "source": "Classifier",
+      "relation": "generates",
+      "target": "o",
+      "classification": "valid_relation",
+      "status": "dropped_target_not_found",
+      "reason": "target endpoint not found",
+      "raw": {
+        "source": "Classifier",
+        "relation": "generates",
+        "target": "o",
+        "evidence": "the goal is to return the appropriate complexity level of the given query"
+      }
+    },
+    {
+      "chunk_id": "adaptive_rag_c018",
+      "position": 0,
+      "source": "SQuAD v1.1",
+      "relation": "contains",
+      "target": "queries",
+      "classification": "valid_relation",
+      "status": "dropped_target_not_found",
+      "reason": "target endpoint not found",
+      "raw": {
+        "source": "SQuAD v1.1",
+        "relation": "contains",
+        "target": "queries",
+        "evidence": "which consist of queries and their associated documents containing answers"
+      }
+    },
+    {
+      "chunk_id": "adaptive_rag_c018",
+      "position": 1,
+      "source": "Natural Questions",
+      "relation": "contains",
+      "target": "queries",
+      "classification": "valid_relation",
+      "status": "dropped_target_not_found",
+      "reason": "target endpoint not found",
+      "raw": {
+        "source": "Natural Questions",
+        "relation": "contains",
+        "target": "queries",
+        "evidence": "which consist of queries and their associated documents containing answers"
+      }
+    },
+    {
+      "chunk_id": "adaptive_rag_c018",
+      "position": 2,
+      "source": "TriviaQA",
+      "relation": "contains",
+      "target": "queries",
+      "classification": "valid_relation",
+      "status": "dropped_target_not_found",
+      "reason": "target endpoint not found",
+      "raw": {
+        "source": "TriviaQA",
+        "relation": "contains",
+        "target": "queries",
+        "evidence": "which consist of queries and their associated documents containing answers"
+      }
+    },
+    {
+      "chunk_id": "adaptive_rag_c018",
+      "position": 3,
+      "source": "MuSiQue",
+      "relation": "contains",
+      "target": "queries",
+      "classification": "valid_relation",
+      "status": "dropped_target_not_found",
+      "reason": "target endpoint not found",
+      "raw": {
+        "source": "MuSiQue",
+        "relation": "contains",
+        "target": "queries",
+        "evidence": "which require sequential reasoning over multiple documents"
+      }
+    },
+    {
+      "chunk_id": "adaptive_rag_c018",
+      "position": 4,
+      "source": "HotpotQA",
+      "relation": "contains",
+      "target": "queries",
+      "classification": "valid_relation",
+      "status": "dropped_target_not_found",
+      "reason": "target endpoint not found",
+      "raw": {
+        "source": "HotpotQA",
+        "relation": "contains",
+        "target": "queries",
+        "evidence": "which require sequential reasoning over multiple documents"
+      }
+    },
+    {
+      "chunk_id": "adaptive_rag_c018",
+      "position": 5,
+      "source": "2WikiMultiHopQA",
+      "relation": "contains",
+      "target": "queries",
+      "classification": "valid_relation",
+      "status": "dropped_target_not_found",
+      "reason": "target endpoint not found",
+      "raw": {
+        "source": "2WikiMultiHopQA",
+        "relation": "contains",
+        "target": "queries",
+        "evidence": "which require sequential reasoning over multiple documents"
+      }
+    },
+    {
+      "chunk_id": "adaptive_rag_c019",
+      "position": 0,
+      "source": "Adaptive-RAG",
+      "relation": "compares_with",
+      "target": "retrieval-augmented LLM strategies",
+      "classification": "valid_relation",
+      "status": "dropped_target_not_found",
+      "reason": "target endpoint not found",
+      "raw": {
+        "source": "Adaptive-RAG",
+        "relation": "compared with",
+        "target": "retrieval-augmented LLM strategies",
+        "evidence": "We compare our Adaptive-RAG against relevant models"
+      }
+    },
+    {
+      "chunk_id": "adaptive_rag_c019",
+      "position": 1,
+      "source": "Adaptive-RAG",
+      "relation": "other",
+      "target": "Adaptive approach",
+      "classification": "valid_relation",
+      "status": "dropped_target_not_found",
+      "reason": "target endpoint not found",
+      "raw": {
+        "source": "Adaptive-RAG",
+        "relation": "is categorized as",
+        "target": "Adaptive approach",
+        "evidence": "our 5) Adaptive-RAG, which can adaptively perform retrieval based on the question complexity"
+      }
+    },
+    {
+      "chunk_id": "adaptive_rag_c019",
+      "position": 2,
+      "source": "Simple approaches",
+      "relation": "other",
+      "target": "No Retrieval and Single-step Approach",
+      "classification": "valid_relation",
+      "status": "dropped_source_not_found",
+      "reason": "source endpoint not found",
+      "raw": {
+        "source": "Simple approaches",
+        "relation": "include",
+        "target": "No Retrieval and Single-step Approach",
+        "evidence": "Simple approaches include the 1) No Retrieval and 2) Single-step Approach -based methods"
+      }
+    },
+    {
+      "chunk_id": "adaptive_rag_c019",
+      "position": 3,
+      "source": "Adaptive approaches",
+      "relation": "other",
+      "target": "Adaptive Retrieval Mallen et al. (2023) and Self-RAG Asai et al. (2024)",
+      "classification": "valid_relation",
+      "status": "dropped_source_not_found",
+      "reason": "source endpoint not found",
+      "raw": {
+        "source": "Adaptive approaches",
+        "relation": "include",
+        "target": "Adaptive Retrieval Mallen et al. (2023) and Self-RAG Asai et al. (2024)",
+        "evidence": "Adaptive approaches include the 3) Adaptive Retrieval Mallen et al. (2023), 4) Self-RAG Asai et al. (2024)"
+      }
+    },
+    {
+      "chunk_id": "adaptive_rag_c019",
+      "position": 4,
+      "source": "Complex approaches",
+      "relation": "other",
+      "target": "Multi-step Approach",
+      "classification": "valid_relation",
+      "status": "dropped_source_not_found",
+      "reason": "source endpoint not found",
+      "raw": {
+        "source": "Complex approaches",
+        "relation": "include",
+        "target": "Multi-step Approach",
+        "evidence": "For the 6) Multi-step Approach, we use the most sophisticated state-of-the-art method"
+      }
+    },
+    {
+      "chunk_id": "adaptive_rag_c020",
+      "position": 0,
+      "source": "F1",
+      "relation": "measures",
+      "target": "effectiveness",
+      "classification": "valid_relation",
+      "status": "dropped_target_not_found",
+      "reason": "target endpoint not found",
+      "raw": {
+        "source": "F1",
+        "relation": "measures",
+        "target": "effectiveness",
+        "evidence": "F1 measures the number of overlapping words between the predicted answer and the ground truth."
+      }
+    },
+    {
+      "chunk_id": "adaptive_rag_c020",
+      "position": 1,
+      "source": "EM",
+      "relation": "measures",
+      "target": "effectiveness",
+      "classification": "valid_relation",
+      "status": "dropped_target_not_found",
+      "reason": "target endpoint not found",
+      "raw": {
+        "source": "EM",
+        "relation": "measures",
+        "target": "effectiveness",
+        "evidence": "EM measures whether they are the same."
+      }
+    },
+    {
+      "chunk_id": "adaptive_rag_c020",
+      "position": 2,
+      "source": "Accuracy",
+      "relation": "measures",
+      "target": "effectiveness",
+      "classification": "valid_relation",
+      "status": "dropped_target_not_found",
+      "reason": "target endpoint not found",
+      "raw": {
+        "source": "Accuracy",
+        "relation": "measures",
+        "target": "effectiveness",
+        "evidence": "Acc measures whether the predicted answer contains the ground-truth answer."
+      }
+    },
+    {
+      "chunk_id": "adaptive_rag_c020",
+      "position": 3,
+      "source": "retrieval-and-generate steps",
+      "relation": "measures",
+      "target": "efficiency",
+      "classification": "valid_relation",
+      "status": "dropped_target_not_found",
+      "reason": "target endpoint not found",
+      "raw": {
+        "source": "retrieval-and-generate steps",
+        "relation": "measures",
+        "target": "efficiency",
+        "evidence": "we measure the number of retrieval-and-generate steps."
+      }
+    },
+    {
+      "chunk_id": "adaptive_rag_c020",
+      "position": 4,
+      "source": "average time",
+      "relation": "measures",
+      "target": "efficiency",
+      "classification": "valid_relation",
+      "status": "dropped_target_not_found",
+      "reason": "target endpoint not found",
+      "raw": {
+        "source": "average time",
+        "relation": "measures",
+        "target": "efficiency",
+        "evidence": "we measure the average time for answering each query relative to the one-step approach."
+      }
+    },
+    {
+      "chunk_id": "adaptive_rag_c021",
+      "position": 1,
+      "source": "Adaptive-RAG",
+      "relation": "other",
+      "target": "FLAN-T5 series models",
+      "classification": "valid_relation",
+      "status": "dropped_target_not_found",
+      "reason": "target endpoint not found",
+      "raw": {
+        "source": "Adaptive-RAG",
+        "relation": "generates answers using",
+        "target": "FLAN-T5 series models",
+        "evidence": "we use the FLAN-T5 series models"
+      }
+    },
+    {
+      "chunk_id": "adaptive_rag_c021",
+      "position": 3,
+      "source": "query-complexity classifier",
+      "relation": "uses",
+      "target": "T5-Large model",
+      "classification": "valid_relation",
+      "status": "dropped_target_not_found",
+      "reason": "target endpoint not found",
+      "raw": {
+        "source": "query-complexity classifier",
+        "relation": "is trained using",
+        "target": "T5-Large model",
+        "evidence": "we use and train the T5-Large model"
+      }
+    },
+    {
+      "chunk_id": "adaptive_rag_c023",
+      "position": 2,
+      "source": "Adaptive-RAG",
+      "relation": "compares_with",
+      "target": "multi-step strategy",
+      "classification": "valid_relation",
+      "status": "dropped_target_not_found",
+      "reason": "target endpoint not found",
+      "raw": {
+        "source": "Adaptive-RAG",
+        "relation": "compares_with",
+        "target": "multi-step strategy",
+        "evidence": "our proposed adaptive strategy is significantly more efficient across all model sizes compared to the complex multi-step strategy"
+      }
+    },
+    {
+      "chunk_id": "adaptive_rag_c024",
+      "position": 0,
+      "source": "Adaptive-RAG",
+      "relation": "improves",
+      "target": "QA performance",
+      "classification": "valid_relation",
+      "status": "dropped_target_not_found",
+      "reason": "target endpoint not found",
+      "raw": {
+        "source": "Adaptive-RAG",
+        "relation": "improves",
+        "target": "QA performance",
+        "evidence": "the classification accuracy of our Adaptive-RAG is better than those of the other adaptive retrieval baselines, which leads to overall QA performance improvements."
+      }
+    },
+    {
+      "chunk_id": "adaptive_rag_c024",
+      "position": 2,
+      "source": "query-complexity classifier",
+      "relation": "contains",
+      "target": "misclassification trends",
+      "classification": "valid_relation",
+      "status": "dropped_target_not_found",
+      "reason": "target endpoint not found",
+      "raw": {
+        "source": "query-complexity classifier",
+        "relation": "contains",
+        "target": "misclassification trends",
+        "evidence": "the confusion matrix reveals some notable trends."
+      }
+    },
+    {
+      "chunk_id": "adaptive_rag_c025",
+      "position": 1,
+      "source": "training strategy",
+      "relation": "uses",
+      "target": "silver data",
+      "classification": "valid_relation",
+      "status": "dropped_source_not_found",
+      "reason": "source endpoint not found",
+      "raw": {
+        "source": "training strategy",
+        "relation": "uses",
+        "target": "silver data",
+        "evidence": "training strategy relying solely on the data derived from inductive bias"
+      }
+    },
+    {
+      "chunk_id": "adaptive_rag_c025",
+      "position": 2,
+      "source": "training strategy",
+      "relation": "uses",
+      "target": "inductive bias",
+      "classification": "valid_relation",
+      "status": "dropped_source_not_found",
+      "reason": "source endpoint not found",
+      "raw": {
+        "source": "training strategy",
+        "relation": "uses",
+        "target": "inductive bias",
+        "evidence": "training strategy relying solely on the data derived from inductive bias"
+      }
+    }
+  ],
+  "usable_relation_examples": [
+    {
+      "chunk_id": "adaptive_rag_c001",
+      "position": 0,
+      "source": "Adaptive-RAG",
+      "relation": "improves",
+      "target": "retrieval-augmented LLMs",
+      "classification": "valid_relation",
+      "canonical_source": "Adaptive-RAG",
+      "canonical_target": "retrieval-augmented LLMs"
+    },
+    {
+      "chunk_id": "adaptive_rag_c001",
+      "position": 1,
+      "source": "classifier",
+      "relation": "evaluates",
+      "target": "query complexity",
+      "classification": "valid_relation",
+      "canonical_source": "classifier",
+      "canonical_target": "query complexity"
+    },
+    {
+      "chunk_id": "adaptive_rag_c001",
+      "position": 2,
+      "source": "Adaptive-RAG",
+      "relation": "measures",
+      "target": "QA",
+      "classification": "valid_relation",
+      "canonical_source": "Adaptive-RAG",
+      "canonical_target": "QA"
+    },
+    {
+      "chunk_id": "adaptive_rag_c002",
+      "position": 0,
+      "source": "retrieval-augmented LLMs",
+      "relation": "addresses",
+      "target": "Large Language Models",
+      "classification": "valid_relation",
+      "canonical_source": "retrieval-augmented LLMs",
+      "canonical_target": "Large Language Models"
+    },
+    {
+      "chunk_id": "adaptive_rag_c002",
+      "position": 1,
+      "source": "retrieval-augmented LLMs",
+      "relation": "contains",
+      "target": "knowledge base",
+      "classification": "valid_relation",
+      "canonical_source": "retrieval-augmented LLMs",
+      "canonical_target": "knowledge base"
+    },
+    {
+      "chunk_id": "adaptive_rag_c003",
+      "position": 0,
+      "source": "retrieval-augmented LLMs",
+      "relation": "addresses",
+      "target": "QA tasks",
+      "classification": "valid_relation",
+      "canonical_source": "retrieval-augmented LLMs",
+      "canonical_target": "QA tasks"
+    },
+    {
+      "chunk_id": "adaptive_rag_c003",
+      "position": 1,
+      "source": "single-hop queries",
+      "relation": "compares_with",
+      "target": "multi-step reasoning",
+      "classification": "valid_relation",
+      "canonical_source": "single-hop queries",
+      "canonical_target": "multi-step reasoning"
+    },
+    {
+      "chunk_id": "adaptive_rag_c004",
+      "position": 0,
+      "source": "adaptive QA system",
+      "relation": "addresses",
+      "target": "query complexity",
+      "classification": "valid_relation",
+      "canonical_source": "adaptive QA system",
+      "canonical_target": "query complexity"
+    },
+    {
+      "chunk_id": "adaptive_rag_c004",
+      "position": 1,
+      "source": "multi-step QA",
+      "relation": "compares_with",
+      "target": "single-step retrieval",
+      "classification": "valid_relation",
+      "canonical_source": "multi-step QA",
+      "canonical_target": "single-step retrieval"
+    },
+    {
+      "chunk_id": "adaptive_rag_c004",
+      "position": 2,
+      "source": "retrieval-augmented LLMs",
+      "relation": "improves",
+      "target": "adaptive QA system",
+      "classification": "valid_relation",
+      "canonical_source": "retrieval-augmented LLMs",
+      "canonical_target": "adaptive QA system"
+    },
+    {
+      "chunk_id": "adaptive_rag_c005",
+      "position": 0,
+      "source": "classifier",
+      "relation": "generates",
+      "target": "training datasets",
+      "classification": "valid_relation",
+      "canonical_source": "classifier",
+      "canonical_target": "training datasets"
+    },
+    {
+      "chunk_id": "adaptive_rag_c006",
+      "position": 0,
+      "source": "Adaptive-RAG",
+      "relation": "improves",
+      "target": "GPT-3.5",
+      "classification": "valid_relation",
+      "canonical_source": "Adaptive-RAG",
+      "canonical_target": "GPT-3.5"
+    },
+    {
+      "chunk_id": "adaptive_rag_c006",
+      "position": 1,
+      "source": "Adaptive-RAG",
+      "relation": "improves",
+      "target": "FLAN-T5",
+      "classification": "valid_relation",
+      "canonical_source": "Adaptive-RAG",
+      "canonical_target": "FLAN-T5"
+    },
+    {
+      "chunk_id": "adaptive_rag_c007",
+      "position": 0,
+      "source": "Open-domain QA",
+      "relation": "contains",
+      "target": "retriever",
+      "classification": "valid_relation",
+      "canonical_source": "Open-domain QA",
+      "canonical_target": "Retriever"
+    },
+    {
+      "chunk_id": "adaptive_rag_c007",
+      "position": 1,
+      "source": "Open-domain QA",
+      "relation": "contains",
+      "target": "reader",
+      "classification": "valid_relation",
+      "canonical_source": "Open-domain QA",
+      "canonical_target": "reader"
+    },
+    {
+      "chunk_id": "adaptive_rag_c007",
+      "position": 2,
+      "source": "LLMs",
+      "relation": "improves",
+      "target": "Open-domain QA",
+      "classification": "valid_relation",
+      "canonical_source": "LLMs",
+      "canonical_target": "Open-domain QA"
+    },
+    {
+      "chunk_id": "adaptive_rag_c008",
+      "position": 0,
+      "source": "multi-hop QA",
+      "relation": "addresses",
+      "target": "Open-domain QA",
+      "classification": "valid_relation",
+      "canonical_source": "multi-hop QA",
+      "canonical_target": "Open-domain QA"
+    },
+    {
+      "chunk_id": "adaptive_rag_c008",
+      "position": 1,
+      "source": "Chain-of-Thought reasoning",
+      "relation": "improves",
+      "target": "retrieval module",
+      "classification": "valid_relation",
+      "canonical_source": "Chain-of-Thought reasoning",
+      "canonical_target": "retrieval module"
+    },
+    {
+      "chunk_id": "adaptive_rag_c008",
+      "position": 2,
+      "source": "LLMs",
+      "relation": "uses",
+      "target": "retrieval module",
+      "classification": "valid_relation",
+      "canonical_source": "LLMs",
+      "canonical_target": "retrieval module"
+    },
+    {
+      "chunk_id": "adaptive_rag_c011",
+      "position": 0,
+      "source": "LLM",
+      "relation": "generates",
+      "target": "QA",
+      "classification": "valid_relation",
+      "canonical_source": "LLM",
+      "canonical_target": "QA"
+    },
+    {
+      "chunk_id": "adaptive_rag_c012",
+      "position": 0,
+      "source": "Retriever",
+      "relation": "generates",
+      "target": "documents",
+      "classification": "valid_relation",
+      "canonical_source": "Retriever",
+      "canonical_target": "documents"
+    },
+    {
+      "chunk_id": "adaptive_rag_c012",
+      "position": 1,
+      "source": "documents",
+      "relation": "contains",
+      "target": "external knowledge",
+      "classification": "valid_relation",
+      "canonical_source": "documents",
+      "canonical_target": "external knowledge"
+    },
+    {
+      "chunk_id": "adaptive_rag_c012",
+      "position": 2,
+      "source": "LLM",
+      "relation": "improves",
+      "target": "accuracy",
+      "classification": "valid_relation",
+      "canonical_source": "LLM",
+      "canonical_target": "Accuracy"
+    },
+    {
+      "chunk_id": "adaptive_rag_c013",
+      "position": 0,
+      "source": "LLM",
+      "relation": "uses",
+      "target": "Retriever",
+      "classification": "valid_relation",
+      "canonical_source": "LLM",
+      "canonical_target": "Retriever"
+    },
+    {
+      "chunk_id": "adaptive_rag_c013",
+      "position": 1,
+      "source": "Retriever",
+      "relation": "retrieves",
+      "target": "documents",
+      "classification": "valid_relation",
+      "canonical_source": "Retriever",
+      "canonical_target": "documents"
+    },
+    {
+      "chunk_id": "adaptive_rag_c013",
+      "position": 2,
+      "source": "LLM",
+      "relation": "generates",
+      "target": "context",
+      "classification": "valid_relation",
+      "canonical_source": "LLM",
+      "canonical_target": "context"
+    },
+    {
+      "chunk_id": "adaptive_rag_c013",
+      "position": 3,
+      "source": "LLM",
+      "relation": "addresses",
+      "target": "query",
+      "classification": "valid_relation",
+      "canonical_source": "LLM",
+      "canonical_target": "query"
+    },
+    {
+      "chunk_id": "adaptive_rag_c014",
+      "position": 0,
+      "source": "Adaptive-RAG",
+      "relation": "builds",
+      "target": "LLM",
+      "classification": "valid_relation",
+      "canonical_source": "Adaptive-RAG",
+      "canonical_target": "LLM"
+    },
+    {
+      "chunk_id": "adaptive_rag_c014",
+      "position": 1,
+      "source": "Adaptive-RAG",
+      "relation": "builds",
+      "target": "Retriever",
+      "classification": "valid_relation",
+      "canonical_source": "Adaptive-RAG",
+      "canonical_target": "Retriever"
+    },
+    {
+      "chunk_id": "adaptive_rag_c015",
+      "position": 1,
+      "source": "LLM",
+      "relation": "addresses",
+      "target": "query complexity",
+      "classification": "valid_relation",
+      "canonical_source": "LLM",
+      "canonical_target": "query complexity"
+    }
+  ],
+  "conclusion": "The graph contains usable semantic relations and they are represented as llm_extracted edges."
+}

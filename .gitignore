@@ -1,0 +1,36 @@
+# Environment Variables
+.env
+
+# Python Cache & Bytecode
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Virtual Environments
+.venv/
+venv/
+env/
+ENV/
+
+# Streamlit Configurations
+.streamlit/secrets.toml
+
+# IDE & Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local Logs & Traces
+*.log
+storage/traces/*.jsonl
+
+# Excluded Project Files
+tests/
+PLAN_Mini_RAG_Lab.md
+CODE_WALKTHROUGH.md
+
+

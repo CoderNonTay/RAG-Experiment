@@ -1,0 +1,32 @@
+{
+  "exclude_entity_types": [
+    "author",
+    "authors",
+    "citation",
+    "reference",
+    "person"
+  ],
+  "exclude_citation_like_names": true,
+  "include_cooccurrence_edges": false,
+  "exclude_entity_names": [
+    "method",
+    "methods",
+    "system",
+    "systems",
+    "approach",
+    "approaches",
+    "model",
+    "models",
+    "data",
+    "paper",
+    "result",
+    "results",
+    "experiment",
+    "experiments",
+    "task",
+    "performance",
+    "section",
+    "table",
+    "figure"
+  ]
+}

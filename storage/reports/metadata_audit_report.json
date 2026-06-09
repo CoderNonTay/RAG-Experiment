@@ -1,0 +1,298 @@
+{
+  "inputs": {
+    "chunk_store": "C:\\Users\\phungddd\\Desktop\\Project\\RAG\\storage\\stores\\chunk_store.json",
+    "llm_metadata_store": "C:\\Users\\phungddd\\Desktop\\Project\\RAG\\storage\\stores\\llm_metadata_store.json",
+    "entity_index": "C:\\Users\\phungddd\\Desktop\\Project\\RAG\\storage\\stores\\entity_index.json",
+    "graph_store": "C:\\Users\\phungddd\\Desktop\\Project\\RAG\\storage\\stores\\graph_store.json"
+  },
+  "summary": {
+    "num_chunks": 238,
+    "num_metadata_records": 238,
+    "num_missing_metadata_chunks": 0,
+    "num_orphan_metadata_records": 0,
+    "chunks_with_summary": 238,
+    "chunks_with_main_topic": 238,
+    "chunks_with_keywords": 238,
+    "chunks_with_entities": 236,
+    "chunks_with_relations": 232,
+    "relation_chunk_ratio": 0.97479,
+    "total_extracted_entities": 1028,
+    "total_raw_relations": 709,
+    "average_entities_per_chunk": 4.319328,
+    "average_relations_per_chunk": 2.978992,
+    "entity_index_records": 664,
+    "graph_edge_type_counts": {
+      "llm_extracted": 470
+    }
+  },
+  "relation_format_counts": {
+    "valid_relation_count": 709,
+    "alternate_format_relation_count": 0,
+    "invalid_relation_count": 0,
+    "malformed_relation_count": 0,
+    "empty_relation_chunk_count": 6
+  },
+  "missing_metadata_chunk_ids": [],
+  "orphan_metadata_chunk_ids": [],
+  "top_entities": [
+    {
+      "name": "RAG",
+      "frequency": 48
+    },
+    {
+      "name": "LightRAG",
+      "frequency": 25
+    },
+    {
+      "name": "GraphRAG",
+      "frequency": 22
+    },
+    {
+      "name": "LLM",
+      "frequency": 18
+    },
+    {
+      "name": "LLMs",
+      "frequency": 15
+    },
+    {
+      "name": "RAPTOR",
+      "frequency": 13
+    },
+    {
+      "name": "Adaptive-RAG",
+      "frequency": 12
+    },
+    {
+      "name": "Self-RAG",
+      "frequency": 12
+    },
+    {
+      "name": "ChatGPT",
+      "frequency": 12
+    },
+    {
+      "name": "BART",
+      "frequency": 12
+    },
+    {
+      "name": "Naive RAG",
+      "frequency": 10
+    },
+    {
+      "name": "GPT-4",
+      "frequency": 9
+    },
+    {
+      "name": "retriever",
+      "frequency": 8
+    },
+    {
+      "name": "retrieval-augmented generation",
+      "frequency": 8
+    },
+    {
+      "name": "DPR",
+      "frequency": 7
+    },
+    {
+      "name": "Knowledge Graph",
+      "frequency": 7
+    },
+    {
+      "name": "RAGAS",
+      "frequency": 7
+    },
+    {
+      "name": "RAG-Sequence",
+      "frequency": 7
+    },
+    {
+      "name": "retrieval-augmented LLMs",
+      "frequency": 6
+    },
+    {
+      "name": "Large Language Models",
+      "frequency": 6
+    },
+    {
+      "name": "CRAG",
+      "frequency": 6
+    },
+    {
+      "name": "T5",
+      "frequency": 6
+    },
+    {
+      "name": "Advanced RAG",
+      "frequency": 6
+    },
+    {
+      "name": "Modular RAG",
+      "frequency": 6
+    },
+    {
+      "name": "vector RAG",
+      "frequency": 6
+    },
+    {
+      "name": "RAG-Token",
+      "frequency": 6
+    },
+    {
+      "name": "NarrativeQA",
+      "frequency": 6
+    },
+    {
+      "name": "classifier",
+      "frequency": 5
+    },
+    {
+      "name": "datasets",
+      "frequency": 5
+    },
+    {
+      "name": "Natural Questions",
+      "frequency": 5
+    }
+  ],
+  "top_relation_predicates": [
+    {
+      "relation": "uses",
+      "frequency": 110
+    },
+    {
+      "relation": "improves",
+      "frequency": 108
+    },
+    {
+      "relation": "contains",
+      "frequency": 105
+    },
+    {
+      "relation": "evaluates",
+      "frequency": 85
+    },
+    {
+      "relation": "other",
+      "frequency": 78
+    },
+    {
+      "relation": "addresses",
+      "frequency": 60
+    },
+    {
+      "relation": "compares_with",
+      "frequency": 55
+    },
+    {
+      "relation": "generates",
+      "frequency": 30
+    },
+    {
+      "relation": "builds",
+      "frequency": 24
+    },
+    {
+      "relation": "measures",
+      "frequency": 23
+    },
+    {
+      "relation": "depends_on",
+      "frequency": 20
+    },
+    {
+      "relation": "extracts",
+      "frequency": 5
+    },
+    {
+      "relation": "retrieves",
+      "frequency": 4
+    },
+    {
+      "relation": "routes_to",
+      "frequency": 1
+    },
+    {
+      "relation": "clusters",
+      "frequency": 1
+    }
+  ],
+  "entity_rich_chunks_without_relations": [
+    {
+      "chunk_id": "gao_survey_rag_c014",
+      "doc_id": "gao_survey_rag",
+      "section_title": "III Retrieval",
+      "entity_count": 5,
+      "entities": [
+        "RAG",
+        "embedding model",
+        "retrieval source",
+        "retrieval granularity",
+        "pre-processing"
+      ]
+    },
+    {
+      "chunk_id": "adaptive_rag_c017",
+      "doc_id": "adaptive_rag",
+      "section_title": "4 Experimental Setups",
+      "entity_count": 4,
+      "entities": [
+        "datasets",
+        "models",
+        "metrics",
+        "implementation details"
+      ]
+    },
+    {
+      "chunk_id": "gao_survey_rag_c034",
+      "doc_id": "gao_survey_rag",
+      "section_title": "VI Task and Evaluation",
+      "entity_count": 4,
+      "entities": [
+        "RAG",
+        "LLMs",
+        "datasets",
+        "downstream tasks"
+      ]
+    },
+    {
+      "chunk_id": "adaptive_rag_c010",
+      "doc_id": "adaptive_rag",
+      "section_title": "3 Method",
+      "entity_count": 3,
+      "entities": [
+        "retrieval-augmented LLMs",
+        "query complexity",
+        "retrieval strategies"
+      ]
+    },
+    {
+      "chunk_id": "gao_survey_rag_c025",
+      "doc_id": "gao_survey_rag",
+      "section_title": "IV Generation",
+      "entity_count": 2,
+      "entities": [
+        "LLM",
+        "retrieved content"
+      ]
+    },
+    {
+      "chunk_id": "gao_survey_rag_c040",
+      "doc_id": "gao_survey_rag",
+      "section_title": "VII Discussion and Future Prospects",
+      "entity_count": 1,
+      "entities": [
+        "RAG"
+      ]
+    }
+  ],
+  "abnormal_relation_examples": [],
+  "invalid_relation_examples": [],
+  "assessment": {
+    "metadata_sufficient_for_graph": true,
+    "relation_extraction_active": true,
+    "warnings": [],
+    "conclusion": "Metadata is sufficiently populated for semantic graph construction."
+  }
+}

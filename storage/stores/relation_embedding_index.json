@@ -1,0 +1,4619 @@
+[
+  {
+    "row": 0,
+    "relation_id": "edge_0001",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "compares_with",
+    "target_id": "ent_009",
+    "target": "BART"
+  },
+  {
+    "row": 1,
+    "relation_id": "edge_0002",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "compares_with",
+    "target_id": "ent_003",
+    "target": "GraphRAG"
+  },
+  {
+    "row": 2,
+    "relation_id": "edge_0003",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "improves",
+    "target_id": "ent_012",
+    "target": "retrieval-augmented generation"
+  },
+  {
+    "row": 3,
+    "relation_id": "edge_0004",
+    "source_id": "ent_004",
+    "source": "RAPTOR",
+    "relation": "evaluates",
+    "target_id": "ent_030",
+    "target": "QASPER"
+  },
+  {
+    "row": 4,
+    "relation_id": "edge_0005",
+    "source_id": "ent_004",
+    "source": "RAPTOR",
+    "relation": "uses",
+    "target_id": "ent_119",
+    "target": "SBERT"
+  },
+  {
+    "row": 5,
+    "relation_id": "edge_0006",
+    "source_id": "ent_005",
+    "source": "Adaptive-RAG",
+    "relation": "compares_with",
+    "target_id": "ent_070",
+    "target": "Adaptive Retrieval"
+  },
+  {
+    "row": 6,
+    "relation_id": "edge_0007",
+    "source_id": "ent_005",
+    "source": "Adaptive-RAG",
+    "relation": "improves",
+    "target_id": "ent_434",
+    "target": "QA systems"
+  },
+  {
+    "row": 7,
+    "relation_id": "edge_0008",
+    "source_id": "ent_034",
+    "source": "collapsed tree",
+    "relation": "uses",
+    "target_id": "ent_077",
+    "target": "cosine similarity"
+  },
+  {
+    "row": 8,
+    "relation_id": "edge_0009",
+    "source_id": "ent_008",
+    "source": "CRAG",
+    "relation": "compares_with",
+    "target_id": "ent_006",
+    "target": "Self-RAG"
+  },
+  {
+    "row": 9,
+    "relation_id": "edge_0010",
+    "source_id": "ent_008",
+    "source": "CRAG",
+    "relation": "evaluates",
+    "target_id": "ent_029",
+    "target": "PopQA"
+  },
+  {
+    "row": 10,
+    "relation_id": "edge_0011",
+    "source_id": "ent_008",
+    "source": "CRAG",
+    "relation": "improves",
+    "target_id": "ent_001",
+    "target": "RAG"
+  },
+  {
+    "row": 11,
+    "relation_id": "edge_0012",
+    "source_id": "ent_003",
+    "source": "GraphRAG",
+    "relation": "compares_with",
+    "target_id": "ent_015",
+    "target": "vector RAG"
+  },
+  {
+    "row": 12,
+    "relation_id": "edge_0013",
+    "source_id": "ent_003",
+    "source": "GraphRAG",
+    "relation": "generates",
+    "target_id": "ent_035",
+    "target": "community summaries"
+  },
+  {
+    "row": 13,
+    "relation_id": "edge_0014",
+    "source_id": "ent_003",
+    "source": "GraphRAG",
+    "relation": "improves",
+    "target_id": "ent_012",
+    "target": "retrieval-augmented generation"
+  },
+  {
+    "row": 14,
+    "relation_id": "edge_0015",
+    "source_id": "ent_003",
+    "source": "GraphRAG",
+    "relation": "uses",
+    "target_id": "ent_035",
+    "target": "community summaries"
+  },
+  {
+    "row": 15,
+    "relation_id": "edge_0016",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "compares_with",
+    "target_id": "ent_010",
+    "target": "Naive RAG"
+  },
+  {
+    "row": 16,
+    "relation_id": "edge_0017",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "uses",
+    "target_id": "ent_018",
+    "target": "Knowledge Graph"
+  },
+  {
+    "row": 17,
+    "relation_id": "edge_0018",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "compares_with",
+    "target_id": "ent_086",
+    "target": "Fine-tuning"
+  },
+  {
+    "row": 18,
+    "relation_id": "edge_0019",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "contains",
+    "target_id": "ent_016",
+    "target": "Advanced RAG"
+  },
+  {
+    "row": 19,
+    "relation_id": "edge_0020",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "contains",
+    "target_id": "ent_021",
+    "target": "Modular RAG"
+  },
+  {
+    "row": 20,
+    "relation_id": "edge_0021",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "contains",
+    "target_id": "ent_010",
+    "target": "Naive RAG"
+  },
+  {
+    "row": 21,
+    "relation_id": "edge_0022",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "evaluates",
+    "target_id": "ent_039",
+    "target": "FEVER"
+  },
+  {
+    "row": 22,
+    "relation_id": "edge_0023",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "improves",
+    "target_id": "ent_086",
+    "target": "Fine-tuning"
+  },
+  {
+    "row": 23,
+    "relation_id": "edge_0024",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "improves",
+    "target_id": "ent_007",
+    "target": "LLMs"
+  },
+  {
+    "row": 24,
+    "relation_id": "edge_0025",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "uses",
+    "target_id": "ent_038",
+    "target": "DPR"
+  },
+  {
+    "row": 25,
+    "relation_id": "edge_0026",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "uses",
+    "target_id": "ent_127",
+    "target": "Wikipedia Dump"
+  },
+  {
+    "row": 26,
+    "relation_id": "edge_0027",
+    "source_id": "ent_004",
+    "source": "RAPTOR",
+    "relation": "contains",
+    "target_id": "ent_034",
+    "target": "collapsed tree"
+  },
+  {
+    "row": 27,
+    "relation_id": "edge_0028",
+    "source_id": "ent_004",
+    "source": "RAPTOR",
+    "relation": "evaluates",
+    "target_id": "ent_041",
+    "target": "NarrativeQA"
+  },
+  {
+    "row": 28,
+    "relation_id": "edge_0029",
+    "source_id": "ent_004",
+    "source": "RAPTOR",
+    "relation": "evaluates",
+    "target_id": "ent_043",
+    "target": "QuALITY"
+  },
+  {
+    "row": 29,
+    "relation_id": "edge_0030",
+    "source_id": "ent_004",
+    "source": "RAPTOR",
+    "relation": "uses",
+    "target_id": "ent_034",
+    "target": "collapsed tree"
+  },
+  {
+    "row": 30,
+    "relation_id": "edge_0031",
+    "source_id": "ent_004",
+    "source": "RAPTOR",
+    "relation": "uses",
+    "target_id": "ent_025",
+    "target": "GPT-4"
+  },
+  {
+    "row": 31,
+    "relation_id": "edge_0032",
+    "source_id": "ent_004",
+    "source": "RAPTOR",
+    "relation": "uses",
+    "target_id": "ent_068",
+    "target": "UnifiedQA"
+  },
+  {
+    "row": 32,
+    "relation_id": "edge_0033",
+    "source_id": "ent_045",
+    "source": "retrieval evaluator",
+    "relation": "evaluates",
+    "target_id": "ent_492",
+    "target": "retrieved documents"
+  },
+  {
+    "row": 33,
+    "relation_id": "edge_0034",
+    "source_id": "ent_515",
+    "source": "Self-CRAG",
+    "relation": "improves",
+    "target_id": "ent_006",
+    "target": "Self-RAG"
+  },
+  {
+    "row": 34,
+    "relation_id": "edge_0035",
+    "source_id": "ent_006",
+    "source": "Self-RAG",
+    "relation": "improves",
+    "target_id": "ent_001",
+    "target": "RAG"
+  },
+  {
+    "row": 35,
+    "relation_id": "edge_0036",
+    "source_id": "ent_128",
+    "source": "-Origin",
+    "relation": "evaluates",
+    "target_id": "ent_002",
+    "target": "LightRAG"
+  },
+  {
+    "row": 36,
+    "relation_id": "edge_0037",
+    "source_id": "ent_132",
+    "source": "adaptive benchmarking",
+    "relation": "builds",
+    "target_id": "ent_019",
+    "target": "LLM"
+  },
+  {
+    "row": 37,
+    "relation_id": "edge_0038",
+    "source_id": "ent_132",
+    "source": "adaptive benchmarking",
+    "relation": "uses",
+    "target_id": "ent_420",
+    "target": "persona generation"
+  },
+  {
+    "row": 38,
+    "relation_id": "edge_0039",
+    "source_id": "ent_133",
+    "source": "adaptive QA system",
+    "relation": "addresses",
+    "target_id": "ent_109",
+    "target": "query complexity"
+  },
+  {
+    "row": 39,
+    "relation_id": "edge_0040",
+    "source_id": "ent_134",
+    "source": "Adaptive Retrieval-Augmented Generation (Adaptive-RAG)",
+    "relation": "improves",
+    "target_id": "ent_046",
+    "target": "retrieval-augmented LLMs"
+  },
+  {
+    "row": 40,
+    "relation_id": "edge_0041",
+    "source_id": "ent_005",
+    "source": "Adaptive-RAG",
+    "relation": "addresses",
+    "target_id": "ent_109",
+    "target": "query complexity"
+  },
+  {
+    "row": 41,
+    "relation_id": "edge_0042",
+    "source_id": "ent_005",
+    "source": "Adaptive-RAG",
+    "relation": "builds",
+    "target_id": "ent_019",
+    "target": "LLM"
+  },
+  {
+    "row": 42,
+    "relation_id": "edge_0043",
+    "source_id": "ent_005",
+    "source": "Adaptive-RAG",
+    "relation": "builds",
+    "target_id": "ent_023",
+    "target": "Retriever"
+  },
+  {
+    "row": 43,
+    "relation_id": "edge_0044",
+    "source_id": "ent_005",
+    "source": "Adaptive-RAG",
+    "relation": "compares_with",
+    "target_id": "ent_392",
+    "target": "Multi-step Approach"
+  },
+  {
+    "row": 44,
+    "relation_id": "edge_0045",
+    "source_id": "ent_005",
+    "source": "Adaptive-RAG",
+    "relation": "compares_with",
+    "target_id": "ent_006",
+    "target": "Self-RAG"
+  },
+  {
+    "row": 45,
+    "relation_id": "edge_0046",
+    "source_id": "ent_005",
+    "source": "Adaptive-RAG",
+    "relation": "contains",
+    "target_id": "ent_110",
+    "target": "query-complexity classifier"
+  },
+  {
+    "row": 46,
+    "relation_id": "edge_0047",
+    "source_id": "ent_005",
+    "source": "Adaptive-RAG",
+    "relation": "depends_on",
+    "target_id": "ent_109",
+    "target": "query complexity"
+  },
+  {
+    "row": 47,
+    "relation_id": "edge_0048",
+    "source_id": "ent_005",
+    "source": "Adaptive-RAG",
+    "relation": "evaluates",
+    "target_id": "ent_416",
+    "target": "oracle classifier"
+  },
+  {
+    "row": 48,
+    "relation_id": "edge_0049",
+    "source_id": "ent_005",
+    "source": "Adaptive-RAG",
+    "relation": "improves",
+    "target_id": "ent_033",
+    "target": "classifier"
+  },
+  {
+    "row": 49,
+    "relation_id": "edge_0050",
+    "source_id": "ent_005",
+    "source": "Adaptive-RAG",
+    "relation": "improves",
+    "target_id": "ent_087",
+    "target": "FLAN-T5"
+  },
+  {
+    "row": 50,
+    "relation_id": "edge_0051",
+    "source_id": "ent_005",
+    "source": "Adaptive-RAG",
+    "relation": "improves",
+    "target_id": "ent_091",
+    "target": "GPT-3.5"
+  },
+  {
+    "row": 51,
+    "relation_id": "edge_0052",
+    "source_id": "ent_005",
+    "source": "Adaptive-RAG",
+    "relation": "improves",
+    "target_id": "ent_101",
+    "target": "multi-hop datasets"
+  },
+  {
+    "row": 52,
+    "relation_id": "edge_0053",
+    "source_id": "ent_005",
+    "source": "Adaptive-RAG",
+    "relation": "uses",
+    "target_id": "ent_017",
+    "target": "BM25"
+  },
+  {
+    "row": 53,
+    "relation_id": "edge_0054",
+    "source_id": "ent_005",
+    "source": "Adaptive-RAG",
+    "relation": "uses",
+    "target_id": "ent_033",
+    "target": "classifier"
+  },
+  {
+    "row": 54,
+    "relation_id": "edge_0055",
+    "source_id": "ent_005",
+    "source": "Adaptive-RAG",
+    "relation": "uses",
+    "target_id": "ent_087",
+    "target": "FLAN-T5"
+  },
+  {
+    "row": 55,
+    "relation_id": "edge_0056",
+    "source_id": "ent_005",
+    "source": "Adaptive-RAG",
+    "relation": "uses",
+    "target_id": "ent_091",
+    "target": "GPT-3.5"
+  },
+  {
+    "row": 56,
+    "relation_id": "edge_0057",
+    "source_id": "ent_005",
+    "source": "Adaptive-RAG",
+    "relation": "uses",
+    "target_id": "ent_110",
+    "target": "query-complexity classifier"
+  },
+  {
+    "row": 57,
+    "relation_id": "edge_0058",
+    "source_id": "ent_005",
+    "source": "Adaptive-RAG",
+    "relation": "uses",
+    "target_id": "ent_545",
+    "target": "T5-Large"
+  },
+  {
+    "row": 58,
+    "relation_id": "edge_0059",
+    "source_id": "ent_016",
+    "source": "Advanced RAG",
+    "relation": "contains",
+    "target_id": "ent_093",
+    "target": "HayStack"
+  },
+  {
+    "row": 59,
+    "relation_id": "edge_0060",
+    "source_id": "ent_016",
+    "source": "Advanced RAG",
+    "relation": "contains",
+    "target_id": "ent_057",
+    "target": "LangChain"
+  },
+  {
+    "row": 60,
+    "relation_id": "edge_0061",
+    "source_id": "ent_016",
+    "source": "Advanced RAG",
+    "relation": "contains",
+    "target_id": "ent_040",
+    "target": "LlamaIndex"
+  },
+  {
+    "row": 61,
+    "relation_id": "edge_0062",
+    "source_id": "ent_016",
+    "source": "Advanced RAG",
+    "relation": "improves",
+    "target_id": "ent_010",
+    "target": "Naive RAG"
+  },
+  {
+    "row": 62,
+    "relation_id": "edge_0063",
+    "source_id": "ent_135",
+    "source": "agglomerative clustering",
+    "relation": "measures",
+    "target_id": "ent_502",
+    "target": "ROUGE-L"
+  },
+  {
+    "row": 63,
+    "relation_id": "edge_0064",
+    "source_id": "ent_135",
+    "source": "agglomerative clustering",
+    "relation": "uses",
+    "target_id": "ent_510",
+    "target": "Scikit-learn"
+  },
+  {
+    "row": 64,
+    "relation_id": "edge_0065",
+    "source_id": "ent_141",
+    "source": "Ambiguous action",
+    "relation": "improves",
+    "target_id": "ent_008",
+    "target": "CRAG"
+  },
+  {
+    "row": 65,
+    "relation_id": "edge_0066",
+    "source_id": "ent_143",
+    "source": "answer faithfulness",
+    "relation": "evaluates",
+    "target_id": "ent_450",
+    "target": "RAG model"
+  },
+  {
+    "row": 66,
+    "relation_id": "edge_0067",
+    "source_id": "ent_048",
+    "source": "answer relevance",
+    "relation": "evaluates",
+    "target_id": "ent_450",
+    "target": "RAG model"
+  },
+  {
+    "row": 67,
+    "relation_id": "edge_0068",
+    "source_id": "ent_048",
+    "source": "answer relevance",
+    "relation": "evaluates",
+    "target_id": "ent_579",
+    "target": "WikiEval Dataset"
+  },
+  {
+    "row": 68,
+    "relation_id": "edge_0069",
+    "source_id": "ent_149",
+    "source": "ARES",
+    "relation": "uses",
+    "target_id": "ent_007",
+    "target": "LLMs"
+  },
+  {
+    "row": 69,
+    "relation_id": "edge_0070",
+    "source_id": "ent_009",
+    "source": "BART",
+    "relation": "compares_with",
+    "target_id": "ent_272",
+    "target": "GPT Score"
+  },
+  {
+    "row": 70,
+    "relation_id": "edge_0071",
+    "source_id": "ent_009",
+    "source": "BART",
+    "relation": "compares_with",
+    "target_id": "ent_022",
+    "target": "RAG-Token"
+  },
+  {
+    "row": 71,
+    "relation_id": "edge_0072",
+    "source_id": "ent_009",
+    "source": "BART",
+    "relation": "compares_with",
+    "target_id": "ent_066",
+    "target": "T5"
+  },
+  {
+    "row": 72,
+    "relation_id": "edge_0073",
+    "source_id": "ent_009",
+    "source": "BART",
+    "relation": "uses",
+    "target_id": "ent_160",
+    "target": "BERT"
+  },
+  {
+    "row": 73,
+    "relation_id": "edge_0074",
+    "source_id": "ent_156",
+    "source": "Bayesian Information Criterion",
+    "relation": "evaluates",
+    "target_id": "ent_088",
+    "target": "Gaussian Mixture Models"
+  },
+  {
+    "row": 74,
+    "relation_id": "edge_0075",
+    "source_id": "ent_158",
+    "source": "benchmark datasets",
+    "relation": "contains",
+    "target_id": "ent_005",
+    "target": "Adaptive-RAG"
+  },
+  {
+    "row": 75,
+    "relation_id": "edge_0076",
+    "source_id": "ent_160",
+    "source": "BERT",
+    "relation": "improves",
+    "target_id": "ent_538",
+    "target": "stochastic gradient descent"
+  },
+  {
+    "row": 76,
+    "relation_id": "edge_0077",
+    "source_id": "ent_168",
+    "source": "BLIP-2",
+    "relation": "uses",
+    "target_id": "ent_001",
+    "target": "RAG"
+  },
+  {
+    "row": 77,
+    "relation_id": "edge_0078",
+    "source_id": "ent_017",
+    "source": "BM25",
+    "relation": "compares_with",
+    "target_id": "ent_001",
+    "target": "RAG"
+  },
+  {
+    "row": 78,
+    "relation_id": "edge_0079",
+    "source_id": "ent_017",
+    "source": "BM25",
+    "relation": "improves",
+    "target_id": "ent_160",
+    "target": "BERT"
+  },
+  {
+    "row": 79,
+    "relation_id": "edge_0080",
+    "source_id": "ent_171",
+    "source": "Cardiologists",
+    "relation": "extracts",
+    "target_id": "ent_296",
+    "target": "Heart Disease"
+  },
+  {
+    "row": 80,
+    "relation_id": "edge_0081",
+    "source_id": "ent_172",
+    "source": "Chain-of-Thought reasoning",
+    "relation": "uses",
+    "target_id": "ent_482",
+    "target": "retrieval module"
+  },
+  {
+    "row": 81,
+    "relation_id": "edge_0082",
+    "source_id": "ent_174",
+    "source": "Chain-of-Verification",
+    "relation": "improves",
+    "target_id": "ent_010",
+    "target": "Naive RAG"
+  },
+  {
+    "row": 82,
+    "relation_id": "edge_0083",
+    "source_id": "ent_013",
+    "source": "ChatGPT",
+    "relation": "compares_with",
+    "target_id": "ent_036",
+    "target": "context relevance"
+  },
+  {
+    "row": 83,
+    "relation_id": "edge_0084",
+    "source_id": "ent_013",
+    "source": "ChatGPT",
+    "relation": "compares_with",
+    "target_id": "ent_544",
+    "target": "T5-based retrieval evaluator"
+  },
+  {
+    "row": 84,
+    "relation_id": "edge_0085",
+    "source_id": "ent_013",
+    "source": "ChatGPT",
+    "relation": "evaluates",
+    "target_id": "ent_032",
+    "target": "WikiEval"
+  },
+  {
+    "row": 85,
+    "relation_id": "edge_0086",
+    "source_id": "ent_013",
+    "source": "ChatGPT",
+    "relation": "extracts",
+    "target_id": "ent_096",
+    "target": "Large Language Models (LLMs)"
+  },
+  {
+    "row": 86,
+    "relation_id": "edge_0087",
+    "source_id": "ent_013",
+    "source": "ChatGPT",
+    "relation": "generates",
+    "target_id": "ent_147",
+    "target": "answers"
+  },
+  {
+    "row": 87,
+    "relation_id": "edge_0088",
+    "source_id": "ent_177",
+    "source": "chunking",
+    "relation": "improves",
+    "target_id": "ent_319",
+    "target": "information retrieval system"
+  },
+  {
+    "row": 88,
+    "relation_id": "edge_0089",
+    "source_id": "ent_033",
+    "source": "classifier",
+    "relation": "generates",
+    "target_id": "ent_124",
+    "target": "training datasets"
+  },
+  {
+    "row": 89,
+    "relation_id": "edge_0090",
+    "source_id": "ent_033",
+    "source": "classifier",
+    "relation": "improves",
+    "target_id": "ent_389",
+    "target": "multi-hop queries"
+  },
+  {
+    "row": 90,
+    "relation_id": "edge_0091",
+    "source_id": "ent_033",
+    "source": "classifier",
+    "relation": "retrieves",
+    "target_id": "ent_109",
+    "target": "query complexity"
+  },
+  {
+    "row": 91,
+    "relation_id": "edge_0092",
+    "source_id": "ent_075",
+    "source": "clustering",
+    "relation": "uses",
+    "target_id": "ent_088",
+    "target": "Gaussian Mixture Models"
+  },
+  {
+    "row": 92,
+    "relation_id": "edge_0093",
+    "source_id": "ent_075",
+    "source": "clustering",
+    "relation": "uses",
+    "target_id": "ent_530",
+    "target": "soft clustering"
+  },
+  {
+    "row": 93,
+    "relation_id": "edge_0094",
+    "source_id": "ent_186",
+    "source": "CoK",
+    "relation": "uses",
+    "target_id": "ent_001",
+    "target": "RAG"
+  },
+  {
+    "row": 94,
+    "relation_id": "edge_0095",
+    "source_id": "ent_034",
+    "source": "collapsed tree",
+    "relation": "compares_with",
+    "target_id": "ent_067",
+    "target": "tree traversal"
+  },
+  {
+    "row": 95,
+    "relation_id": "edge_0096",
+    "source_id": "ent_034",
+    "source": "collapsed tree",
+    "relation": "uses",
+    "target_id": "ent_084",
+    "target": "FAISS"
+  },
+  {
+    "row": 96,
+    "relation_id": "edge_0097",
+    "source_id": "ent_035",
+    "source": "community summaries",
+    "relation": "addresses",
+    "target_id": "ent_189",
+    "target": "community partition"
+  },
+  {
+    "row": 97,
+    "relation_id": "edge_0098",
+    "source_id": "ent_035",
+    "source": "community summaries",
+    "relation": "contains",
+    "target_id": "ent_297",
+    "target": "helpfulness score"
+  },
+  {
+    "row": 98,
+    "relation_id": "edge_0099",
+    "source_id": "ent_035",
+    "source": "community summaries",
+    "relation": "improves",
+    "target_id": "ent_352",
+    "target": "LLM context window"
+  },
+  {
+    "row": 99,
+    "relation_id": "edge_0100",
+    "source_id": "ent_192",
+    "source": "complex strategy",
+    "relation": "compares_with",
+    "target_id": "ent_523",
+    "target": "simple strategy"
+  },
+  {
+    "row": 100,
+    "relation_id": "edge_0101",
+    "source_id": "ent_194",
+    "source": "confidence score",
+    "relation": "measures",
+    "target_id": "ent_200",
+    "target": "Correct"
+  },
+  {
+    "row": 101,
+    "relation_id": "edge_0102",
+    "source_id": "ent_194",
+    "source": "confidence score",
+    "relation": "measures",
+    "target_id": "ent_311",
+    "target": "Incorrect"
+  },
+  {
+    "row": 102,
+    "relation_id": "edge_0103",
+    "source_id": "ent_036",
+    "source": "context relevance",
+    "relation": "contains",
+    "target_id": "ent_507",
+    "target": "S_{ext}"
+  },
+  {
+    "row": 103,
+    "relation_id": "edge_0104",
+    "source_id": "ent_036",
+    "source": "context relevance",
+    "relation": "evaluates",
+    "target_id": "ent_019",
+    "target": "LLM"
+  },
+  {
+    "row": 104,
+    "relation_id": "edge_0105",
+    "source_id": "ent_036",
+    "source": "context relevance",
+    "relation": "evaluates",
+    "target_id": "ent_450",
+    "target": "RAG model"
+  },
+  {
+    "row": 105,
+    "relation_id": "edge_0106",
+    "source_id": "ent_036",
+    "source": "context relevance",
+    "relation": "evaluates",
+    "target_id": "ent_579",
+    "target": "WikiEval Dataset"
+  },
+  {
+    "row": 106,
+    "relation_id": "edge_0107",
+    "source_id": "ent_200",
+    "source": "Correct",
+    "relation": "compares_with",
+    "target_id": "ent_311",
+    "target": "Incorrect"
+  },
+  {
+    "row": 107,
+    "relation_id": "edge_0108",
+    "source_id": "ent_200",
+    "source": "Correct",
+    "relation": "improves",
+    "target_id": "ent_338",
+    "target": "knowledge strips"
+  },
+  {
+    "row": 108,
+    "relation_id": "edge_0109",
+    "source_id": "ent_202",
+    "source": "Corrective Retrieval Augmented Generation",
+    "relation": "improves",
+    "target_id": "ent_001",
+    "target": "RAG"
+  },
+  {
+    "row": 109,
+    "relation_id": "edge_0110",
+    "source_id": "ent_076",
+    "source": "Corrective Retrieval Augmented Generation (CRAG)",
+    "relation": "contains",
+    "target_id": "ent_080",
+    "target": "decompose-then-recompose algorithm"
+  },
+  {
+    "row": 110,
+    "relation_id": "edge_0111",
+    "source_id": "ent_076",
+    "source": "Corrective Retrieval Augmented Generation (CRAG)",
+    "relation": "improves",
+    "target_id": "ent_112",
+    "target": "RAG-based approaches"
+  },
+  {
+    "row": 111,
+    "relation_id": "edge_0112",
+    "source_id": "ent_076",
+    "source": "Corrective Retrieval Augmented Generation (CRAG)",
+    "relation": "improves",
+    "target_id": "ent_045",
+    "target": "retrieval evaluator"
+  },
+  {
+    "row": 112,
+    "relation_id": "edge_0113",
+    "source_id": "ent_203",
+    "source": "counterfactual robustness",
+    "relation": "evaluates",
+    "target_id": "ent_450",
+    "target": "RAG model"
+  },
+  {
+    "row": 113,
+    "relation_id": "edge_0114",
+    "source_id": "ent_008",
+    "source": "CRAG",
+    "relation": "compares_with",
+    "target_id": "ent_001",
+    "target": "RAG"
+  },
+  {
+    "row": 114,
+    "relation_id": "edge_0115",
+    "source_id": "ent_008",
+    "source": "CRAG",
+    "relation": "evaluates",
+    "target_id": "ent_049",
+    "target": "Arc-Challenge"
+  },
+  {
+    "row": 115,
+    "relation_id": "edge_0116",
+    "source_id": "ent_008",
+    "source": "CRAG",
+    "relation": "evaluates",
+    "target_id": "ent_050",
+    "target": "Biography"
+  },
+  {
+    "row": 116,
+    "relation_id": "edge_0117",
+    "source_id": "ent_008",
+    "source": "CRAG",
+    "relation": "evaluates",
+    "target_id": "ent_062",
+    "target": "Pub Health"
+  },
+  {
+    "row": 117,
+    "relation_id": "edge_0118",
+    "source_id": "ent_008",
+    "source": "CRAG",
+    "relation": "evaluates",
+    "target_id": "ent_112",
+    "target": "RAG-based approaches"
+  },
+  {
+    "row": 118,
+    "relation_id": "edge_0119",
+    "source_id": "ent_008",
+    "source": "CRAG",
+    "relation": "improves",
+    "target_id": "ent_241",
+    "target": "external knowledge"
+  },
+  {
+    "row": 119,
+    "relation_id": "edge_0120",
+    "source_id": "ent_008",
+    "source": "CRAG",
+    "relation": "improves",
+    "target_id": "ent_006",
+    "target": "Self-RAG"
+  },
+  {
+    "row": 120,
+    "relation_id": "edge_0121",
+    "source_id": "ent_008",
+    "source": "CRAG",
+    "relation": "uses",
+    "target_id": "ent_047",
+    "target": "Accuracy"
+  },
+  {
+    "row": 121,
+    "relation_id": "edge_0122",
+    "source_id": "ent_008",
+    "source": "CRAG",
+    "relation": "uses",
+    "target_id": "ent_245",
+    "target": "FactScore"
+  },
+  {
+    "row": 122,
+    "relation_id": "edge_0123",
+    "source_id": "ent_008",
+    "source": "CRAG",
+    "relation": "uses",
+    "target_id": "ent_001",
+    "target": "RAG"
+  },
+  {
+    "row": 123,
+    "relation_id": "edge_0124",
+    "source_id": "ent_078",
+    "source": "CuratedTrec",
+    "relation": "depends_on",
+    "target_id": "ent_028",
+    "target": "Natural Questions"
+  },
+  {
+    "row": 124,
+    "relation_id": "edge_0125",
+    "source_id": "ent_080",
+    "source": "decompose-then-recompose algorithm",
+    "relation": "improves",
+    "target_id": "ent_492",
+    "target": "retrieved documents"
+  },
+  {
+    "row": 125,
+    "relation_id": "edge_0126",
+    "source_id": "ent_212",
+    "source": "Demonstrate-Search-Predict",
+    "relation": "builds",
+    "target_id": "ent_095",
+    "target": "ITER-RETGEN"
+  },
+  {
+    "row": 126,
+    "relation_id": "edge_0127",
+    "source_id": "ent_213",
+    "source": "Dense Hierarchical Retrieval",
+    "relation": "improves",
+    "target_id": "ent_308",
+    "target": "Hybrid Hierarchical Retrieval"
+  },
+  {
+    "row": 127,
+    "relation_id": "edge_0128",
+    "source_id": "ent_216",
+    "source": "DenseX",
+    "relation": "generates",
+    "target_id": "ent_431",
+    "target": "propositions"
+  },
+  {
+    "row": 128,
+    "relation_id": "edge_0129",
+    "source_id": "ent_081",
+    "source": "documents",
+    "relation": "contains",
+    "target_id": "ent_199",
+    "target": "corpus"
+  },
+  {
+    "row": 129,
+    "relation_id": "edge_0130",
+    "source_id": "ent_038",
+    "source": "DPR",
+    "relation": "retrieves",
+    "target_id": "ent_028",
+    "target": "Natural Questions"
+  },
+  {
+    "row": 130,
+    "relation_id": "edge_0131",
+    "source_id": "ent_038",
+    "source": "DPR",
+    "relation": "retrieves",
+    "target_id": "ent_031",
+    "target": "TriviaQA"
+  },
+  {
+    "row": 131,
+    "relation_id": "edge_0132",
+    "source_id": "ent_038",
+    "source": "DPR",
+    "relation": "uses",
+    "target_id": "ent_162",
+    "target": "BERT BASE"
+  },
+  {
+    "row": 132,
+    "relation_id": "edge_0133",
+    "source_id": "ent_226",
+    "source": "electric vehicles",
+    "relation": "improves",
+    "target_id": "ent_566",
+    "target": "urban air quality"
+  },
+  {
+    "row": 133,
+    "relation_id": "edge_0134",
+    "source_id": "ent_227",
+    "source": "embedding matching methods",
+    "relation": "compares_with",
+    "target_id": "ent_328",
+    "target": "key-value data structures"
+  },
+  {
+    "row": 134,
+    "relation_id": "edge_0135",
+    "source_id": "ent_229",
+    "source": "Embeddings",
+    "relation": "contains",
+    "target_id": "ent_374",
+    "target": "metadata"
+  },
+  {
+    "row": 135,
+    "relation_id": "edge_0136",
+    "source_id": "ent_235",
+    "source": "entity-based graph index",
+    "relation": "compares_with",
+    "target_id": "ent_370",
+    "target": "map-reduce source text summarization"
+  },
+  {
+    "row": 136,
+    "relation_id": "edge_0137",
+    "source_id": "ent_235",
+    "source": "entity-based graph index",
+    "relation": "improves",
+    "target_id": "ent_015",
+    "target": "vector RAG"
+  },
+  {
+    "row": 137,
+    "relation_id": "edge_0138",
+    "source_id": "ent_238",
+    "source": "Exact Match",
+    "relation": "measures",
+    "target_id": "ent_001",
+    "target": "RAG"
+  },
+  {
+    "row": 138,
+    "relation_id": "edge_0139",
+    "source_id": "ent_240",
+    "source": "Experiment 1",
+    "relation": "contains",
+    "target_id": "ent_019",
+    "target": "LLM"
+  },
+  {
+    "row": 139,
+    "relation_id": "edge_0140",
+    "source_id": "ent_084",
+    "source": "FAISS",
+    "relation": "builds",
+    "target_id": "ent_377",
+    "target": "MIPS index"
+  },
+  {
+    "row": 140,
+    "relation_id": "edge_0141",
+    "source_id": "ent_085",
+    "source": "faithfulness",
+    "relation": "evaluates",
+    "target_id": "ent_579",
+    "target": "WikiEval Dataset"
+  },
+  {
+    "row": 141,
+    "relation_id": "edge_0142",
+    "source_id": "ent_248",
+    "source": "faithfulness score",
+    "relation": "measures",
+    "target_id": "ent_535",
+    "target": "statements"
+  },
+  {
+    "row": 142,
+    "relation_id": "edge_0143",
+    "source_id": "ent_249",
+    "source": "Fast Decoding",
+    "relation": "improves",
+    "target_id": "ent_014",
+    "target": "RAG-Sequence"
+  },
+  {
+    "row": 143,
+    "relation_id": "edge_0144",
+    "source_id": "ent_039",
+    "source": "FEVER",
+    "relation": "addresses",
+    "target_id": "ent_063",
+    "target": "RAG models"
+  },
+  {
+    "row": 144,
+    "relation_id": "edge_0145",
+    "source_id": "ent_250",
+    "source": "few-shot prompting",
+    "relation": "addresses",
+    "target_id": "ent_295",
+    "target": "hallucinations"
+  },
+  {
+    "row": 145,
+    "relation_id": "edge_0146",
+    "source_id": "ent_251",
+    "source": "Filter-Reranker",
+    "relation": "improves",
+    "target_id": "ent_094",
+    "target": "Information Extraction"
+  },
+  {
+    "row": 146,
+    "relation_id": "edge_0147",
+    "source_id": "ent_086",
+    "source": "Fine-tuning",
+    "relation": "compares_with",
+    "target_id": "ent_001",
+    "target": "RAG"
+  },
+  {
+    "row": 147,
+    "relation_id": "edge_0148",
+    "source_id": "ent_253",
+    "source": "FLAN-T5-XL",
+    "relation": "evaluates",
+    "target_id": "ent_524",
+    "target": "single-hop datasets"
+  },
+  {
+    "row": 148,
+    "relation_id": "edge_0149",
+    "source_id": "ent_255",
+    "source": "Flowise AI",
+    "relation": "builds",
+    "target_id": "ent_001",
+    "target": "RAG"
+  },
+  {
+    "row": 149,
+    "relation_id": "edge_0150",
+    "source_id": "ent_256",
+    "source": "Fusion-in-Decoder (FiD)",
+    "relation": "uses",
+    "target_id": "ent_017",
+    "target": "BM25"
+  },
+  {
+    "row": 150,
+    "relation_id": "edge_0151",
+    "source_id": "ent_257",
+    "source": "G-Retriever",
+    "relation": "improves",
+    "target_id": "ent_001",
+    "target": "RAG"
+  },
+  {
+    "row": 151,
+    "relation_id": "edge_0152",
+    "source_id": "ent_088",
+    "source": "Gaussian Mixture Models",
+    "relation": "generates",
+    "target_id": "ent_092",
+    "target": "gpt-3.5-turbo"
+  },
+  {
+    "row": 152,
+    "relation_id": "edge_0153",
+    "source_id": "ent_088",
+    "source": "Gaussian Mixture Models",
+    "relation": "uses",
+    "target_id": "ent_239",
+    "target": "Expectation-Maximization"
+  },
+  {
+    "row": 153,
+    "relation_id": "edge_0154",
+    "source_id": "ent_024",
+    "source": "generator",
+    "relation": "depends_on",
+    "target_id": "ent_023",
+    "target": "Retriever"
+  },
+  {
+    "row": 154,
+    "relation_id": "edge_0155",
+    "source_id": "ent_024",
+    "source": "generator",
+    "relation": "generates",
+    "target_id": "ent_418",
+    "target": "output"
+  },
+  {
+    "row": 155,
+    "relation_id": "edge_0156",
+    "source_id": "ent_265",
+    "source": "global search",
+    "relation": "improves",
+    "target_id": "ent_052",
+    "target": "comprehensiveness"
+  },
+  {
+    "row": 156,
+    "relation_id": "edge_0157",
+    "source_id": "ent_265",
+    "source": "global search",
+    "relation": "improves",
+    "target_id": "ent_053",
+    "target": "diversity"
+  },
+  {
+    "row": 157,
+    "relation_id": "edge_0158",
+    "source_id": "ent_268",
+    "source": "GNNs as Prefix",
+    "relation": "contains",
+    "target_id": "ent_291",
+    "target": "GraphGPT"
+  },
+  {
+    "row": 158,
+    "relation_id": "edge_0159",
+    "source_id": "ent_268",
+    "source": "GNNs as Prefix",
+    "relation": "contains",
+    "target_id": "ent_347",
+    "target": "LLaGA"
+  },
+  {
+    "row": 159,
+    "relation_id": "edge_0160",
+    "source_id": "ent_271",
+    "source": "GPT Ranking",
+    "relation": "evaluates",
+    "target_id": "ent_048",
+    "target": "answer relevance"
+  },
+  {
+    "row": 160,
+    "relation_id": "edge_0161",
+    "source_id": "ent_272",
+    "source": "GPT Score",
+    "relation": "evaluates",
+    "target_id": "ent_085",
+    "target": "faithfulness"
+  },
+  {
+    "row": 161,
+    "relation_id": "edge_0162",
+    "source_id": "ent_278",
+    "source": "Graph and Vectors",
+    "relation": "improves",
+    "target_id": "ent_330",
+    "target": "Keyword Matching"
+  },
+  {
+    "row": 162,
+    "relation_id": "edge_0163",
+    "source_id": "ent_279",
+    "source": "graph index",
+    "relation": "depends_on",
+    "target_id": "ent_042",
+    "target": "Podcast dataset"
+  },
+  {
+    "row": 163,
+    "relation_id": "edge_0164",
+    "source_id": "ent_287",
+    "source": "graph-based retrieval phase",
+    "relation": "compares_with",
+    "target_id": "ent_003",
+    "target": "GraphRAG"
+  },
+  {
+    "row": 164,
+    "relation_id": "edge_0165",
+    "source_id": "ent_287",
+    "source": "graph-based retrieval phase",
+    "relation": "uses",
+    "target_id": "ent_345",
+    "target": "large language model"
+  },
+  {
+    "row": 165,
+    "relation_id": "edge_0166",
+    "source_id": "ent_003",
+    "source": "GraphRAG",
+    "relation": "addresses",
+    "target_id": "ent_381",
+    "target": "modularity"
+  },
+  {
+    "row": 166,
+    "relation_id": "edge_0167",
+    "source_id": "ent_003",
+    "source": "GraphRAG",
+    "relation": "addresses",
+    "target_id": "ent_441",
+    "target": "query-focused summarization"
+  },
+  {
+    "row": 167,
+    "relation_id": "edge_0168",
+    "source_id": "ent_003",
+    "source": "GraphRAG",
+    "relation": "builds",
+    "target_id": "ent_516",
+    "target": "self-memory"
+  },
+  {
+    "row": 168,
+    "relation_id": "edge_0169",
+    "source_id": "ent_003",
+    "source": "GraphRAG",
+    "relation": "compares_with",
+    "target_id": "ent_298",
+    "target": "hierarchical indexing"
+  },
+  {
+    "row": 169,
+    "relation_id": "edge_0170",
+    "source_id": "ent_003",
+    "source": "GraphRAG",
+    "relation": "compares_with",
+    "target_id": "ent_406",
+    "target": "news articles"
+  },
+  {
+    "row": 170,
+    "relation_id": "edge_0171",
+    "source_id": "ent_003",
+    "source": "GraphRAG",
+    "relation": "compares_with",
+    "target_id": "ent_422",
+    "target": "Podcast transcripts"
+  },
+  {
+    "row": 171,
+    "relation_id": "edge_0172",
+    "source_id": "ent_003",
+    "source": "GraphRAG",
+    "relation": "compares_with",
+    "target_id": "ent_120",
+    "target": "SelfCheckGPT"
+  },
+  {
+    "row": 172,
+    "relation_id": "edge_0173",
+    "source_id": "ent_003",
+    "source": "GraphRAG",
+    "relation": "compares_with",
+    "target_id": "ent_121",
+    "target": "source text summarization"
+  },
+  {
+    "row": 173,
+    "relation_id": "edge_0174",
+    "source_id": "ent_003",
+    "source": "GraphRAG",
+    "relation": "contains",
+    "target_id": "ent_057",
+    "target": "LangChain"
+  },
+  {
+    "row": 174,
+    "relation_id": "edge_0175",
+    "source_id": "ent_003",
+    "source": "GraphRAG",
+    "relation": "contains",
+    "target_id": "ent_040",
+    "target": "LlamaIndex"
+  },
+  {
+    "row": 175,
+    "relation_id": "edge_0176",
+    "source_id": "ent_003",
+    "source": "GraphRAG",
+    "relation": "evaluates",
+    "target_id": "ent_190",
+    "target": "community structure"
+  },
+  {
+    "row": 176,
+    "relation_id": "edge_0177",
+    "source_id": "ent_003",
+    "source": "GraphRAG",
+    "relation": "evaluates",
+    "target_id": "ent_025",
+    "target": "GPT-4"
+  },
+  {
+    "row": 177,
+    "relation_id": "edge_0178",
+    "source_id": "ent_003",
+    "source": "GraphRAG",
+    "relation": "generates",
+    "target_id": "ent_264",
+    "target": "global answer"
+  },
+  {
+    "row": 178,
+    "relation_id": "edge_0179",
+    "source_id": "ent_003",
+    "source": "GraphRAG",
+    "relation": "generates",
+    "target_id": "ent_060",
+    "target": "News dataset"
+  },
+  {
+    "row": 179,
+    "relation_id": "edge_0180",
+    "source_id": "ent_003",
+    "source": "GraphRAG",
+    "relation": "generates",
+    "target_id": "ent_042",
+    "target": "Podcast dataset"
+  },
+  {
+    "row": 180,
+    "relation_id": "edge_0181",
+    "source_id": "ent_003",
+    "source": "GraphRAG",
+    "relation": "generates",
+    "target_id": "ent_553",
+    "target": "thematic partitioning"
+  },
+  {
+    "row": 181,
+    "relation_id": "edge_0182",
+    "source_id": "ent_003",
+    "source": "GraphRAG",
+    "relation": "improves",
+    "target_id": "ent_035",
+    "target": "community summaries"
+  },
+  {
+    "row": 182,
+    "relation_id": "edge_0183",
+    "source_id": "ent_003",
+    "source": "GraphRAG",
+    "relation": "improves",
+    "target_id": "ent_015",
+    "target": "vector RAG"
+  },
+  {
+    "row": 183,
+    "relation_id": "edge_0184",
+    "source_id": "ent_003",
+    "source": "GraphRAG",
+    "relation": "measures",
+    "target_id": "ent_052",
+    "target": "comprehensiveness"
+  },
+  {
+    "row": 184,
+    "relation_id": "edge_0185",
+    "source_id": "ent_003",
+    "source": "GraphRAG",
+    "relation": "measures",
+    "target_id": "ent_556",
+    "target": "token cost"
+  },
+  {
+    "row": 185,
+    "relation_id": "edge_0186",
+    "source_id": "ent_003",
+    "source": "GraphRAG",
+    "relation": "uses",
+    "target_id": "ent_148",
+    "target": "API calls"
+  },
+  {
+    "row": 186,
+    "relation_id": "edge_0187",
+    "source_id": "ent_003",
+    "source": "GraphRAG",
+    "relation": "uses",
+    "target_id": "ent_234",
+    "target": "entity extraction"
+  },
+  {
+    "row": 187,
+    "relation_id": "edge_0188",
+    "source_id": "ent_003",
+    "source": "GraphRAG",
+    "relation": "uses",
+    "target_id": "ent_018",
+    "target": "Knowledge Graph"
+  },
+  {
+    "row": 188,
+    "relation_id": "edge_0189",
+    "source_id": "ent_003",
+    "source": "GraphRAG",
+    "relation": "uses",
+    "target_id": "ent_099",
+    "target": "Leiden community detection"
+  },
+  {
+    "row": 189,
+    "relation_id": "edge_0190",
+    "source_id": "ent_003",
+    "source": "GraphRAG",
+    "relation": "uses",
+    "target_id": "ent_357",
+    "target": "LLM-as-a-judge"
+  },
+  {
+    "row": 190,
+    "relation_id": "edge_0191",
+    "source_id": "ent_003",
+    "source": "GraphRAG",
+    "relation": "uses",
+    "target_id": "ent_007",
+    "target": "LLMs"
+  },
+  {
+    "row": 191,
+    "relation_id": "edge_0192",
+    "source_id": "ent_003",
+    "source": "GraphRAG",
+    "relation": "uses",
+    "target_id": "ent_469",
+    "target": "relationship extraction"
+  },
+  {
+    "row": 192,
+    "relation_id": "edge_0193",
+    "source_id": "ent_293",
+    "source": "GSS",
+    "relation": "uses",
+    "target_id": "ent_001",
+    "target": "RAG"
+  },
+  {
+    "row": 193,
+    "relation_id": "edge_0194",
+    "source_id": "ent_299",
+    "source": "High-Level Retrieval",
+    "relation": "improves",
+    "target_id": "ent_052",
+    "target": "comprehensiveness"
+  },
+  {
+    "row": 194,
+    "relation_id": "edge_0195",
+    "source_id": "ent_301",
+    "source": "high-level-only Retrieval",
+    "relation": "addresses",
+    "target_id": "ent_002",
+    "target": "LightRAG"
+  },
+  {
+    "row": 195,
+    "relation_id": "edge_0196",
+    "source_id": "ent_302",
+    "source": "high-order relatedness",
+    "relation": "addresses",
+    "target_id": "ent_402",
+    "target": "neighboring nodes"
+  },
+  {
+    "row": 196,
+    "relation_id": "edge_0197",
+    "source_id": "ent_303",
+    "source": "higher-level communities",
+    "relation": "contains",
+    "target_id": "ent_035",
+    "target": "community summaries"
+  },
+  {
+    "row": 197,
+    "relation_id": "edge_0198",
+    "source_id": "ent_307",
+    "source": "human annotators",
+    "relation": "evaluates",
+    "target_id": "ent_048",
+    "target": "answer relevance"
+  },
+  {
+    "row": 198,
+    "relation_id": "edge_0199",
+    "source_id": "ent_309",
+    "source": "Hybrid Mode",
+    "relation": "improves",
+    "target_id": "ent_002",
+    "target": "LightRAG"
+  },
+  {
+    "row": 199,
+    "relation_id": "edge_0200",
+    "source_id": "ent_311",
+    "source": "Incorrect",
+    "relation": "depends_on",
+    "target_id": "ent_577",
+    "target": "web searches"
+  },
+  {
+    "row": 200,
+    "relation_id": "edge_0201",
+    "source_id": "ent_314",
+    "source": "incremental update module",
+    "relation": "improves",
+    "target_id": "ent_002",
+    "target": "LightRAG"
+  },
+  {
+    "row": 201,
+    "relation_id": "edge_0202",
+    "source_id": "ent_318",
+    "source": "information integration",
+    "relation": "evaluates",
+    "target_id": "ent_450",
+    "target": "RAG model"
+  },
+  {
+    "row": 202,
+    "relation_id": "edge_0203",
+    "source_id": "ent_319",
+    "source": "information retrieval system",
+    "relation": "contains",
+    "target_id": "ent_478",
+    "target": "retrieval augmentation"
+  },
+  {
+    "row": 203,
+    "relation_id": "edge_0204",
+    "source_id": "ent_320",
+    "source": "input",
+    "relation": "depends_on",
+    "target_id": "ent_199",
+    "target": "corpus"
+  },
+  {
+    "row": 204,
+    "relation_id": "edge_0205",
+    "source_id": "ent_321",
+    "source": "Inverse Scaling Law",
+    "relation": "improves",
+    "target_id": "ent_001",
+    "target": "RAG"
+  },
+  {
+    "row": 205,
+    "relation_id": "edge_0206",
+    "source_id": "ent_322",
+    "source": "IRCoT",
+    "relation": "uses",
+    "target_id": "ent_465",
+    "target": "Recursive Retrieval"
+  },
+  {
+    "row": 206,
+    "relation_id": "edge_0207",
+    "source_id": "ent_095",
+    "source": "ITER-RETGEN",
+    "relation": "improves",
+    "target_id": "ent_324",
+    "target": "Iterative Retrieval"
+  },
+  {
+    "row": 207,
+    "relation_id": "edge_0208",
+    "source_id": "ent_324",
+    "source": "Iterative Retrieval",
+    "relation": "addresses",
+    "target_id": "ent_007",
+    "target": "LLMs"
+  },
+  {
+    "row": 208,
+    "relation_id": "edge_0209",
+    "source_id": "ent_326",
+    "source": "Joint Passage Retrieval",
+    "relation": "uses",
+    "target_id": "ent_213",
+    "target": "Dense Hierarchical Retrieval"
+  },
+  {
+    "row": 209,
+    "relation_id": "edge_0210",
+    "source_id": "ent_327",
+    "source": "Kendra",
+    "relation": "builds",
+    "target_id": "ent_001",
+    "target": "RAG"
+  },
+  {
+    "row": 210,
+    "relation_id": "edge_0211",
+    "source_id": "ent_336",
+    "source": "knowledge refinement",
+    "relation": "improves",
+    "target_id": "ent_492",
+    "target": "retrieved documents"
+  },
+  {
+    "row": 211,
+    "relation_id": "edge_0212",
+    "source_id": "ent_337",
+    "source": "knowledge refinement method",
+    "relation": "generates",
+    "target_id": "ent_338",
+    "target": "knowledge strips"
+  },
+  {
+    "row": 212,
+    "relation_id": "edge_0213",
+    "source_id": "ent_337",
+    "source": "knowledge refinement method",
+    "relation": "uses",
+    "target_id": "ent_045",
+    "target": "retrieval evaluator"
+  },
+  {
+    "row": 213,
+    "relation_id": "edge_0214",
+    "source_id": "ent_057",
+    "source": "LangChain",
+    "relation": "contains",
+    "target_id": "ent_001",
+    "target": "RAG"
+  },
+  {
+    "row": 214,
+    "relation_id": "edge_0215",
+    "source_id": "ent_342",
+    "source": "Language Model",
+    "relation": "uses",
+    "target_id": "ent_109",
+    "target": "query complexity"
+  },
+  {
+    "row": 215,
+    "relation_id": "edge_0216",
+    "source_id": "ent_026",
+    "source": "Large Language Models",
+    "relation": "addresses",
+    "target_id": "ent_246",
+    "target": "factual errors"
+  },
+  {
+    "row": 216,
+    "relation_id": "edge_0217",
+    "source_id": "ent_026",
+    "source": "Large Language Models",
+    "relation": "addresses",
+    "target_id": "ent_295",
+    "target": "hallucinations"
+  },
+  {
+    "row": 217,
+    "relation_id": "edge_0218",
+    "source_id": "ent_346",
+    "source": "leaf-level communities",
+    "relation": "contains",
+    "target_id": "ent_035",
+    "target": "community summaries"
+  },
+  {
+    "row": 218,
+    "relation_id": "edge_0219",
+    "source_id": "ent_099",
+    "source": "Leiden community detection",
+    "relation": "uses",
+    "target_id": "ent_292",
+    "target": "graspologic library"
+  },
+  {
+    "row": 219,
+    "relation_id": "edge_0220",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "addresses",
+    "target_id": "ent_193",
+    "target": "comprehensive information retrieval"
+  },
+  {
+    "row": 220,
+    "relation_id": "edge_0221",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "addresses",
+    "target_id": "ent_282",
+    "target": "graph structures"
+  },
+  {
+    "row": 221,
+    "relation_id": "edge_0222",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "addresses",
+    "target_id": "ent_288",
+    "target": "graph-based text indexing"
+  },
+  {
+    "row": 222,
+    "relation_id": "edge_0223",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "addresses",
+    "target_id": "ent_289",
+    "target": "graph-empowered RAG"
+  },
+  {
+    "row": 223,
+    "relation_id": "edge_0224",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "addresses",
+    "target_id": "ent_368",
+    "target": "machine learning metrics"
+  },
+  {
+    "row": 224,
+    "relation_id": "edge_0225",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "compares_with",
+    "target_id": "ent_056",
+    "target": "HyDE"
+  },
+  {
+    "row": 225,
+    "relation_id": "edge_0226",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "compares_with",
+    "target_id": "ent_449",
+    "target": "RAG baseline methods"
+  },
+  {
+    "row": 226,
+    "relation_id": "edge_0227",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "compares_with",
+    "target_id": "ent_063",
+    "target": "RAG models"
+  },
+  {
+    "row": 227,
+    "relation_id": "edge_0228",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "compares_with",
+    "target_id": "ent_504",
+    "target": "RQ-RAG"
+  },
+  {
+    "row": 228,
+    "relation_id": "edge_0229",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "contains",
+    "target_id": "ent_225",
+    "target": "dual-level retrieval"
+  },
+  {
+    "row": 229,
+    "relation_id": "edge_0230",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "contains",
+    "target_id": "ent_281",
+    "target": "graph structure"
+  },
+  {
+    "row": 230,
+    "relation_id": "edge_0231",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "contains",
+    "target_id": "ent_282",
+    "target": "graph structures"
+  },
+  {
+    "row": 231,
+    "relation_id": "edge_0232",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "contains",
+    "target_id": "ent_284",
+    "target": "graph-based Index"
+  },
+  {
+    "row": 232,
+    "relation_id": "edge_0233",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "contains",
+    "target_id": "ent_287",
+    "target": "graph-based retrieval phase"
+  },
+  {
+    "row": 233,
+    "relation_id": "edge_0234",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "contains",
+    "target_id": "ent_365",
+    "target": "low-level retrieval"
+  },
+  {
+    "row": 234,
+    "relation_id": "edge_0235",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "contains",
+    "target_id": "ent_459",
+    "target": "rapid adaptation to new data"
+  },
+  {
+    "row": 235,
+    "relation_id": "edge_0236",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "depends_on",
+    "target_id": "ent_286",
+    "target": "graph-based knowledge structures"
+  },
+  {
+    "row": 236,
+    "relation_id": "edge_0237",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "evaluates",
+    "target_id": "ent_137",
+    "target": "Agriculture dataset"
+  },
+  {
+    "row": 237,
+    "relation_id": "edge_0238",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "evaluates",
+    "target_id": "ent_208",
+    "target": "CS dataset"
+  },
+  {
+    "row": 238,
+    "relation_id": "edge_0239",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "evaluates",
+    "target_id": "ent_003",
+    "target": "GraphRAG"
+  },
+  {
+    "row": 239,
+    "relation_id": "edge_0240",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "evaluates",
+    "target_id": "ent_098",
+    "target": "Legal dataset"
+  },
+  {
+    "row": 240,
+    "relation_id": "edge_0241",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "evaluates",
+    "target_id": "ent_556",
+    "target": "token cost"
+  },
+  {
+    "row": 241,
+    "relation_id": "edge_0242",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "evaluates",
+    "target_id": "ent_563",
+    "target": "UltraDomain"
+  },
+  {
+    "row": 242,
+    "relation_id": "edge_0243",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "generates",
+    "target_id": "ent_018",
+    "target": "Knowledge Graph"
+  },
+  {
+    "row": 243,
+    "relation_id": "edge_0244",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "generates",
+    "target_id": "ent_402",
+    "target": "neighboring nodes"
+  },
+  {
+    "row": 244,
+    "relation_id": "edge_0245",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "improves",
+    "target_id": "ent_190",
+    "target": "community structure"
+  },
+  {
+    "row": 245,
+    "relation_id": "edge_0246",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "improves",
+    "target_id": "ent_053",
+    "target": "diversity"
+  },
+  {
+    "row": 246,
+    "relation_id": "edge_0247",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "improves",
+    "target_id": "ent_231",
+    "target": "enhanced retrieval efficiency"
+  },
+  {
+    "row": 247,
+    "relation_id": "edge_0248",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "improves",
+    "target_id": "ent_363",
+    "target": "local subgraphs"
+  },
+  {
+    "row": 248,
+    "relation_id": "edge_0249",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "improves",
+    "target_id": "ent_475",
+    "target": "Retrieval"
+  },
+  {
+    "row": 249,
+    "relation_id": "edge_0250",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "improves",
+    "target_id": "ent_477",
+    "target": "retrieval accuracy"
+  },
+  {
+    "row": 250,
+    "relation_id": "edge_0251",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "measures",
+    "target_id": "ent_477",
+    "target": "retrieval accuracy"
+  },
+  {
+    "row": 251,
+    "relation_id": "edge_0252",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "uses",
+    "target_id": "ent_131",
+    "target": "abstract queries"
+  },
+  {
+    "row": 252,
+    "relation_id": "edge_0253",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "uses",
+    "target_id": "ent_276",
+    "target": "GPT-4o-mini"
+  },
+  {
+    "row": 253,
+    "relation_id": "edge_0254",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "uses",
+    "target_id": "ent_285",
+    "target": "graph-based indexing"
+  },
+  {
+    "row": 254,
+    "relation_id": "edge_0255",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "uses",
+    "target_id": "ent_299",
+    "target": "High-Level Retrieval"
+  },
+  {
+    "row": 255,
+    "relation_id": "edge_0256",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "uses",
+    "target_id": "ent_302",
+    "target": "high-order relatedness"
+  },
+  {
+    "row": 256,
+    "relation_id": "edge_0257",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "uses",
+    "target_id": "ent_313",
+    "target": "incremental update algorithm"
+  },
+  {
+    "row": 257,
+    "relation_id": "edge_0258",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "uses",
+    "target_id": "ent_329",
+    "target": "Keyword Extraction"
+  },
+  {
+    "row": 258,
+    "relation_id": "edge_0259",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "uses",
+    "target_id": "ent_330",
+    "target": "Keyword Matching"
+  },
+  {
+    "row": 259,
+    "relation_id": "edge_0260",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "uses",
+    "target_id": "ent_019",
+    "target": "LLM"
+  },
+  {
+    "row": 260,
+    "relation_id": "edge_0261",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "uses",
+    "target_id": "ent_007",
+    "target": "LLMs"
+  },
+  {
+    "row": 261,
+    "relation_id": "edge_0262",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "uses",
+    "target_id": "ent_397",
+    "target": "nano vector database"
+  },
+  {
+    "row": 262,
+    "relation_id": "edge_0263",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "uses",
+    "target_id": "ent_532",
+    "target": "specific queries"
+  },
+  {
+    "row": 263,
+    "relation_id": "edge_0264",
+    "source_id": "ent_002",
+    "source": "LightRAG",
+    "relation": "uses",
+    "target_id": "ent_551",
+    "target": "text indexing"
+  },
+  {
+    "row": 264,
+    "relation_id": "edge_0265",
+    "source_id": "ent_040",
+    "source": "LlamaIndex",
+    "relation": "contains",
+    "target_id": "ent_001",
+    "target": "RAG"
+  },
+  {
+    "row": 265,
+    "relation_id": "edge_0266",
+    "source_id": "ent_019",
+    "source": "LLM",
+    "relation": "addresses",
+    "target_id": "ent_108",
+    "target": "query"
+  },
+  {
+    "row": 266,
+    "relation_id": "edge_0267",
+    "source_id": "ent_019",
+    "source": "LLM",
+    "relation": "evaluates",
+    "target_id": "ent_147",
+    "target": "answers"
+  },
+  {
+    "row": 267,
+    "relation_id": "edge_0268",
+    "source_id": "ent_019",
+    "source": "LLM",
+    "relation": "evaluates",
+    "target_id": "ent_179",
+    "target": "claim-based metrics"
+  },
+  {
+    "row": 268,
+    "relation_id": "edge_0269",
+    "source_id": "ent_019",
+    "source": "LLM",
+    "relation": "evaluates",
+    "target_id": "ent_001",
+    "target": "RAG"
+  },
+  {
+    "row": 269,
+    "relation_id": "edge_0270",
+    "source_id": "ent_019",
+    "source": "LLM",
+    "relation": "evaluates",
+    "target_id": "ent_491",
+    "target": "retrieved content"
+  },
+  {
+    "row": 270,
+    "relation_id": "edge_0271",
+    "source_id": "ent_019",
+    "source": "LLM",
+    "relation": "generates",
+    "target_id": "ent_147",
+    "target": "answers"
+  },
+  {
+    "row": 271,
+    "relation_id": "edge_0272",
+    "source_id": "ent_019",
+    "source": "LLM",
+    "relation": "generates",
+    "target_id": "ent_195",
+    "target": "context"
+  },
+  {
+    "row": 272,
+    "relation_id": "edge_0273",
+    "source_id": "ent_019",
+    "source": "LLM",
+    "relation": "generates",
+    "target_id": "ent_433",
+    "target": "QA"
+  },
+  {
+    "row": 273,
+    "relation_id": "edge_0274",
+    "source_id": "ent_019",
+    "source": "LLM",
+    "relation": "improves",
+    "target_id": "ent_047",
+    "target": "Accuracy"
+  },
+  {
+    "row": 274,
+    "relation_id": "edge_0275",
+    "source_id": "ent_019",
+    "source": "LLM",
+    "relation": "uses",
+    "target_id": "ent_023",
+    "target": "Retriever"
+  },
+  {
+    "row": 275,
+    "relation_id": "edge_0276",
+    "source_id": "ent_019",
+    "source": "LLM",
+    "relation": "uses",
+    "target_id": "ent_570",
+    "target": "verification function"
+  },
+  {
+    "row": 276,
+    "relation_id": "edge_0277",
+    "source_id": "ent_351",
+    "source": "LLM based generation module",
+    "relation": "depends_on",
+    "target_id": "ent_059",
+    "target": "metrics"
+  },
+  {
+    "row": 277,
+    "relation_id": "edge_0278",
+    "source_id": "ent_353",
+    "source": "LLM evaluator",
+    "relation": "evaluates",
+    "target_id": "ent_052",
+    "target": "comprehensiveness"
+  },
+  {
+    "row": 278,
+    "relation_id": "edge_0279",
+    "source_id": "ent_353",
+    "source": "LLM evaluator",
+    "relation": "evaluates",
+    "target_id": "ent_219",
+    "target": "directness"
+  },
+  {
+    "row": 279,
+    "relation_id": "edge_0280",
+    "source_id": "ent_353",
+    "source": "LLM evaluator",
+    "relation": "evaluates",
+    "target_id": "ent_053",
+    "target": "diversity"
+  },
+  {
+    "row": 280,
+    "relation_id": "edge_0281",
+    "source_id": "ent_353",
+    "source": "LLM evaluator",
+    "relation": "evaluates",
+    "target_id": "ent_230",
+    "target": "empowerment"
+  },
+  {
+    "row": 281,
+    "relation_id": "edge_0282",
+    "source_id": "ent_358",
+    "source": "LLM-Embedder",
+    "relation": "uses",
+    "target_id": "ent_007",
+    "target": "LLMs"
+  },
+  {
+    "row": 282,
+    "relation_id": "edge_0283",
+    "source_id": "ent_007",
+    "source": "LLMs",
+    "relation": "extracts",
+    "target_id": "ent_233",
+    "target": "entities"
+  },
+  {
+    "row": 283,
+    "relation_id": "edge_0284",
+    "source_id": "ent_007",
+    "source": "LLMs",
+    "relation": "extracts",
+    "target_id": "ent_470",
+    "target": "relationships"
+  },
+  {
+    "row": 284,
+    "relation_id": "edge_0285",
+    "source_id": "ent_007",
+    "source": "LLMs",
+    "relation": "improves",
+    "target_id": "ent_413",
+    "target": "Open-domain QA"
+  },
+  {
+    "row": 285,
+    "relation_id": "edge_0286",
+    "source_id": "ent_361",
+    "source": "LLMs as Prefix",
+    "relation": "contains",
+    "target_id": "ent_258",
+    "target": "GALM"
+  },
+  {
+    "row": 286,
+    "relation_id": "edge_0287",
+    "source_id": "ent_361",
+    "source": "LLMs as Prefix",
+    "relation": "contains",
+    "target_id": "ent_411",
+    "target": "OFA"
+  },
+  {
+    "row": 287,
+    "relation_id": "edge_0288",
+    "source_id": "ent_365",
+    "source": "low-level retrieval",
+    "relation": "compares_with",
+    "target_id": "ent_299",
+    "target": "High-Level Retrieval"
+  },
+  {
+    "row": 288,
+    "relation_id": "edge_0289",
+    "source_id": "ent_367",
+    "source": "LSR",
+    "relation": "uses",
+    "target_id": "ent_019",
+    "target": "LLM"
+  },
+  {
+    "row": 289,
+    "relation_id": "edge_0290",
+    "source_id": "ent_021",
+    "source": "Modular RAG",
+    "relation": "builds",
+    "target_id": "ent_016",
+    "target": "Advanced RAG"
+  },
+  {
+    "row": 290,
+    "relation_id": "edge_0291",
+    "source_id": "ent_021",
+    "source": "Modular RAG",
+    "relation": "builds",
+    "target_id": "ent_010",
+    "target": "Naive RAG"
+  },
+  {
+    "row": 291,
+    "relation_id": "edge_0292",
+    "source_id": "ent_021",
+    "source": "Modular RAG",
+    "relation": "contains",
+    "target_id": "ent_372",
+    "target": "Memory module"
+  },
+  {
+    "row": 292,
+    "relation_id": "edge_0293",
+    "source_id": "ent_021",
+    "source": "Modular RAG",
+    "relation": "contains",
+    "target_id": "ent_426",
+    "target": "Predict module"
+  },
+  {
+    "row": 293,
+    "relation_id": "edge_0294",
+    "source_id": "ent_021",
+    "source": "Modular RAG",
+    "relation": "contains",
+    "target_id": "ent_455",
+    "target": "RAG-Fusion"
+  },
+  {
+    "row": 294,
+    "relation_id": "edge_0295",
+    "source_id": "ent_021",
+    "source": "Modular RAG",
+    "relation": "contains",
+    "target_id": "ent_503",
+    "target": "Routing"
+  },
+  {
+    "row": 295,
+    "relation_id": "edge_0296",
+    "source_id": "ent_021",
+    "source": "Modular RAG",
+    "relation": "contains",
+    "target_id": "ent_511",
+    "target": "Search module"
+  },
+  {
+    "row": 296,
+    "relation_id": "edge_0297",
+    "source_id": "ent_021",
+    "source": "Modular RAG",
+    "relation": "contains",
+    "target_id": "ent_548",
+    "target": "Task Adapter"
+  },
+  {
+    "row": 297,
+    "relation_id": "edge_0298",
+    "source_id": "ent_380",
+    "source": "Modular RAG Flow",
+    "relation": "contains",
+    "target_id": "ent_055",
+    "target": "FLARE"
+  },
+  {
+    "row": 298,
+    "relation_id": "edge_0299",
+    "source_id": "ent_380",
+    "source": "Modular RAG Flow",
+    "relation": "contains",
+    "target_id": "ent_006",
+    "target": "Self-RAG"
+  },
+  {
+    "row": 299,
+    "relation_id": "edge_0300",
+    "source_id": "ent_388",
+    "source": "multi-hop QA",
+    "relation": "addresses",
+    "target_id": "ent_007",
+    "target": "LLMs"
+  },
+  {
+    "row": 300,
+    "relation_id": "edge_0301",
+    "source_id": "ent_388",
+    "source": "multi-hop QA",
+    "relation": "compares_with",
+    "target_id": "ent_413",
+    "target": "Open-domain QA"
+  },
+  {
+    "row": 301,
+    "relation_id": "edge_0302",
+    "source_id": "ent_391",
+    "source": "Multi-Query",
+    "relation": "improves",
+    "target_id": "ent_010",
+    "target": "Naive RAG"
+  },
+  {
+    "row": 302,
+    "relation_id": "edge_0303",
+    "source_id": "ent_393",
+    "source": "multi-step QA",
+    "relation": "compares_with",
+    "target_id": "ent_526",
+    "target": "single-step retrieval"
+  },
+  {
+    "row": 303,
+    "relation_id": "edge_0304",
+    "source_id": "ent_394",
+    "source": "multi-step queries",
+    "relation": "depends_on",
+    "target_id": "ent_046",
+    "target": "retrieval-augmented LLMs"
+  },
+  {
+    "row": 304,
+    "relation_id": "edge_0305",
+    "source_id": "ent_010",
+    "source": "Naive RAG",
+    "relation": "addresses",
+    "target_id": "ent_016",
+    "target": "Advanced RAG"
+  },
+  {
+    "row": 305,
+    "relation_id": "edge_0306",
+    "source_id": "ent_010",
+    "source": "Naive RAG",
+    "relation": "addresses",
+    "target_id": "ent_021",
+    "target": "Modular RAG"
+  },
+  {
+    "row": 306,
+    "relation_id": "edge_0307",
+    "source_id": "ent_010",
+    "source": "Naive RAG",
+    "relation": "contains",
+    "target_id": "ent_178",
+    "target": "chunks"
+  },
+  {
+    "row": 307,
+    "relation_id": "edge_0308",
+    "source_id": "ent_010",
+    "source": "Naive RAG",
+    "relation": "contains",
+    "target_id": "ent_083",
+    "target": "embedding model"
+  },
+  {
+    "row": 308,
+    "relation_id": "edge_0309",
+    "source_id": "ent_010",
+    "source": "Naive RAG",
+    "relation": "contains",
+    "target_id": "ent_567",
+    "target": "user query"
+  },
+  {
+    "row": 309,
+    "relation_id": "edge_0310",
+    "source_id": "ent_010",
+    "source": "Naive RAG",
+    "relation": "contains",
+    "target_id": "ent_568",
+    "target": "vector database"
+  },
+  {
+    "row": 310,
+    "relation_id": "edge_0311",
+    "source_id": "ent_010",
+    "source": "Naive RAG",
+    "relation": "depends_on",
+    "target_id": "ent_019",
+    "target": "LLM"
+  },
+  {
+    "row": 311,
+    "relation_id": "edge_0312",
+    "source_id": "ent_010",
+    "source": "Naive RAG",
+    "relation": "uses",
+    "target_id": "ent_443",
+    "target": "question generation"
+  },
+  {
+    "row": 312,
+    "relation_id": "edge_0313",
+    "source_id": "ent_401",
+    "source": "negative rejection",
+    "relation": "evaluates",
+    "target_id": "ent_450",
+    "target": "RAG model"
+  },
+  {
+    "row": 313,
+    "relation_id": "edge_0314",
+    "source_id": "ent_402",
+    "source": "neighboring nodes",
+    "relation": "contains",
+    "target_id": "ent_363",
+    "target": "local subgraphs"
+  },
+  {
+    "row": 314,
+    "relation_id": "edge_0315",
+    "source_id": "ent_102",
+    "source": "NeoChip",
+    "relation": "depends_on",
+    "target_id": "ent_107",
+    "target": "Quantum Systems"
+  },
+  {
+    "row": 315,
+    "relation_id": "edge_0316",
+    "source_id": "ent_102",
+    "source": "NeoChip",
+    "relation": "generates",
+    "target_id": "ent_107",
+    "target": "Quantum Systems"
+  },
+  {
+    "row": 316,
+    "relation_id": "edge_0317",
+    "source_id": "ent_060",
+    "source": "News dataset",
+    "relation": "compares_with",
+    "target_id": "ent_042",
+    "target": "Podcast dataset"
+  },
+  {
+    "row": 317,
+    "relation_id": "edge_0318",
+    "source_id": "ent_409",
+    "source": "noise robustness",
+    "relation": "evaluates",
+    "target_id": "ent_450",
+    "target": "RAG model"
+  },
+  {
+    "row": 318,
+    "relation_id": "edge_0319",
+    "source_id": "ent_413",
+    "source": "Open-domain QA",
+    "relation": "contains",
+    "target_id": "ent_461",
+    "target": "reader"
+  },
+  {
+    "row": 319,
+    "relation_id": "edge_0320",
+    "source_id": "ent_413",
+    "source": "Open-domain QA",
+    "relation": "contains",
+    "target_id": "ent_023",
+    "target": "Retriever"
+  },
+  {
+    "row": 320,
+    "relation_id": "edge_0321",
+    "source_id": "ent_104",
+    "source": "OpenAI API",
+    "relation": "contains",
+    "target_id": "ent_552",
+    "target": "text-embedding-ada-002"
+  },
+  {
+    "row": 321,
+    "relation_id": "edge_0322",
+    "source_id": "ent_428",
+    "source": "profiling function",
+    "relation": "generates",
+    "target_id": "ent_494",
+    "target": "retrieved information"
+  },
+  {
+    "row": 322,
+    "relation_id": "edge_0323",
+    "source_id": "ent_106",
+    "source": "Q-BLEU-1",
+    "relation": "evaluates",
+    "target_id": "ent_001",
+    "target": "RAG"
+  },
+  {
+    "row": 323,
+    "relation_id": "edge_0324",
+    "source_id": "ent_107",
+    "source": "Quantum Systems",
+    "relation": "extracts",
+    "target_id": "ent_102",
+    "target": "NeoChip"
+  },
+  {
+    "row": 324,
+    "relation_id": "edge_0325",
+    "source_id": "ent_446",
+    "source": "R(⋅)",
+    "relation": "uses",
+    "target_id": "ent_105",
+    "target": "P(⋅)"
+  },
+  {
+    "row": 325,
+    "relation_id": "edge_0326",
+    "source_id": "ent_447",
+    "source": "RA-CM3",
+    "relation": "uses",
+    "target_id": "ent_001",
+    "target": "RAG"
+  },
+  {
+    "row": 326,
+    "relation_id": "edge_0327",
+    "source_id": "ent_448",
+    "source": "RA-DIT",
+    "relation": "improves",
+    "target_id": "ent_019",
+    "target": "LLM"
+  },
+  {
+    "row": 327,
+    "relation_id": "edge_0328",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "addresses",
+    "target_id": "ent_217",
+    "target": "dialog models"
+  },
+  {
+    "row": 328,
+    "relation_id": "edge_0329",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "addresses",
+    "target_id": "ent_295",
+    "target": "hallucinations"
+  },
+  {
+    "row": 329,
+    "relation_id": "edge_0330",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "addresses",
+    "target_id": "ent_019",
+    "target": "LLM"
+  },
+  {
+    "row": 330,
+    "relation_id": "edge_0331",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "addresses",
+    "target_id": "ent_007",
+    "target": "LLMs"
+  },
+  {
+    "row": 331,
+    "relation_id": "edge_0332",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "addresses",
+    "target_id": "ent_442",
+    "target": "Question Answering"
+  },
+  {
+    "row": 332,
+    "relation_id": "edge_0333",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "addresses",
+    "target_id": "ent_064",
+    "target": "REALM"
+  },
+  {
+    "row": 333,
+    "relation_id": "edge_0334",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "addresses",
+    "target_id": "ent_066",
+    "target": "T5"
+  },
+  {
+    "row": 334,
+    "relation_id": "edge_0335",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "builds",
+    "target_id": "ent_009",
+    "target": "BART"
+  },
+  {
+    "row": 335,
+    "relation_id": "edge_0336",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "builds",
+    "target_id": "ent_064",
+    "target": "REALM"
+  },
+  {
+    "row": 336,
+    "relation_id": "edge_0337",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "compares_with",
+    "target_id": "ent_182",
+    "target": "Closed-Book QA"
+  },
+  {
+    "row": 337,
+    "relation_id": "edge_0338",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "compares_with",
+    "target_id": "ent_038",
+    "target": "DPR"
+  },
+  {
+    "row": 338,
+    "relation_id": "edge_0339",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "compares_with",
+    "target_id": "ent_244",
+    "target": "extractive QA"
+  },
+  {
+    "row": 339,
+    "relation_id": "edge_0340",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "compares_with",
+    "target_id": "ent_089",
+    "target": "GPT-2"
+  },
+  {
+    "row": 340,
+    "relation_id": "edge_0341",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "compares_with",
+    "target_id": "ent_007",
+    "target": "LLMs"
+  },
+  {
+    "row": 341,
+    "relation_id": "edge_0342",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "compares_with",
+    "target_id": "ent_429",
+    "target": "prompt engineering"
+  },
+  {
+    "row": 342,
+    "relation_id": "edge_0343",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "compares_with",
+    "target_id": "ent_490",
+    "target": "retrieve-and-edit"
+  },
+  {
+    "row": 343,
+    "relation_id": "edge_0344",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "compares_with",
+    "target_id": "ent_501",
+    "target": "RoBERTa"
+  },
+  {
+    "row": 344,
+    "relation_id": "edge_0345",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "compares_with",
+    "target_id": "ent_066",
+    "target": "T5"
+  },
+  {
+    "row": 345,
+    "relation_id": "edge_0346",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "contains",
+    "target_id": "ent_152",
+    "target": "Augmentation"
+  },
+  {
+    "row": 346,
+    "relation_id": "edge_0347",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "contains",
+    "target_id": "ent_038",
+    "target": "DPR"
+  },
+  {
+    "row": 347,
+    "relation_id": "edge_0348",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "contains",
+    "target_id": "ent_260",
+    "target": "Generation"
+  },
+  {
+    "row": 348,
+    "relation_id": "edge_0349",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "contains",
+    "target_id": "ent_473",
+    "target": "Ret-ChatGPT"
+  },
+  {
+    "row": 349,
+    "relation_id": "edge_0350",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "contains",
+    "target_id": "ent_474",
+    "target": "Ret-LLaMA-chat"
+  },
+  {
+    "row": 350,
+    "relation_id": "edge_0351",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "contains",
+    "target_id": "ent_475",
+    "target": "Retrieval"
+  },
+  {
+    "row": 351,
+    "relation_id": "edge_0352",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "contains",
+    "target_id": "ent_118",
+    "target": "SAIL"
+  },
+  {
+    "row": 352,
+    "relation_id": "edge_0353",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "contains",
+    "target_id": "ent_006",
+    "target": "Self-RAG"
+  },
+  {
+    "row": 353,
+    "relation_id": "edge_0354",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "contains",
+    "target_id": "ent_069",
+    "target": "Wikipedia"
+  },
+  {
+    "row": 354,
+    "relation_id": "edge_0355",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "depends_on",
+    "target_id": "ent_037",
+    "target": "datasets"
+  },
+  {
+    "row": 355,
+    "relation_id": "edge_0356",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "depends_on",
+    "target_id": "ent_007",
+    "target": "LLMs"
+  },
+  {
+    "row": 356,
+    "relation_id": "edge_0357",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "depends_on",
+    "target_id": "ent_492",
+    "target": "retrieved documents"
+  },
+  {
+    "row": 357,
+    "relation_id": "edge_0358",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "evaluates",
+    "target_id": "ent_048",
+    "target": "answer relevance"
+  },
+  {
+    "row": 358,
+    "relation_id": "edge_0359",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "evaluates",
+    "target_id": "ent_036",
+    "target": "context relevance"
+  },
+  {
+    "row": 359,
+    "relation_id": "edge_0360",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "evaluates",
+    "target_id": "ent_206",
+    "target": "CRUD"
+  },
+  {
+    "row": 360,
+    "relation_id": "edge_0361",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "evaluates",
+    "target_id": "ent_078",
+    "target": "CuratedTrec"
+  },
+  {
+    "row": 361,
+    "relation_id": "edge_0362",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "evaluates",
+    "target_id": "ent_237",
+    "target": "evaluation methods"
+  },
+  {
+    "row": 362,
+    "relation_id": "edge_0363",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "evaluates",
+    "target_id": "ent_085",
+    "target": "faithfulness"
+  },
+  {
+    "row": 363,
+    "relation_id": "edge_0364",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "evaluates",
+    "target_id": "ent_028",
+    "target": "Natural Questions"
+  },
+  {
+    "row": 364,
+    "relation_id": "edge_0365",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "evaluates",
+    "target_id": "ent_410",
+    "target": "NQ RAG model"
+  },
+  {
+    "row": 365,
+    "relation_id": "edge_0366",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "evaluates",
+    "target_id": "ent_462",
+    "target": "RECALL"
+  },
+  {
+    "row": 366,
+    "relation_id": "edge_0367",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "evaluates",
+    "target_id": "ent_499",
+    "target": "RGB"
+  },
+  {
+    "row": 367,
+    "relation_id": "edge_0368",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "evaluates",
+    "target_id": "ent_126",
+    "target": "WebQuestions"
+  },
+  {
+    "row": 368,
+    "relation_id": "edge_0369",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "improves",
+    "target_id": "ent_047",
+    "target": "Accuracy"
+  },
+  {
+    "row": 369,
+    "relation_id": "edge_0370",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "improves",
+    "target_id": "ent_013",
+    "target": "ChatGPT"
+  },
+  {
+    "row": 370,
+    "relation_id": "edge_0371",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "improves",
+    "target_id": "ent_184",
+    "target": "code search"
+  },
+  {
+    "row": 371,
+    "relation_id": "edge_0372",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "improves",
+    "target_id": "ent_218",
+    "target": "dialogue generation"
+  },
+  {
+    "row": 372,
+    "relation_id": "edge_0373",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "improves",
+    "target_id": "ent_094",
+    "target": "Information Extraction"
+  },
+  {
+    "row": 373,
+    "relation_id": "edge_0374",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "improves",
+    "target_id": "ent_373",
+    "target": "memory networks"
+  },
+  {
+    "row": 374,
+    "relation_id": "edge_0375",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "improves",
+    "target_id": "ent_413",
+    "target": "Open-domain QA"
+  },
+  {
+    "row": 375,
+    "relation_id": "edge_0376",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "improves",
+    "target_id": "ent_514",
+    "target": "self-correction mechanism"
+  },
+  {
+    "row": 376,
+    "relation_id": "edge_0377",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "uses",
+    "target_id": "ent_224",
+    "target": "DrQA Wikipedia dump"
+  },
+  {
+    "row": 377,
+    "relation_id": "edge_0378",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "uses",
+    "target_id": "ent_019",
+    "target": "LLM"
+  },
+  {
+    "row": 378,
+    "relation_id": "edge_0379",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "uses",
+    "target_id": "ent_385",
+    "target": "MSMARCO NLG task v2.1"
+  },
+  {
+    "row": 379,
+    "relation_id": "edge_0380",
+    "source_id": "ent_001",
+    "source": "RAG",
+    "relation": "uses",
+    "target_id": "ent_537",
+    "target": "Step-back Prompting"
+  },
+  {
+    "row": 380,
+    "relation_id": "edge_0381",
+    "source_id": "ent_063",
+    "source": "RAG models",
+    "relation": "depends_on",
+    "target_id": "ent_550",
+    "target": "technology stacks"
+  },
+  {
+    "row": 381,
+    "relation_id": "edge_0382",
+    "source_id": "ent_111",
+    "source": "RAG system",
+    "relation": "improves",
+    "target_id": "ent_319",
+    "target": "information retrieval system"
+  },
+  {
+    "row": 382,
+    "relation_id": "edge_0383",
+    "source_id": "ent_454",
+    "source": "RAG toolkits",
+    "relation": "builds",
+    "target_id": "ent_232",
+    "target": "enterprise applications"
+  },
+  {
+    "row": 383,
+    "relation_id": "edge_0384",
+    "source_id": "ent_014",
+    "source": "RAG-Sequence",
+    "relation": "compares_with",
+    "target_id": "ent_009",
+    "target": "BART"
+  },
+  {
+    "row": 384,
+    "relation_id": "edge_0385",
+    "source_id": "ent_014",
+    "source": "RAG-Sequence",
+    "relation": "compares_with",
+    "target_id": "ent_022",
+    "target": "RAG-Token"
+  },
+  {
+    "row": 385,
+    "relation_id": "edge_0386",
+    "source_id": "ent_014",
+    "source": "RAG-Sequence",
+    "relation": "evaluates",
+    "target_id": "ent_412",
+    "target": "Open MS-MARCO NLG"
+  },
+  {
+    "row": 386,
+    "relation_id": "edge_0387",
+    "source_id": "ent_014",
+    "source": "RAG-Sequence",
+    "relation": "improves",
+    "target_id": "ent_009",
+    "target": "BART"
+  },
+  {
+    "row": 387,
+    "relation_id": "edge_0388",
+    "source_id": "ent_014",
+    "source": "RAG-Sequence",
+    "relation": "improves",
+    "target_id": "ent_024",
+    "target": "generator"
+  },
+  {
+    "row": 388,
+    "relation_id": "edge_0389",
+    "source_id": "ent_014",
+    "source": "RAG-Sequence",
+    "relation": "uses",
+    "target_id": "ent_024",
+    "target": "generator"
+  },
+  {
+    "row": 389,
+    "relation_id": "edge_0390",
+    "source_id": "ent_014",
+    "source": "RAG-Sequence",
+    "relation": "uses",
+    "target_id": "ent_023",
+    "target": "Retriever"
+  },
+  {
+    "row": 390,
+    "relation_id": "edge_0391",
+    "source_id": "ent_022",
+    "source": "RAG-Token",
+    "relation": "compares_with",
+    "target_id": "ent_009",
+    "target": "BART"
+  },
+  {
+    "row": 391,
+    "relation_id": "edge_0392",
+    "source_id": "ent_022",
+    "source": "RAG-Token",
+    "relation": "compares_with",
+    "target_id": "ent_014",
+    "target": "RAG-Sequence"
+  },
+  {
+    "row": 392,
+    "relation_id": "edge_0393",
+    "source_id": "ent_022",
+    "source": "RAG-Token",
+    "relation": "improves",
+    "target_id": "ent_024",
+    "target": "generator"
+  },
+  {
+    "row": 393,
+    "relation_id": "edge_0394",
+    "source_id": "ent_022",
+    "source": "RAG-Token",
+    "relation": "uses",
+    "target_id": "ent_157",
+    "target": "beam decoder"
+  },
+  {
+    "row": 394,
+    "relation_id": "edge_0395",
+    "source_id": "ent_022",
+    "source": "RAG-Token",
+    "relation": "uses",
+    "target_id": "ent_024",
+    "target": "generator"
+  },
+  {
+    "row": 395,
+    "relation_id": "edge_0396",
+    "source_id": "ent_022",
+    "source": "RAG-Token",
+    "relation": "uses",
+    "target_id": "ent_023",
+    "target": "Retriever"
+  },
+  {
+    "row": 396,
+    "relation_id": "edge_0397",
+    "source_id": "ent_044",
+    "source": "Ragas",
+    "relation": "compares_with",
+    "target_id": "ent_271",
+    "target": "GPT Ranking"
+  },
+  {
+    "row": 397,
+    "relation_id": "edge_0398",
+    "source_id": "ent_044",
+    "source": "Ragas",
+    "relation": "compares_with",
+    "target_id": "ent_272",
+    "target": "GPT Score"
+  },
+  {
+    "row": 398,
+    "relation_id": "edge_0399",
+    "source_id": "ent_044",
+    "source": "Ragas",
+    "relation": "contains",
+    "target_id": "ent_057",
+    "target": "LangChain"
+  },
+  {
+    "row": 399,
+    "relation_id": "edge_0400",
+    "source_id": "ent_044",
+    "source": "Ragas",
+    "relation": "contains",
+    "target_id": "ent_040",
+    "target": "LlamaIndex"
+  },
+  {
+    "row": 400,
+    "relation_id": "edge_0401",
+    "source_id": "ent_044",
+    "source": "Ragas",
+    "relation": "contains",
+    "target_id": "ent_059",
+    "target": "metrics"
+  },
+  {
+    "row": 401,
+    "relation_id": "edge_0402",
+    "source_id": "ent_044",
+    "source": "Ragas",
+    "relation": "evaluates",
+    "target_id": "ent_146",
+    "target": "Answer Relevancy"
+  },
+  {
+    "row": 402,
+    "relation_id": "edge_0403",
+    "source_id": "ent_044",
+    "source": "Ragas",
+    "relation": "evaluates",
+    "target_id": "ent_036",
+    "target": "context relevance"
+  },
+  {
+    "row": 403,
+    "relation_id": "edge_0404",
+    "source_id": "ent_044",
+    "source": "Ragas",
+    "relation": "evaluates",
+    "target_id": "ent_085",
+    "target": "faithfulness"
+  },
+  {
+    "row": 404,
+    "relation_id": "edge_0405",
+    "source_id": "ent_044",
+    "source": "Ragas",
+    "relation": "evaluates",
+    "target_id": "ent_012",
+    "target": "retrieval-augmented generation"
+  },
+  {
+    "row": 405,
+    "relation_id": "edge_0406",
+    "source_id": "ent_044",
+    "source": "Ragas",
+    "relation": "evaluates",
+    "target_id": "ent_032",
+    "target": "WikiEval"
+  },
+  {
+    "row": 406,
+    "relation_id": "edge_0407",
+    "source_id": "ent_044",
+    "source": "Ragas",
+    "relation": "improves",
+    "target_id": "ent_453",
+    "target": "RAG systems"
+  },
+  {
+    "row": 407,
+    "relation_id": "edge_0408",
+    "source_id": "ent_044",
+    "source": "Ragas",
+    "relation": "uses",
+    "target_id": "ent_007",
+    "target": "LLMs"
+  },
+  {
+    "row": 408,
+    "relation_id": "edge_0409",
+    "source_id": "ent_457",
+    "source": "RALLE",
+    "relation": "evaluates",
+    "target_id": "ent_063",
+    "target": "RAG models"
+  },
+  {
+    "row": 409,
+    "relation_id": "edge_0410",
+    "source_id": "ent_458",
+    "source": "RALMs",
+    "relation": "improves",
+    "target_id": "ent_023",
+    "target": "Retriever"
+  },
+  {
+    "row": 410,
+    "relation_id": "edge_0411",
+    "source_id": "ent_004",
+    "source": "RAPTOR",
+    "relation": "addresses",
+    "target_id": "ent_445",
+    "target": "question-answering tasks"
+  },
+  {
+    "row": 411,
+    "relation_id": "edge_0412",
+    "source_id": "ent_004",
+    "source": "RAPTOR",
+    "relation": "builds",
+    "target_id": "ent_075",
+    "target": "clustering"
+  },
+  {
+    "row": 412,
+    "relation_id": "edge_0413",
+    "source_id": "ent_004",
+    "source": "RAPTOR",
+    "relation": "compares_with",
+    "target_id": "ent_017",
+    "target": "BM25"
+  },
+  {
+    "row": 413,
+    "relation_id": "edge_0414",
+    "source_id": "ent_004",
+    "source": "RAPTOR",
+    "relation": "compares_with",
+    "target_id": "ent_214",
+    "target": "Dense Passage Retrieval"
+  },
+  {
+    "row": 414,
+    "relation_id": "edge_0415",
+    "source_id": "ent_004",
+    "source": "RAPTOR",
+    "relation": "compares_with",
+    "target_id": "ent_038",
+    "target": "DPR"
+  },
+  {
+    "row": 415,
+    "relation_id": "edge_0416",
+    "source_id": "ent_004",
+    "source": "RAPTOR",
+    "relation": "contains",
+    "target_id": "ent_183",
+    "target": "clustering algorithm"
+  },
+  {
+    "row": 416,
+    "relation_id": "edge_0417",
+    "source_id": "ent_004",
+    "source": "RAPTOR",
+    "relation": "contains",
+    "target_id": "ent_342",
+    "target": "Language Model"
+  },
+  {
+    "row": 417,
+    "relation_id": "edge_0418",
+    "source_id": "ent_004",
+    "source": "RAPTOR",
+    "relation": "contains",
+    "target_id": "ent_398",
+    "target": "NarrativeQA dataset"
+  },
+  {
+    "row": 418,
+    "relation_id": "edge_0419",
+    "source_id": "ent_004",
+    "source": "RAPTOR",
+    "relation": "contains",
+    "target_id": "ent_067",
+    "target": "tree traversal"
+  },
+  {
+    "row": 419,
+    "relation_id": "edge_0420",
+    "source_id": "ent_004",
+    "source": "RAPTOR",
+    "relation": "evaluates",
+    "target_id": "ent_090",
+    "target": "GPT-3"
+  },
+  {
+    "row": 420,
+    "relation_id": "edge_0421",
+    "source_id": "ent_004",
+    "source": "RAPTOR",
+    "relation": "evaluates",
+    "target_id": "ent_025",
+    "target": "GPT-4"
+  },
+  {
+    "row": 421,
+    "relation_id": "edge_0422",
+    "source_id": "ent_004",
+    "source": "RAPTOR",
+    "relation": "evaluates",
+    "target_id": "ent_439",
+    "target": "QuALITY dataset"
+  },
+  {
+    "row": 422,
+    "relation_id": "edge_0423",
+    "source_id": "ent_004",
+    "source": "RAPTOR",
+    "relation": "evaluates",
+    "target_id": "ent_068",
+    "target": "UnifiedQA"
+  },
+  {
+    "row": 423,
+    "relation_id": "edge_0424",
+    "source_id": "ent_004",
+    "source": "RAPTOR",
+    "relation": "generates",
+    "target_id": "ent_041",
+    "target": "NarrativeQA"
+  },
+  {
+    "row": 424,
+    "relation_id": "edge_0425",
+    "source_id": "ent_004",
+    "source": "RAPTOR",
+    "relation": "generates",
+    "target_id": "ent_030",
+    "target": "QASPER"
+  },
+  {
+    "row": 425,
+    "relation_id": "edge_0426",
+    "source_id": "ent_004",
+    "source": "RAPTOR",
+    "relation": "improves",
+    "target_id": "ent_017",
+    "target": "BM25"
+  },
+  {
+    "row": 426,
+    "relation_id": "edge_0427",
+    "source_id": "ent_004",
+    "source": "RAPTOR",
+    "relation": "improves",
+    "target_id": "ent_187",
+    "target": "CoLISA"
+  },
+  {
+    "row": 427,
+    "relation_id": "edge_0428",
+    "source_id": "ent_004",
+    "source": "RAPTOR",
+    "relation": "improves",
+    "target_id": "ent_038",
+    "target": "DPR"
+  },
+  {
+    "row": 428,
+    "relation_id": "edge_0429",
+    "source_id": "ent_004",
+    "source": "RAPTOR",
+    "relation": "improves",
+    "target_id": "ent_438",
+    "target": "QuALITY benchmark"
+  },
+  {
+    "row": 429,
+    "relation_id": "edge_0430",
+    "source_id": "ent_004",
+    "source": "RAPTOR",
+    "relation": "improves",
+    "target_id": "ent_483",
+    "target": "retrieval process"
+  },
+  {
+    "row": 430,
+    "relation_id": "edge_0431",
+    "source_id": "ent_004",
+    "source": "RAPTOR",
+    "relation": "improves",
+    "target_id": "ent_559",
+    "target": "traditional retrieval methods"
+  },
+  {
+    "row": 431,
+    "relation_id": "edge_0432",
+    "source_id": "ent_004",
+    "source": "RAPTOR",
+    "relation": "measures",
+    "target_id": "ent_073",
+    "target": "BLEU"
+  },
+  {
+    "row": 432,
+    "relation_id": "edge_0433",
+    "source_id": "ent_004",
+    "source": "RAPTOR",
+    "relation": "measures",
+    "target_id": "ent_054",
+    "target": "F1"
+  },
+  {
+    "row": 433,
+    "relation_id": "edge_0434",
+    "source_id": "ent_004",
+    "source": "RAPTOR",
+    "relation": "uses",
+    "target_id": "ent_077",
+    "target": "cosine similarity"
+  },
+  {
+    "row": 434,
+    "relation_id": "edge_0435",
+    "source_id": "ent_004",
+    "source": "RAPTOR",
+    "relation": "uses",
+    "target_id": "ent_090",
+    "target": "GPT-3"
+  },
+  {
+    "row": 435,
+    "relation_id": "edge_0436",
+    "source_id": "ent_004",
+    "source": "RAPTOR",
+    "relation": "uses",
+    "target_id": "ent_092",
+    "target": "gpt-3.5-turbo"
+  },
+  {
+    "row": 436,
+    "relation_id": "edge_0437",
+    "source_id": "ent_004",
+    "source": "RAPTOR",
+    "relation": "uses",
+    "target_id": "ent_408",
+    "target": "node embeddings"
+  },
+  {
+    "row": 437,
+    "relation_id": "edge_0438",
+    "source_id": "ent_004",
+    "source": "RAPTOR",
+    "relation": "uses",
+    "target_id": "ent_440",
+    "target": "query vector"
+  },
+  {
+    "row": 438,
+    "relation_id": "edge_0439",
+    "source_id": "ent_004",
+    "source": "RAPTOR",
+    "relation": "uses",
+    "target_id": "ent_067",
+    "target": "tree traversal"
+  },
+  {
+    "row": 439,
+    "relation_id": "edge_0440",
+    "source_id": "ent_460",
+    "source": "RBPS",
+    "relation": "uses",
+    "target_id": "ent_001",
+    "target": "RAG"
+  },
+  {
+    "row": 440,
+    "relation_id": "edge_0441",
+    "source_id": "ent_461",
+    "source": "reader",
+    "relation": "addresses",
+    "target_id": "ent_294",
+    "target": "hallucination"
+  },
+  {
+    "row": 441,
+    "relation_id": "edge_0442",
+    "source_id": "ent_465",
+    "source": "Recursive Retrieval",
+    "relation": "addresses",
+    "target_id": "ent_390",
+    "target": "multi-hop retrieval"
+  },
+  {
+    "row": 442,
+    "relation_id": "edge_0443",
+    "source_id": "ent_466",
+    "source": "recursive-abstractive summarization model",
+    "relation": "improves",
+    "target_id": "ent_540",
+    "target": "summarization/snippet model"
+  },
+  {
+    "row": 443,
+    "relation_id": "edge_0444",
+    "source_id": "ent_471",
+    "source": "relevance score",
+    "relation": "generates",
+    "target_id": "ent_200",
+    "target": "Correct"
+  },
+  {
+    "row": 444,
+    "relation_id": "edge_0445",
+    "source_id": "ent_478",
+    "source": "retrieval augmentation",
+    "relation": "improves",
+    "target_id": "ent_026",
+    "target": "Large Language Models"
+  },
+  {
+    "row": 445,
+    "relation_id": "edge_0446",
+    "source_id": "ent_114",
+    "source": "Retrieval Component",
+    "relation": "contains",
+    "target_id": "ent_210",
+    "target": "Data Indexer"
+  },
+  {
+    "row": 446,
+    "relation_id": "edge_0447",
+    "source_id": "ent_114",
+    "source": "Retrieval Component",
+    "relation": "contains",
+    "target_id": "ent_211",
+    "target": "Data Retriever"
+  },
+  {
+    "row": 447,
+    "relation_id": "edge_0448",
+    "source_id": "ent_114",
+    "source": "Retrieval Component",
+    "relation": "evaluates",
+    "target_id": "ent_001",
+    "target": "RAG"
+  },
+  {
+    "row": 448,
+    "relation_id": "edge_0449",
+    "source_id": "ent_045",
+    "source": "retrieval evaluator",
+    "relation": "evaluates",
+    "target_id": "ent_061",
+    "target": "PopQA dataset"
+  },
+  {
+    "row": 449,
+    "relation_id": "edge_0450",
+    "source_id": "ent_045",
+    "source": "retrieval evaluator",
+    "relation": "evaluates",
+    "target_id": "ent_471",
+    "target": "relevance score"
+  },
+  {
+    "row": 450,
+    "relation_id": "edge_0451",
+    "source_id": "ent_481",
+    "source": "retrieval index",
+    "relation": "improves",
+    "target_id": "ent_001",
+    "target": "RAG"
+  },
+  {
+    "row": 451,
+    "relation_id": "edge_0452",
+    "source_id": "ent_483",
+    "source": "retrieval process",
+    "relation": "improves",
+    "target_id": "ent_260",
+    "target": "Generation"
+  },
+  {
+    "row": 452,
+    "relation_id": "edge_0453",
+    "source_id": "ent_485",
+    "source": "retrieval system",
+    "relation": "depends_on",
+    "target_id": "ent_059",
+    "target": "metrics"
+  },
+  {
+    "row": 453,
+    "relation_id": "edge_0454",
+    "source_id": "ent_486",
+    "source": "retrieval techniques",
+    "relation": "improves",
+    "target_id": "ent_026",
+    "target": "Large Language Models"
+  },
+  {
+    "row": 454,
+    "relation_id": "edge_0455",
+    "source_id": "ent_012",
+    "source": "retrieval-augmented generation",
+    "relation": "builds",
+    "target_id": "ent_262",
+    "target": "Generation Component"
+  },
+  {
+    "row": 455,
+    "relation_id": "edge_0456",
+    "source_id": "ent_012",
+    "source": "retrieval-augmented generation",
+    "relation": "builds",
+    "target_id": "ent_114",
+    "target": "Retrieval Component"
+  },
+  {
+    "row": 456,
+    "relation_id": "edge_0457",
+    "source_id": "ent_012",
+    "source": "retrieval-augmented generation",
+    "relation": "improves",
+    "target_id": "ent_026",
+    "target": "Large Language Models"
+  },
+  {
+    "row": 457,
+    "relation_id": "edge_0458",
+    "source_id": "ent_012",
+    "source": "retrieval-augmented generation",
+    "relation": "uses",
+    "target_id": "ent_344",
+    "target": "Language Models"
+  },
+  {
+    "row": 458,
+    "relation_id": "edge_0459",
+    "source_id": "ent_065",
+    "source": "Retrieval-Augmented Generation (RAG)",
+    "relation": "addresses",
+    "target_id": "ent_096",
+    "target": "Large Language Models (LLMs)"
+  },
+  {
+    "row": 459,
+    "relation_id": "edge_0460",
+    "source_id": "ent_065",
+    "source": "Retrieval-Augmented Generation (RAG)",
+    "relation": "contains",
+    "target_id": "ent_016",
+    "target": "Advanced RAG"
+  },
+  {
+    "row": 460,
+    "relation_id": "edge_0461",
+    "source_id": "ent_065",
+    "source": "Retrieval-Augmented Generation (RAG)",
+    "relation": "contains",
+    "target_id": "ent_236",
+    "target": "evaluation framework"
+  },
+  {
+    "row": 461,
+    "relation_id": "edge_0462",
+    "source_id": "ent_065",
+    "source": "Retrieval-Augmented Generation (RAG)",
+    "relation": "contains",
+    "target_id": "ent_021",
+    "target": "Modular RAG"
+  },
+  {
+    "row": 462,
+    "relation_id": "edge_0463",
+    "source_id": "ent_065",
+    "source": "Retrieval-Augmented Generation (RAG)",
+    "relation": "contains",
+    "target_id": "ent_010",
+    "target": "Naive RAG"
+  },
+  {
+    "row": 463,
+    "relation_id": "edge_0464",
+    "source_id": "ent_065",
+    "source": "Retrieval-Augmented Generation (RAG)",
+    "relation": "depends_on",
+    "target_id": "ent_425",
+    "target": "Pre-Training Models (PTM)"
+  },
+  {
+    "row": 464,
+    "relation_id": "edge_0465",
+    "source_id": "ent_065",
+    "source": "Retrieval-Augmented Generation (RAG)",
+    "relation": "improves",
+    "target_id": "ent_096",
+    "target": "Large Language Models (LLMs)"
+  },
+  {
+    "row": 465,
+    "relation_id": "edge_0466",
+    "source_id": "ent_046",
+    "source": "retrieval-augmented LLMs",
+    "relation": "addresses",
+    "target_id": "ent_026",
+    "target": "Large Language Models"
+  },
+  {
+    "row": 466,
+    "relation_id": "edge_0467",
+    "source_id": "ent_046",
+    "source": "retrieval-augmented LLMs",
+    "relation": "addresses",
+    "target_id": "ent_435",
+    "target": "QA tasks"
+  },
+  {
+    "row": 467,
+    "relation_id": "edge_0468",
+    "source_id": "ent_046",
+    "source": "retrieval-augmented LLMs",
+    "relation": "addresses",
+    "target_id": "ent_109",
+    "target": "query complexity"
+  },
+  {
+    "row": 468,
+    "relation_id": "edge_0469",
+    "source_id": "ent_046",
+    "source": "retrieval-augmented LLMs",
+    "relation": "contains",
+    "target_id": "ent_333",
+    "target": "knowledge base"
+  },
+  {
+    "row": 469,
+    "relation_id": "edge_0470",
+    "source_id": "ent_046",
+    "source": "retrieval-augmented LLMs",
+    "relation": "improves",
+    "target_id": "ent_133",
+    "target": "adaptive QA system"
+  },
+  {
+    "row": 470,
+    "relation_id": "edge_0471",
+    "source_id": "ent_492",
+    "source": "retrieved documents",
+    "relation": "contains",
+    "target_id": "ent_334",
+    "target": "knowledge corpus"
+  },
+  {
+    "row": 471,
+    "relation_id": "edge_0472",
+    "source_id": "ent_023",
+    "source": "Retriever",
+    "relation": "depends_on",
+    "target_id": "ent_024",
+    "target": "generator"
+  },
+  {
+    "row": 472,
+    "relation_id": "edge_0473",
+    "source_id": "ent_023",
+    "source": "Retriever",
+    "relation": "generates",
+    "target_id": "ent_081",
+    "target": "documents"
+  },
+  {
+    "row": 473,
+    "relation_id": "edge_0474",
+    "source_id": "ent_023",
+    "source": "Retriever",
+    "relation": "generates",
+    "target_id": "ent_418",
+    "target": "output"
+  },
+  {
+    "row": 474,
+    "relation_id": "edge_0475",
+    "source_id": "ent_023",
+    "source": "Retriever",
+    "relation": "retrieves",
+    "target_id": "ent_081",
+    "target": "documents"
+  },
+  {
+    "row": 475,
+    "relation_id": "edge_0476",
+    "source_id": "ent_023",
+    "source": "Retriever",
+    "relation": "uses",
+    "target_id": "ent_014",
+    "target": "RAG-Sequence"
+  },
+  {
+    "row": 476,
+    "relation_id": "edge_0477",
+    "source_id": "ent_023",
+    "source": "Retriever",
+    "relation": "uses",
+    "target_id": "ent_022",
+    "target": "RAG-Token"
+  },
+  {
+    "row": 477,
+    "relation_id": "edge_0478",
+    "source_id": "ent_497",
+    "source": "Reverse HyDE",
+    "relation": "improves",
+    "target_id": "ent_475",
+    "target": "Retrieval"
+  },
+  {
+    "row": 478,
+    "relation_id": "edge_0479",
+    "source_id": "ent_006",
+    "source": "Self-RAG",
+    "relation": "builds",
+    "target_id": "ent_198",
+    "target": "Contriever"
+  },
+  {
+    "row": 479,
+    "relation_id": "edge_0480",
+    "source_id": "ent_006",
+    "source": "Self-RAG",
+    "relation": "contains",
+    "target_id": "ent_468",
+    "target": "reflection tokens"
+  },
+  {
+    "row": 480,
+    "relation_id": "edge_0481",
+    "source_id": "ent_006",
+    "source": "Self-RAG",
+    "relation": "evaluates",
+    "target_id": "ent_029",
+    "target": "PopQA"
+  },
+  {
+    "row": 481,
+    "relation_id": "edge_0482",
+    "source_id": "ent_006",
+    "source": "Self-RAG",
+    "relation": "improves",
+    "target_id": "ent_514",
+    "target": "self-correction mechanism"
+  },
+  {
+    "row": 482,
+    "relation_id": "edge_0483",
+    "source_id": "ent_006",
+    "source": "Self-RAG",
+    "relation": "measures",
+    "target_id": "ent_254",
+    "target": "FLOPs"
+  },
+  {
+    "row": 483,
+    "relation_id": "edge_0484",
+    "source_id": "ent_006",
+    "source": "Self-RAG",
+    "relation": "uses",
+    "target_id": "ent_205",
+    "target": "critic scores"
+  },
+  {
+    "row": 484,
+    "relation_id": "edge_0485",
+    "source_id": "ent_120",
+    "source": "SelfCheckGPT",
+    "relation": "addresses",
+    "target_id": "ent_013",
+    "target": "ChatGPT"
+  },
+  {
+    "row": 485,
+    "relation_id": "edge_0486",
+    "source_id": "ent_120",
+    "source": "SelfCheckGPT",
+    "relation": "addresses",
+    "target_id": "ent_025",
+    "target": "GPT-4"
+  },
+  {
+    "row": 486,
+    "relation_id": "edge_0487",
+    "source_id": "ent_520",
+    "source": "Semantic Router",
+    "relation": "routes_to",
+    "target_id": "ent_108",
+    "target": "query"
+  },
+  {
+    "row": 487,
+    "relation_id": "edge_0488",
+    "source_id": "ent_525",
+    "source": "single-hop queries",
+    "relation": "compares_with",
+    "target_id": "ent_394",
+    "target": "multi-step queries"
+  },
+  {
+    "row": 488,
+    "relation_id": "edge_0489",
+    "source_id": "ent_528",
+    "source": "SLM",
+    "relation": "uses",
+    "target_id": "ent_251",
+    "target": "Filter-Reranker"
+  },
+  {
+    "row": 489,
+    "relation_id": "edge_0490",
+    "source_id": "ent_529",
+    "source": "Small2Big",
+    "relation": "improves",
+    "target_id": "ent_475",
+    "target": "Retrieval"
+  },
+  {
+    "row": 490,
+    "relation_id": "edge_0491",
+    "source_id": "ent_531",
+    "source": "SpanBERT",
+    "relation": "uses",
+    "target_id": "ent_053",
+    "target": "diversity"
+  },
+  {
+    "row": 491,
+    "relation_id": "edge_0492",
+    "source_id": "ent_534",
+    "source": "SS",
+    "relation": "uses",
+    "target_id": "ent_015",
+    "target": "vector RAG"
+  },
+  {
+    "row": 492,
+    "relation_id": "edge_0493",
+    "source_id": "ent_535",
+    "source": "statements",
+    "relation": "extracts",
+    "target_id": "ent_195",
+    "target": "context"
+  },
+  {
+    "row": 493,
+    "relation_id": "edge_0494",
+    "source_id": "ent_539",
+    "source": "Sub-Query",
+    "relation": "improves",
+    "target_id": "ent_010",
+    "target": "Naive RAG"
+  },
+  {
+    "row": 494,
+    "relation_id": "edge_0495",
+    "source_id": "ent_544",
+    "source": "T5-based retrieval evaluator",
+    "relation": "improves",
+    "target_id": "ent_045",
+    "target": "retrieval evaluator"
+  },
+  {
+    "row": 495,
+    "relation_id": "edge_0496",
+    "source_id": "ent_545",
+    "source": "T5-Large",
+    "relation": "uses",
+    "target_id": "ent_006",
+    "target": "Self-RAG"
+  },
+  {
+    "row": 496,
+    "relation_id": "edge_0497",
+    "source_id": "ent_552",
+    "source": "text-embedding-ada-002",
+    "relation": "generates",
+    "target_id": "ent_229",
+    "target": "Embeddings"
+  },
+  {
+    "row": 497,
+    "relation_id": "edge_0498",
+    "source_id": "ent_122",
+    "source": "TF-IDF",
+    "relation": "compares_with",
+    "target_id": "ent_017",
+    "target": "BM25"
+  },
+  {
+    "row": 498,
+    "relation_id": "edge_0499",
+    "source_id": "ent_554",
+    "source": "Thorough Decoding",
+    "relation": "improves",
+    "target_id": "ent_014",
+    "target": "RAG-Sequence"
+  },
+  {
+    "row": 499,
+    "relation_id": "edge_0500",
+    "source_id": "ent_555",
+    "source": "ToC",
+    "relation": "uses",
+    "target_id": "ent_465",
+    "target": "Recursive Retrieval"
+  },
+  {
+    "row": 500,
+    "relation_id": "edge_0501",
+    "source_id": "ent_124",
+    "source": "training datasets",
+    "relation": "depends_on",
+    "target_id": "ent_110",
+    "target": "query-complexity classifier"
+  },
+  {
+    "row": 501,
+    "relation_id": "edge_0502",
+    "source_id": "ent_067",
+    "source": "tree traversal",
+    "relation": "uses",
+    "target_id": "ent_077",
+    "target": "cosine similarity"
+  },
+  {
+    "row": 502,
+    "relation_id": "edge_0503",
+    "source_id": "ent_560",
+    "source": "TruLens",
+    "relation": "uses",
+    "target_id": "ent_007",
+    "target": "LLMs"
+  },
+  {
+    "row": 503,
+    "relation_id": "edge_0504",
+    "source_id": "ent_563",
+    "source": "UltraDomain",
+    "relation": "contains",
+    "target_id": "ent_136",
+    "target": "Agriculture"
+  },
+  {
+    "row": 504,
+    "relation_id": "edge_0505",
+    "source_id": "ent_563",
+    "source": "UltraDomain",
+    "relation": "contains",
+    "target_id": "ent_207",
+    "target": "CS"
+  },
+  {
+    "row": 505,
+    "relation_id": "edge_0506",
+    "source_id": "ent_563",
+    "source": "UltraDomain",
+    "relation": "contains",
+    "target_id": "ent_097",
+    "target": "Legal"
+  },
+  {
+    "row": 506,
+    "relation_id": "edge_0507",
+    "source_id": "ent_563",
+    "source": "UltraDomain",
+    "relation": "contains",
+    "target_id": "ent_378",
+    "target": "Mixed"
+  },
+  {
+    "row": 507,
+    "relation_id": "edge_0508",
+    "source_id": "ent_564",
+    "source": "UMAP",
+    "relation": "contains",
+    "target_id": "ent_075",
+    "target": "clustering"
+  },
+  {
+    "row": 508,
+    "relation_id": "edge_0509",
+    "source_id": "ent_564",
+    "source": "UMAP",
+    "relation": "improves",
+    "target_id": "ent_267",
+    "target": "GMMs"
+  },
+  {
+    "row": 509,
+    "relation_id": "edge_0510",
+    "source_id": "ent_566",
+    "source": "urban air quality",
+    "relation": "improves",
+    "target_id": "ent_432",
+    "target": "public transportation"
+  },
+  {
+    "row": 510,
+    "relation_id": "edge_0511",
+    "source_id": "ent_015",
+    "source": "vector RAG",
+    "relation": "compares_with",
+    "target_id": "ent_265",
+    "target": "global search"
+  },
+  {
+    "row": 511,
+    "relation_id": "edge_0512",
+    "source_id": "ent_574",
+    "source": "Weaviate",
+    "relation": "builds",
+    "target_id": "ent_001",
+    "target": "RAG"
+  },
+  {
+    "row": 512,
+    "relation_id": "edge_0513",
+    "source_id": "ent_032",
+    "source": "WikiEval",
+    "relation": "contains",
+    "target_id": "ent_013",
+    "target": "ChatGPT"
+  }
+]

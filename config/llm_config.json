@@ -1,0 +1,8 @@
+{
+  "backend": "real_llm",
+  "model": "gpt-4o-mini",
+  "max_chunks": 2000,
+  "retry_on_parse_error": true,
+  "temperature": 0,
+  "max_output_tokens": 700
+}
