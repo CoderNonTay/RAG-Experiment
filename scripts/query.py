@@ -18,8 +18,10 @@ if hasattr(sys.stderr, "reconfigure"):
 from src.common.utils import project_root
 from src.embedding.embedding_model import run_naive_dense_query
 from src.naive_rag.pipeline import run_naive_query
-from src.retrieval.artifact_retriever import retrieve_artifact_rag
-from src.retrieval.lightrag_dual_retriever import retrieve_lightrag_dual
+from src.retrieval.artifact_retriever import retrieve_artifact_rag, retrieve_graphrag_paper, retrieve_graphrag_opt
+from src.retrieval.lightrag_dual_retriever import retrieve_lightrag_opt, retrieve_lightrag_paper
+from src.retrieval.dense_variants import retrieve_dense_rerank, retrieve_dense_qopt, retrieve_dense_rerank_qopt
+from src.raptor import retrieve_raptor, retrieve_raptor_traversal
 
 
 def parse_args() -> argparse.Namespace:
@@ -29,7 +31,9 @@ def parse_args() -> argparse.Namespace:
         default="naive",
         help=(
             "Retrieval mode. Supported: naive, naive_dense, "
-            "lightrag (pure entity/relation dual retrieval), and graphrag local/global/hybrid."
+            "lightrag, lightrag_paper, lightrag_opt, raptor (collapsed-tree), "
+            "raptor_traversal (tree-traversal), graphrag local/global/hybrid, "
+            "graphrag_paper, graphrag_opt."
         ),
     )
     parser.add_argument(
@@ -88,28 +92,50 @@ def main() -> None:
         result = run_naive_query(args.query, top_k=args.top_k, storage_dir=storage_dir)
     elif mode == "naive_dense":
         result = run_naive_dense_query(args.query, top_k=args.top_k, storage_dir=storage_dir)
-    elif mode in {"lightrag", "light_rag", "lightrag_dual", "light_rag_dual"}:
-        result = retrieve_lightrag_dual(
+    elif mode in {"lightrag", "light_rag", "lightrag_dual", "light_rag_dual", "lightrag_opt", "light_rag_opt"}:
+        result = retrieve_lightrag_opt(
             args.query,
             top_k=args.top_k,
             storage_dir=storage_dir,
         )
-    else:
-        artifact_mode = _parse_artifact_mode(mode, args.sub_mode)
-        if artifact_mode is None:
-            raise SystemExit(
-                "Supported --mode values: naive, naive_dense, lightrag, graphrag, "
-                "graphrag_local, graphrag_global, graphrag_hybrid."
-            )
-        rag_type, sub_mode = artifact_mode
-        result = retrieve_artifact_rag(
+    elif mode in {"lightrag_paper", "light_rag_paper"}:
+        result = retrieve_lightrag_paper(
             args.query,
-            rag_type=rag_type,
-            mode=sub_mode,
+            top_k=args.top_k,
+            storage_dir=storage_dir,
+        )
+    elif mode in {"raptor", "raptor_tree", "raptor_collapsed", "raptor_collapsed_tree"}:
+        result = retrieve_raptor(
+            args.query,
+            top_k=args.top_k,
+            storage_dir=storage_dir,
+        )
+    elif mode in {"raptor_traversal", "raptor_tree_traversal"}:
+        result = retrieve_raptor_traversal(
+            args.query,
+            top_k=args.top_k,
+            storage_dir=storage_dir,
+        )
+    elif mode in {"graphrag_opt", "graph_rag_opt"}:
+        result = retrieve_graphrag_opt(
+            args.query,
             top_k=args.top_k,
             storage_dir=storage_dir,
             community_top_k=args.community_top_k,
         )
+    elif mode in {"graphrag_paper", "graph_rag_paper"}:
+        result = retrieve_graphrag_paper(
+            args.query,
+            top_k=args.top_k,
+            storage_dir=storage_dir,
+            community_top_k=args.community_top_k,
+        )
+    elif mode in {"dense_rerank", "naive_dense_rerank"}:
+        result = retrieve_dense_rerank(args.query, top_k=args.top_k, storage_dir=storage_dir)
+    elif mode in {"dense_qopt", "naive_dense_qopt"}:
+        result = retrieve_dense_qopt(args.query, top_k=args.top_k, storage_dir=storage_dir)
+    elif mode in {"dense_rerank_qopt", "naive_dense_rerank_qopt"}:
+        result = retrieve_dense_rerank_qopt(args.query, top_k=args.top_k, storage_dir=storage_dir)
 
     print(f"{result['rag_type']} retrieval")
     print(f"Query: {result['query']}")
@@ -149,7 +175,10 @@ def main() -> None:
         if row.get("score_breakdown"):
             breakdown = ", ".join(f"{key}={value:.4f}" for key, value in row["score_breakdown"].items())
             print(f"Score breakdown: {breakdown}")
-        print(f"Preview: {row['preview']}")
+        preview = row.get("preview")
+        if not preview:
+            preview = str(row.get("text") or "")[:300]
+        print(f"Preview: {preview}")
         print("-" * 72)
 
     print(f"Trace: {storage_dir / 'traces' / 'retrieval_trace.jsonl'}")

@@ -15,7 +15,7 @@ if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8")
 
 
-from src.common.openai_service import openai_model
+from src.common.llm_service import openai_model
 from src.common.utils import project_root, shorten_text
 from src.metadata_enrichment.community_summary_builder import build_community_summary_artifacts
 
@@ -30,6 +30,23 @@ def parse_args() -> argparse.Namespace:
         help="Summary generation mode.",
     )
     parser.add_argument("--model", default="", help="LLM model name for --mode llm. Defaults to OPENAI_MODEL.")
+    parser.add_argument(
+        "--workers",
+        type=int,
+        default=20,
+        help="Number of workers for LLM summarization (default: 20).",
+    )
+    parser.add_argument(
+        "--min-llm-entities",
+        type=int,
+        default=6,
+        help="Minimum number of entities in a community to use LLM summarization. Communities with fewer entities will fall back to extractive summary (default: 6).",
+    )
+    parser.add_argument(
+        "--no-resume",
+        action="store_true",
+        help="Do not resume from previous progress, rebuild all summaries from scratch.",
+    )
     return parser.parse_args()
 
 
@@ -43,12 +60,19 @@ def main() -> None:
         storage_dir=storage_dir,
         mode=args.mode,
         model_name=args.model or openai_model(),
+        workers=args.workers,
+        min_llm_entities=args.min_llm_entities,
+        resume=not args.no_resume,
     )
 
     print("Community summaries built successfully.")
     print(f"- mode: {result['mode']}")
+    if result.get("backend"):
+        print(f"- backend: {result['backend']}")
     if result.get("model"):
         print(f"- model: {result['model']}")
+    if result.get("batch_size"):
+        print(f"- batch_size: {result['batch_size']}")
     print(f"- communities: {result['community_count']}")
     print(f"- summary_store: {result['paths']['summary_store']}")
     print(f"- trace: {result['paths']['trace']}")

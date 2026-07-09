@@ -15,11 +15,12 @@ from src.embedding.embedding_model import build_embedding_artifacts, resolve_chu
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Build dense embeddings from storage/stores/chunk_store.json.")
+    parser = argparse.ArgumentParser(description="Build dense embeddings from the chunk store.")
     parser.add_argument(
         "--input",
-        default="storage/stores/chunk_store.json",
-        help="Path to chunk_store.json or the directory that contains it.",
+        default=None,
+        help="Path to chunk_store.json or the directory that contains it. "
+        "Defaults to the canonical chunk store under the storage layout.",
     )
     parser.add_argument("--output", default="storage", help="Output directory for embedding artifacts.")
     return parser.parse_args()
@@ -29,15 +30,17 @@ def main() -> None:
     args = parse_args()
     root = project_root()
 
-    input_path = Path(args.input)
-    if not input_path.is_absolute():
-        input_path = root / input_path
-
     output_dir = Path(args.output)
     if not output_dir.is_absolute():
         output_dir = root / output_dir
 
-    resolved_input = resolve_chunk_store_path(input_path)
+    input_path = None
+    if args.input:
+        input_path = Path(args.input)
+        if not input_path.is_absolute():
+            input_path = root / input_path
+
+    resolved_input = resolve_chunk_store_path(input_path, output_dir)
     summary = build_embedding_artifacts(input_path=resolved_input, output_dir=output_dir)
 
     print("Built embeddings successfully.")

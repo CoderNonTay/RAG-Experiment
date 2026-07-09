@@ -18,6 +18,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Chunk cleaned Markdown papers into JSON storage.")
     parser.add_argument("--input", default="cleaned", help="Input directory with Markdown files.")
     parser.add_argument("--output", default="storage", help="Output directory for JSON stores.")
+    parser.add_argument("--no-adaptive", action="store_true", help="Disable metric-driven adaptive chunking.")
     return parser.parse_args()
 
 
@@ -40,7 +41,7 @@ def main() -> None:
     if resolved_input != requested_input:
         print(f"Input directory '{requested_input}' is not available. Falling back to '{resolved_input}'.")
 
-    summary = run_markdown_chunking(resolved_input, output_dir)
+    summary = run_markdown_chunking(resolved_input, output_dir, adaptive=not args.no_adaptive)
 
     print("Chunked markdown successfully.")
     print(f"- Input dir: {summary['input_dir']}")

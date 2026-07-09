@@ -61,26 +61,7 @@ RELATION_ALIASES = {
     "is_trained_using": "uses",
     "outperforms": "compares_with",
 }
-ALLOWED_RELATION_PREDICATES = {
-    "uses",
-    "builds",
-    "extracts",
-    "retrieves",
-    "generates",
-    "evaluates",
-    "measures",
-    "improves",
-    "addresses",
-    "depends_on",
-    "contains",
-    "compares_with",
-    "compresses",
-    "routes_to",
-    "fallback_to",
-    "summarizes",
-    "clusters",
-    "other",
-}
+
 ENTITY_ALIASES = {
     "retrieval augmented generation": "RAG",
     "corrective retrieval augmented generation": "CRAG",
@@ -158,8 +139,8 @@ def parse_relation(raw: Any) -> ParsedRelation:
 
 def normalize_relation_predicate(value: Any) -> str:
     normalized = normalize_text(str(value or "")).replace(" ", "_")
-    normalized = RELATION_ALIASES.get(normalized, normalized or "other")
-    return normalized if normalized in ALLOWED_RELATION_PREDICATES else "other"
+    normalized = RELATION_ALIASES.get(normalized, normalized)
+    return normalized or "related_to"
 
 
 def _strip_generic_suffix(normalized_name: str) -> str:

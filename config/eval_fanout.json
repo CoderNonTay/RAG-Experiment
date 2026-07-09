@@ -1,0 +1,27 @@
+[
+  {
+    "type": "fanout",
+    "question": "Vượt đèn đỏ (không chấp hành hiệu lệnh đèn tín hiệu giao thông) bị phạt bao nhiêu tiền?",
+    "ground_truth": "Mức phạt tùy loại phương tiện. Người điều khiển ô tô không chấp hành hiệu lệnh của đèn tín hiệu giao thông bị phạt tiền từ 18.000.000 đồng đến 20.000.000 đồng. Người điều khiển xe mô tô, xe gắn máy bị phạt tiền từ 4.000.000 đồng đến 6.000.000 đồng."
+  },
+  {
+    "type": "fanout",
+    "question": "Điều khiển phương tiện khi trong máu hoặc hơi thở có nồng độ cồn vượt quá 80 miligam/100 mililít máu (hoặc vượt quá 0,4 miligam/1 lít khí thở) bị phạt bao nhiêu?",
+    "ground_truth": "Mức phạt khác nhau theo loại xe. Người điều khiển ô tô bị phạt tiền từ 30.000.000 đồng đến 40.000.000 đồng. Người điều khiển xe mô tô, xe gắn máy bị phạt tiền từ 8.000.000 đồng đến 10.000.000 đồng. Ngoài ra còn bị tước quyền sử dụng giấy phép lái xe."
+  },
+  {
+    "type": "fanout",
+    "question": "Hành vi điều khiển xe lạng lách, đánh võng trên đường bộ bị xử phạt như thế nào?",
+    "ground_truth": "Mức phạt tùy loại phương tiện. Người điều khiển ô tô lạng lách, đánh võng trên đường bộ bị phạt tiền từ 40.000.000 đồng đến 50.000.000 đồng (nếu gây tai nạn giao thông thì từ 50.000.000 đồng đến 70.000.000 đồng). Người điều khiển xe mô tô, xe gắn máy lạng lách, đánh võng bị phạt tiền từ 8.000.000 đồng đến 10.000.000 đồng (nếu gây tai nạn thì từ 10.000.000 đồng đến 14.000.000 đồng)."
+  },
+  {
+    "type": "fanout",
+    "question": "Đi ngược chiều của đường một chiều hoặc đi ngược chiều trên đường có biển 'Cấm đi ngược chiều' bị phạt bao nhiêu?",
+    "ground_truth": "Mức phạt tùy loại phương tiện. Người điều khiển ô tô đi ngược chiều của đường một chiều, đi ngược chiều trên đường có biển 'Cấm đi ngược chiều' bị phạt tiền từ 18.000.000 đồng đến 20.000.000 đồng. Người điều khiển xe mô tô, xe gắn máy bị phạt tiền từ 4.000.000 đồng đến 6.000.000 đồng."
+  },
+  {
+    "type": "fanout",
+    "question": "Điều khiển xe chạy quá tốc độ quy định trên 20 km/h bị phạt như thế nào với từng loại xe?",
+    "ground_truth": "Mức phạt khác nhau theo loại phương tiện. Người điều khiển ô tô chạy quá tốc độ quy định trên 20 km/h đến 35 km/h bị phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng. Người điều khiển xe mô tô, xe gắn máy chạy quá tốc độ quy định trên 20 km/h bị phạt tiền từ 6.000.000 đồng đến 8.000.000 đồng."
+  }
+]

@@ -10,7 +10,7 @@ import numpy as np
 from sklearn.metrics.pairwise import cosine_similarity
 
 from ..common.env import get_env, load_project_env
-from ..common.openai_service import embed_texts, openai_embedding_model, openai_ready
+from ..common.llm_service import embed_texts, openai_embedding_model, openai_ready
 from ..common.storage_paths import ensure_storage_layout, store_path, storage_root, trace_path
 from ..common.tracing import Tracer
 from ..common.utils import append_jsonl, ensure_dir, load_json, save_json, shorten_text
@@ -64,6 +64,23 @@ def _sentence_transformers_available() -> bool:
     return importlib.util.find_spec("sentence_transformers") is not None
 
 
+# Cache model SentenceTransformer theo (model_name, device) để KHÔNG load lại model
+# mỗi lần encode. Đây là nút thắt tốc độ lớn nhất khi eval (8 mode x N câu) hoặc
+# khi Ragas gọi embed nhiều lần — load model nomic (~vài trăm MB) mỗi lần rất chậm.
+_ST_MODEL_CACHE: dict[tuple[str, str], Any] = {}
+
+
+def _get_sentence_transformer(model: str, device: str) -> Any:
+    key = (model, device)
+    encoder = _ST_MODEL_CACHE.get(key)
+    if encoder is None:
+        from sentence_transformers import SentenceTransformer  # type: ignore
+
+        encoder = SentenceTransformer(model, trust_remote_code=True, device=device)
+        _ST_MODEL_CACHE[key] = encoder
+    return encoder
+
+
 def resolve_embedding_backend() -> str:
     load_project_env()
     configured = get_env("EMBEDDING_BACKEND", "").strip().lower()
@@ -82,11 +99,18 @@ def resolve_embedding_model_name(backend: str | None = None) -> str:
         return openai_embedding_model()
     if backend_name == "sentence-transformers":
         return get_env("SENTENCE_TRANSFORMERS_MODEL", "all-MiniLM-L6-v2")
+    if backend_name == "ollama":
+        return get_env("OLLAMA_EMBEDDING_MODEL", "qwen3-embedding:4b")
     return get_env("EMBEDDING_MODEL_NAME", "embedding-default")
 
 
 def _chunk_embedding_text(chunk: dict[str, Any]) -> str:
-    return str(chunk.get("text") or "").strip()
+    # Ghép section_title vào trước text: với văn bản luật, số Điều/Chương nằm ở
+    # section_title chứ không trong text, nên không ghép thì query "Điều 6..." không
+    # khớp được chunk nội dung điều đó.
+    section = str(chunk.get("section_title") or "").strip()
+    text = str(chunk.get("text") or "").strip()
+    return f"{section}\n{text}" if section else text
 
 
 def encode_texts(texts: list[str], backend: str | None = None, model_name: str | None = None) -> list[list[float]]:
@@ -102,13 +126,59 @@ def encode_texts(texts: list[str], backend: str | None = None, model_name: str |
             raise RuntimeError(
                 "sentence-transformers is not installed. Install it or set EMBEDDING_BACKEND=openai."
             )
-        from sentence_transformers import SentenceTransformer  # type: ignore
-
-        encoder = SentenceTransformer(model)
-        embeddings = encoder.encode(texts, normalize_embeddings=False)
+        import torch
+        device = get_env("EMBEDDING_DEVICE", "cuda" if torch.cuda.is_available() else "cpu")
+        encoder = _get_sentence_transformer(model, device)
+        embeddings = encoder.encode(
+            texts,
+            batch_size=8,
+            normalize_embeddings=False,
+            # Chỉ hiện progress bar cho batch lớn; encode 1 query không cần.
+            show_progress_bar=len(texts) > 50,
+        )
         return embeddings.tolist()
 
+    if backend_name == "ollama":
+        return _embed_ollama(texts, model)
+
     raise ValueError(f"Unsupported embedding backend: {backend_name}")
+
+
+def _embed_ollama(texts: list[str], model: str) -> list[list[float]]:
+    import time
+
+    import httpx
+
+    base_url = get_env("OLLAMA_BASE_URL", "http://localhost:11434").rstrip("/")
+    url = f"{base_url}/api/embed"
+    try:
+        batch_size = max(1, int(get_env("EMBEDDING_BATCH_SIZE", "16")))
+    except ValueError:
+        batch_size = 16
+
+    all_embeddings: list[list[float]] = []
+    batches = [texts[i : i + batch_size] for i in range(0, len(texts), batch_size)]
+    for batch_idx, batch in enumerate(batches):
+        for attempt in range(5):
+            try:
+                resp = httpx.post(url, json={"model": model, "input": batch}, timeout=300)
+                resp.raise_for_status()
+                data = resp.json().get("embeddings")
+                if not data or len(data) != len(batch):
+                    raise RuntimeError(
+                        f"Ollama trả embeddings không khớp (got={len(data) if data else 0}, expected {len(batch)})"
+                    )
+                all_embeddings.extend(data)
+                if batch_idx % 20 == 0:
+                    print(f"[Embed-Ollama] Batch {batch_idx}/{len(batches)} OK ({len(batch)} vec)", flush=True)
+                break
+            except Exception as exc:
+                if attempt < 4:
+                    print(f"\n[Embed-Ollama] Batch {batch_idx} lỗi, retry sau {3*(attempt+1)}s: {str(exc)[:120]}", flush=True)
+                    time.sleep(3 * (attempt + 1))
+                else:
+                    raise
+    return all_embeddings
 
 
 def _write_build_trace_event(path: Path, event: dict[str, Any]) -> None:
@@ -229,29 +299,50 @@ def build_embedding_artifacts(
         backend = resolve_embedding_backend()
         model_name = resolve_embedding_model_name(backend)
 
-        step = "encode_chunks"
+        # Precompute indexing information to save memory
+        index_records = _build_embedding_index_records(chunks)
+        chunk_ids = {str(chunk.get("chunk_id", "")) for chunk in chunks if chunk.get("chunk_id")}
+        chunk_count = len(chunks)
         texts = [_chunk_embedding_text(chunk) for chunk in chunks]
+
+        # Free chunk list memory immediately
+        import gc
+        del chunks
+        gc.collect()
+
+        step = "encode_chunks"
         embeddings = encode_texts(texts, backend=backend, model_name=model_name)
-        if len(embeddings) != len(chunks):
+        if len(embeddings) != chunk_count:
             raise RuntimeError("Embedding count does not match chunk count.")
 
         matrix = np.asarray(embeddings, dtype=np.float32)
         if matrix.ndim != 2:
             raise RuntimeError(f"Expected a 2D embedding matrix, got shape {matrix.shape}.")
 
+        # Free text list memory
+        del texts
+        gc.collect()
+
         step = "write_artifacts"
         backups = _backup_legacy_embedding_files(paths)
-        index_records = _build_embedding_index_records(chunks)
+        ensure_dir(paths["embeddings"].parent)
+        ensure_dir(paths["embedding_index"].parent)
+        ensure_dir(paths["embedding_preview"].parent)
         np.save(paths["embeddings"], matrix)
         save_json(paths["embedding_index"], index_records)
         save_json(paths["embedding_preview"], _build_embedding_preview(index_records, matrix, backend, model_name))
 
         step = "validate_artifacts"
-        validation = validate_embedding_storage(output_dir, raise_on_error=True)
+        validation = validate_embedding_storage(
+            output_dir, 
+            raise_on_error=True,
+            chunk_ids=chunk_ids,
+            chunk_count=chunk_count
+        )
 
         event = {
             "event": "embedding_build_completed",
-            "num_chunks": len(chunks),
+            "num_chunks": chunk_count,
             "embedding_dim": int(matrix.shape[1]) if matrix.size else 0,
             "embedding_backend": backend,
             "model_name": model_name,
@@ -268,7 +359,7 @@ def build_embedding_artifacts(
             "chunk_store_path": str(chunk_store_path),
             "backend": backend,
             "model_name": model_name,
-            "chunk_count": len(index_records),
+            "chunk_count": chunk_count,
             "embedding_dim": int(matrix.shape[1]) if matrix.size else 0,
             "validation": validation,
             "backup_files": backups,
@@ -309,12 +400,19 @@ def load_embedding_index(storage_dir: str | Path | None = None) -> list[dict[str
     return rows
 
 
-def validate_embedding_storage(storage_dir: str | Path | None = None, raise_on_error: bool = True) -> dict[str, Any]:
+def validate_embedding_storage(
+    storage_dir: str | Path | None = None,
+    raise_on_error: bool = True,
+    chunk_ids: set[str] | None = None,
+    chunk_count: int | None = None,
+) -> dict[str, Any]:
     paths = embedding_storage_paths(storage_dir)
     errors: list[str] = []
 
-    chunks = load_chunk_store(storage_dir=storage_dir)
-    chunk_ids = {str(chunk.get("chunk_id", "")) for chunk in chunks if chunk.get("chunk_id")}
+    if chunk_ids is None or chunk_count is None:
+        chunks = load_chunk_store(storage_dir=storage_dir)
+        chunk_ids = {str(chunk.get("chunk_id", "")) for chunk in chunks if chunk.get("chunk_id")}
+        chunk_count = len(chunks)
 
     index_raw = load_json(paths["embedding_index"], default=None)
     if index_raw is None:
@@ -356,9 +454,9 @@ def validate_embedding_storage(storage_dir: str | Path | None = None, raise_on_e
             f"embeddings.npy row count ({matrix.shape[0]}) does not match embedding_index.json ({len(index_records)})."
         )
 
-    if len(index_records) != len(chunks):
+    if len(index_records) != chunk_count:
         errors.append(
-            f"embedding_index.json record count ({len(index_records)}) does not match chunk_store.json ({len(chunks)})."
+            f"embedding_index.json record count ({len(index_records)}) does not match chunk_store.json ({chunk_count})."
         )
 
     missing_chunk_ids = [
@@ -371,7 +469,7 @@ def validate_embedding_storage(storage_dir: str | Path | None = None, raise_on_e
     result = {
         "valid": not errors,
         "errors": errors,
-        "num_chunks": len(chunks),
+        "num_chunks": chunk_count,
         "num_index_records": len(index_records),
         "embedding_shape": tuple(int(value) for value in matrix.shape),
         "embedding_dim": int(matrix.shape[1]) if matrix.ndim == 2 and matrix.shape[0] else 0,
@@ -391,6 +489,23 @@ def ensure_embedding_storage(storage_dir: str | Path | None = None) -> dict[str,
 
     validation = validate_embedding_storage(storage_dir, raise_on_error=True)
     metadata = _load_latest_build_metadata(storage_dir)
+
+    # Validate embedding dimension matches current model (detect stale embeddings from old model)
+    stored_dim = validation["embedding_dim"]
+    if stored_dim > 0:
+        try:
+            probe = encode_texts(["dimension check"])
+            current_dim = len(probe[0]) if probe else 0
+            if current_dim > 0 and current_dim != stored_dim:
+                raise ValueError(
+                    f"Embedding dimension mismatch: stored={stored_dim}, current model={current_dim}. "
+                    f"Rebuild embeddings with: rtk python scripts/build_embeddings.py --force"
+                )
+        except ValueError:
+            raise
+        except Exception:
+            pass  # probe failed (model offline) — skip validation, will catch at query time
+
     return {
         "embedding_matrix": load_embedding_matrix(storage_dir),
         "embedding_index": load_embedding_index(storage_dir),

@@ -6,19 +6,41 @@ from .utils import ensure_dir, project_root
 
 
 STORE_FILENAMES = {
-    "documents": "document_store.json",
-    "paragraphs": "paragraph_store.json",
-    "chunks": "chunk_store.json",
-    "embeddings": "embeddings.npy",
-    "embedding_index": "embedding_index.json",
-    "embedding_preview": "embedding_store_preview.json",
-    "metadata": "llm_metadata_store.json",
-    "entities": "entity_index.json",
-    "graph": "graph_store.json",
-    "relation_embeddings": "relation_embeddings.npy",
-    "relation_embedding_index": "relation_embedding_index.json",
-    "communities": "community_store.json",
-    "community_summaries": "community_summary_store.json",
+    # Dữ liệu gốc / Dùng chung
+    "documents": "documents/document_store.json",
+    "paragraphs": "documents/paragraph_store.json",
+    "chunks": "documents/chunk_store.json",
+    "metadata": "metadata/llm_metadata_store.json",
+    
+    # Naive RAG
+    "embeddings": "naive_rag/embeddings.npy",
+    "embedding_index": "naive_rag/embedding_index.json",
+    "embedding_preview": "naive_rag/embedding_store_preview.json",
+    
+    # GraphRAG / Graph nói chung
+    "entities": "graph/entity_index.json",
+    "graph": "graph/graph_store.json",
+    "communities": "graph/community_store.json",
+    "community_summaries": "graph/community_summary_store.json",
+    "relation_embeddings": "graph/relation_embeddings.npy",
+    "relation_embedding_index": "graph/relation_embedding_index.json",
+    "community_embeddings": "graph/community_embeddings.npy",
+    "community_embedding_index": "graph/community_embedding_index.json",
+
+    
+    # LightRAG chuẩn (Key-Value profiles và Vector Index của Keys)
+    "lightrag_entities": "light_rag/lightrag_entities.json",
+    "lightrag_relations": "light_rag/lightrag_relations.json",
+    "lightrag_entity_embeddings": "light_rag/lightrag_entity_embeddings.npy",
+    "lightrag_entity_embedding_index": "light_rag/lightrag_entity_embedding_index.json",
+    "lightrag_relation_embeddings": "light_rag/lightrag_relation_embeddings.npy",
+    "lightrag_relation_embedding_index": "light_rag/lightrag_relation_embedding_index.json",
+
+    # RAPTOR / tree retrieval (leaf -> cluster -> summary tree)
+    "raptor_nodes": "raptor/raptor_node_store.json",
+    "raptor_tree": "raptor/raptor_tree.json",
+    "raptor_embeddings": "raptor/raptor_embeddings.npy",
+    "raptor_embedding_index": "raptor/raptor_embedding_index.json",
 }
 
 

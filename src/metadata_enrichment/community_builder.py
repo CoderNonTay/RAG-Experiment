@@ -7,7 +7,7 @@ from typing import Any
 
 import networkx as nx
 
-from ..common.tokenizer import normalize_text
+from ..common.tokenizer import entity_keys as _entity_keys
 from ..common.storage_paths import store_path, storage_root, trace_path
 from ..common.utils import ensure_dir, load_json, save_json, shorten_text
 
@@ -46,13 +46,6 @@ def _load_graph_store(path: Path) -> tuple[list[dict[str, Any]], list[dict[str, 
     if not isinstance(nodes, list) or not isinstance(edges, list):
         raise ValueError("graph_store.json must contain array fields: nodes, edges.")
     return [node for node in nodes if isinstance(node, dict)], [edge for edge in edges if isinstance(edge, dict)]
-
-
-def _entity_keys(name: Any) -> tuple[str, ...]:
-    cleaned = str(name or "").strip()
-    normalized = normalize_text(cleaned) or cleaned.casefold()
-    compact = normalized.replace(" ", "")
-    return tuple(dict.fromkeys(key for key in (normalized, compact) if key))
 
 
 def _dedupe_sorted(values: set[str]) -> list[str]:
@@ -153,11 +146,116 @@ def _fallback_communities(
     return communities, method
 
 
+def _partition_graph(graph: nx.Graph) -> tuple[list[set[str]], str]:
+    try:
+        import igraph as ig
+        import leidenalg as la
+
+        node_list = list(graph.nodes())
+        node_index = {node_id: idx for idx, node_id in enumerate(node_list)}
+        ig_graph = ig.Graph(directed=False)
+        ig_graph.add_vertices(len(node_list))
+
+        ig_edges = []
+        weights = []
+        for source, target, data in graph.edges(data=True):
+            ig_edges.append((node_index[source], node_index[target]))
+            weights.append(float(data.get("weight", 1.0)))
+
+        ig_graph.add_edges(ig_edges)
+        ig_graph.es["weight"] = weights
+        partition = la.find_partition(
+            ig_graph,
+            la.ModularityVertexPartition,
+            weights=ig_graph.es["weight"],
+            seed=42,
+        )
+        communities = [
+            {str(node_list[vertex_idx]) for vertex_idx in cluster}
+            for cluster in partition
+            if cluster
+        ]
+        if not communities:
+            raise RuntimeError("Leiden algorithm returned empty communities")
+        return communities, "leiden"
+    except ImportError:
+        detected = nx.community.louvain_communities(graph, weight="weight", seed=42)
+        communities = [set(str(entity_id) for entity_id in community) for community in detected if community]
+        if not communities:
+            raise RuntimeError("louvain_communities returned no communities")
+        return communities, "louvain"
+
+
+def _hierarchical_partitions(
+    graph: nx.Graph,
+    max_level: int = 2,
+    min_entities_to_split: int = 12,
+) -> tuple[list[dict[str, Any]], str, list[dict[str, Any]]]:
+    events: list[dict[str, Any]] = []
+    records: list[dict[str, Any]] = []
+    method = ""
+    counter = 0
+
+    def next_temp_id() -> str:
+        nonlocal counter
+        counter += 1
+        return f"community_tmp_{counter:04d}"
+
+    def visit(entity_ids: set[str], level: int, parent_id: str | None) -> None:
+        nonlocal method
+        temp_id = next_temp_id()
+        records.append(
+            {
+                "temp_id": temp_id,
+                "parent_temp_id": parent_id,
+                "level": level,
+                "entity_ids": entity_ids,
+            }
+        )
+
+        if level >= max_level or len(entity_ids) < min_entities_to_split:
+            return
+
+        subgraph = graph.subgraph(entity_ids).copy()
+        if subgraph.number_of_edges() < 1:
+            return
+
+        try:
+            child_partitions, partition_method = _partition_graph(subgraph)
+        except Exception as exc:
+            events.append(
+                {
+                    "event": "warning",
+                    "reason": "hierarchical_partition_failed",
+                    "level": level + 1,
+                    "parent_temp_id": temp_id,
+                    "error": str(exc),
+                }
+            )
+            return
+
+        method = method or partition_method
+        meaningful_children = [child for child in child_partitions if child and child != entity_ids]
+        if len(meaningful_children) <= 1:
+            return
+
+        for child in meaningful_children:
+            visit(child, level + 1, temp_id)
+
+    top_partitions, top_method = _partition_graph(graph)
+    method = top_method
+    for partition in top_partitions:
+        if partition:
+            visit(partition, 0, None)
+
+    return records, f"hierarchical_{method}", events
+
+
 def _detect_communities(
     graph: nx.Graph,
     metadata_records: list[dict[str, Any]],
     entity_name_to_id: dict[str, str],
-) -> tuple[list[set[str]], str, list[dict[str, Any]]]:
+) -> tuple[list[dict[str, Any]], str, list[dict[str, Any]]]:
     events: list[dict[str, Any]] = []
     if graph.number_of_nodes() < 2 or graph.number_of_edges() < 1:
         communities, method = _fallback_communities(graph, metadata_records, entity_name_to_id)
@@ -170,14 +268,34 @@ def _detect_communities(
                 "num_edges": graph.number_of_edges(),
             }
         )
-        return communities, method, events
+        records = [
+            {
+                "temp_id": f"community_tmp_{index:04d}",
+                "parent_temp_id": None,
+                "level": 0,
+                "entity_ids": entity_ids,
+            }
+            for index, entity_ids in enumerate(communities, start=1)
+        ]
+        return records, method, events
 
     try:
-        detected = nx.algorithms.community.greedy_modularity_communities(graph, weight="weight")
-        communities = [set(str(entity_id) for entity_id in community) for community in detected if community]
-        if not communities:
-            raise RuntimeError("greedy_modularity_communities returned no communities")
-        return communities, "greedy_modularity", events
+        print("[Tiến trình] Đang phân cụm cộng đồng phân cấp theo Leiden/Louvain...", flush=True)
+        records, method, partition_events = _hierarchical_partitions(graph)
+        events.extend(partition_events)
+        if not records:
+            raise RuntimeError("hierarchical partition returned no communities")
+        return records, method, events
+    except ImportError as exc:
+        communities, method = _fallback_communities(graph, metadata_records, entity_name_to_id)
+        events.append(
+            {
+                "event": "warning",
+                "reason": "community_libraries_missing",
+                "error": str(exc),
+                "fallback_method": method,
+            }
+        )
     except Exception as exc:
         communities, method = _fallback_communities(graph, metadata_records, entity_name_to_id)
         events.append(
@@ -188,7 +306,17 @@ def _detect_communities(
                 "fallback_method": method,
             }
         )
-        return communities, method, events
+
+    records = [
+        {
+            "temp_id": f"community_tmp_{index:04d}",
+            "parent_temp_id": None,
+            "level": 0,
+            "entity_ids": entity_ids,
+        }
+        for index, entity_ids in enumerate(communities, start=1)
+    ]
+    return records, method, events
 
 
 def _community_chunk_doc_ids(
@@ -270,6 +398,9 @@ def _community_record(
     edge_records: list[dict[str, Any]],
     chunk_by_id: dict[str, dict[str, Any]],
     metadata_by_chunk: dict[str, dict[str, Any]],
+    level: int = 0,
+    parent_temp_id: str | None = None,
+    temp_id: str | None = None,
 ) -> dict[str, Any]:
     chunk_ids, doc_ids = _community_chunk_doc_ids(entity_ids, entity_by_id, edge_records, chunk_by_id)
     top_entities = _top_entities(entity_ids, graph, entity_by_id)
@@ -280,6 +411,10 @@ def _community_record(
     )
     return {
         "community_id": f"community_{community_number:03d}",
+        "temp_id": temp_id or f"community_tmp_{community_number:04d}",
+        "parent_temp_id": parent_temp_id,
+        "parent_community_id": None,
+        "level": level,
         "entity_ids": sorted(entity_ids),
         "doc_ids": doc_ids,
         "chunk_ids": chunk_ids,
@@ -306,6 +441,8 @@ def _summary(community_store: list[dict[str, Any]], method: str, graph: nx.Graph
         "communities": [
             {
                 "community_id": community["community_id"],
+                "parent_community_id": community.get("parent_community_id"),
+                "level": community.get("level", 0),
                 "label": community["label"],
                 "num_entities": len(community["entity_ids"]),
                 "num_chunks": len(community["chunk_ids"]),
@@ -344,28 +481,70 @@ def build_community_artifacts(storage_dir: str | Path | None = None) -> dict[str
         graph.nodes[entity_id]["doc_ids"] = list(entity.get("doc_ids", []) or [])
 
     communities, method, trace_events = _detect_communities(graph, metadata_records, entity_name_to_id)
-    community_store = [
-        _community_record(
-            community_number=index,
-            entity_ids=entity_ids,
-            method=method,
-            graph=graph,
-            entity_by_id=entity_by_id,
-            edge_records=edges,
-            chunk_by_id=chunk_by_id,
-            metadata_by_chunk=metadata_by_chunk,
-        )
-        for index, entity_ids in enumerate(communities, start=1)
-    ]
+    try:
+        from tqdm import tqdm
+        has_tqdm = True
+    except ImportError:
+        has_tqdm = False
+
+    print(f"[Tiến trình] Bắt đầu xây dựng dữ liệu chi tiết cho {len(communities)} cộng đồng phân cấp...", flush=True)
+    community_store = []
+
+    if has_tqdm:
+        for index, community_seed in tqdm(enumerate(communities, start=1), total=len(communities), desc="Xây dựng cộng đồng", unit="cụm"):
+            record = _community_record(
+                community_number=index,
+                entity_ids=set(community_seed["entity_ids"]),
+                method=method,
+                graph=graph,
+                entity_by_id=entity_by_id,
+                edge_records=edges,
+                chunk_by_id=chunk_by_id,
+                metadata_by_chunk=metadata_by_chunk,
+                level=int(community_seed.get("level", 0)),
+                parent_temp_id=community_seed.get("parent_temp_id"),
+                temp_id=community_seed.get("temp_id"),
+            )
+            community_store.append(record)
+    else:
+        import time
+        start_time = time.time()
+        total_comm = len(communities)
+        for index, community_seed in enumerate(communities, start=1):
+            record = _community_record(
+                community_number=index,
+                entity_ids=set(community_seed["entity_ids"]),
+                method=method,
+                graph=graph,
+                entity_by_id=entity_by_id,
+                edge_records=edges,
+                chunk_by_id=chunk_by_id,
+                metadata_by_chunk=metadata_by_chunk,
+                level=int(community_seed.get("level", 0)),
+                parent_temp_id=community_seed.get("parent_temp_id"),
+                temp_id=community_seed.get("temp_id"),
+            )
+            community_store.append(record)
+            if index % max(1, total_comm // 10) == 0 or index == total_comm:
+                elapsed = time.time() - start_time
+                avg_time = elapsed / index if index > 0 else 0
+                eta = avg_time * (total_comm - index)
+                print(f"-> Đã xây dựng {index}/{total_comm} cộng đồng ({index/total_comm*100:.1f}%) | ETA: {eta:.1f}s", flush=True)
     community_store.sort(
         key=lambda community: (
+            int(community.get("level", 0)),
             -len(community["entity_ids"]),
             -int(community["edge_count"]),
             str(community["label"]).casefold(),
         )
     )
+    temp_to_final_id: dict[str, str] = {}
     for index, community in enumerate(community_store, start=1):
         community["community_id"] = f"community_{index:03d}"
+        temp_to_final_id[str(community.get("temp_id") or "")] = community["community_id"]
+    for community in community_store:
+        parent_temp_id = str(community.get("parent_temp_id") or "")
+        community["parent_community_id"] = temp_to_final_id.get(parent_temp_id) if parent_temp_id else None
 
     save_json(paths["community_store"], community_store)
 
@@ -381,6 +560,8 @@ def build_community_artifacts(storage_dir: str | Path | None = None) -> dict[str
             {
                 "event": "community_created",
                 "community_id": community["community_id"],
+                "parent_community_id": community.get("parent_community_id"),
+                "level": community.get("level", 0),
                 "label": community["label"],
                 "entity_count": len(community["entity_ids"]),
                 "chunk_count": len(community["chunk_ids"]),

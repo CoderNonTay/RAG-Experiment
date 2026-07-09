@@ -28,6 +28,10 @@ STOP_HEADING_PREFIXES = (
 MIN_WORDS = 100
 MAX_WORDS = 300
 TAIL_MERGE_MIN_WORDS = 50
+# Overlap giữa các chunk liền kề TRONG cùng một section (RAPTOR/GraphRAG paper dùng
+# sliding window để không cắt mất ngữ cảnh biên). Vì chunker build per-section và mỗi
+# Điều luật là 1 section, overlap chỉ xảy ra trong cùng điều — không lẫn sang điều khác.
+OVERLAP_WORDS = 30
 
 
 @dataclass
@@ -104,6 +108,7 @@ class ChunkBuildResult:
     word_count: int
     chunking_method: str
     reason: str
+    has_overlap_prefix: bool = False
 
     def to_chunk_record(self) -> dict[str, Any]:
         return {
@@ -118,6 +123,7 @@ class ChunkBuildResult:
             "text": self.text,
             "word_count": self.word_count,
             "chunking_method": self.chunking_method,
+            "has_overlap_prefix": self.has_overlap_prefix,
         }
 
     def to_trace_record(self) -> dict[str, Any]:
@@ -435,12 +441,12 @@ def parse_markdown_document(path: str | Path) -> ParsedDocument:
     return parse_markdown_text(raw_text, source_name=source_path.name, doc_id=source_path.stem)
 
 
-def _paragraph_to_segments(paragraph: ParsedParagraph) -> list[Segment]:
+def _paragraph_to_segments(paragraph: ParsedParagraph, max_words: int = MAX_WORDS) -> list[Segment]:
     # Detect if the paragraph is a table or LaTeX math block
     is_table = any(line.strip().startswith("|") for line in paragraph.text.splitlines())
     is_math = "$$" in paragraph.text
 
-    if is_table or is_math or paragraph.word_count <= MAX_WORDS:
+    if is_table or is_math or paragraph.word_count <= max_words:
         return [
             Segment(
                 segment_id=f"{paragraph.paragraph_id}_s1",
@@ -452,7 +458,7 @@ def _paragraph_to_segments(paragraph: ParsedParagraph) -> list[Segment]:
             )
         ]
 
-    pieces = split_long_paragraph(paragraph.text, max_words=MAX_WORDS)
+    pieces = split_long_paragraph(paragraph.text, max_words=max_words)
     return [
         Segment(
             segment_id=f"{paragraph.paragraph_id}_s{index}",
@@ -482,6 +488,9 @@ def chunk_section(
     paragraphs: list[ParsedParagraph],
     chunk_start_index: int,
     is_last_section: bool = False,
+    min_words: int = MIN_WORDS,
+    max_words: int = MAX_WORDS,
+    tail_merge_min_words: int = TAIL_MERGE_MIN_WORDS,
 ) -> tuple[list[ChunkBuildResult], int]:
     section_paragraphs = [paragraph for paragraph in paragraphs if paragraph.section_index == section.section_index]
     if not section_paragraphs:
@@ -489,7 +498,7 @@ def chunk_section(
 
     segments: list[Segment] = []
     for paragraph in section_paragraphs:
-        segments.extend(_paragraph_to_segments(paragraph))
+        segments.extend(_paragraph_to_segments(paragraph, max_words=max_words))
 
     provisional_chunks: list[dict[str, Any]] = []
     current_segments: list[Segment] = []
@@ -525,9 +534,9 @@ def chunk_section(
     index = 0
     while index < len(segments):
         segment = segments[index]
-        if current_segments and current_word_count + segment.word_count > MAX_WORDS:
-            if current_word_count < MIN_WORDS:
-                needed = MIN_WORDS - current_word_count
+        if current_segments and current_word_count + segment.word_count > max_words:
+            if current_word_count < min_words:
+                needed = min_words - current_word_count
                 if 0 < needed < segment.word_count:
                     head_text, tail_text = split_text_by_words(segment.text, needed)
                     if head_text:
@@ -567,11 +576,11 @@ def chunk_section(
 
     finalize("end_of_section" if is_last_section else "section_boundary")
 
-    if len(provisional_chunks) >= 2 and provisional_chunks[-1]["word_count"] < TAIL_MERGE_MIN_WORDS:
+    if len(provisional_chunks) >= 2 and provisional_chunks[-1]["word_count"] < tail_merge_min_words:
         tail_chunk = provisional_chunks[-1]
         previous_chunk = provisional_chunks[-2]
         combined_word_count = previous_chunk["word_count"] + tail_chunk["word_count"]
-        if combined_word_count <= MAX_WORDS:
+        if combined_word_count <= max_words:
             previous_chunk["text"] = f"{previous_chunk['text']} {tail_chunk['text']}".strip()
             previous_chunk["word_count"] = combined_word_count
             for paragraph_id in tail_chunk["paragraph_ids"]:
@@ -582,6 +591,22 @@ def chunk_section(
             previous_chunk["segments"].extend(tail_chunk["segments"])
             previous_chunk["tail_merged"] = True
             provisional_chunks.pop()
+
+    # Overlap: prepend OVERLAP_WORDS từ cuối chunk trước vào đầu chunk kế (sliding window
+    # nội-section). Lưu text gốc để word_count/paragraph_ids vẫn phản ánh nội dung chính;
+    # overlap chỉ là phần ngữ cảnh thêm ở đầu, đánh dấu bằng cờ has_overlap_prefix.
+    if OVERLAP_WORDS > 0 and len(provisional_chunks) >= 2:
+        original_texts = [c["text"] for c in provisional_chunks]
+        for pos in range(1, len(provisional_chunks)):
+            prev_text = original_texts[pos - 1]
+            prev_words = prev_text.split()
+            if len(prev_words) <= OVERLAP_WORDS:
+                overlap_text = prev_text
+            else:
+                overlap_text = " ".join(prev_words[-OVERLAP_WORDS:])
+            if overlap_text:
+                provisional_chunks[pos]["text"] = f"{overlap_text} {provisional_chunks[pos]['text']}".strip()
+                provisional_chunks[pos]["has_overlap_prefix"] = True
 
     chunk_results: list[ChunkBuildResult] = []
     for chunk_data in provisional_chunks:
@@ -604,6 +629,7 @@ def chunk_section(
                     tail_merged=bool(chunk_data.get("tail_merged")),
                 ),
                 reason=chunk_data["reason"],
+                has_overlap_prefix=bool(chunk_data.get("has_overlap_prefix")),
             )
         )
 
@@ -611,7 +637,7 @@ def chunk_section(
     return chunk_results, chunk_start_index
 
 
-def build_markdown_stores(input_dir: str | Path, output_dir: str | Path) -> dict[str, Any]:
+def build_markdown_stores(input_dir: str | Path, output_dir: str | Path, adaptive: bool = True) -> dict[str, Any]:
     input_root = Path(input_dir)
     layout = ensure_storage_layout(output_dir)
     output_root = layout["root"]
@@ -620,26 +646,45 @@ def build_markdown_stores(input_dir: str | Path, output_dir: str | Path) -> dict
     if not markdown_files:
         raise FileNotFoundError(f"No markdown files found in {input_root}")
 
+    # --- Phase 1: Parse all documents ---
+    print(f"Parsing {len(markdown_files)} markdown files ...")
+    parsed_documents: list = []
+    for markdown_file in markdown_files:
+        parsed_documents.append(parse_markdown_document(markdown_file))
+
+    # --- Phase 2: Choose chunking strategy (once for the entire corpus) ---
+    chosen_strategy: str | None = None
+    if adaptive:
+        from .adaptive_chunking import evaluate_best_strategy, apply_chunking_strategy
+        chosen_strategy = evaluate_best_strategy(parsed_documents)
+
+    # --- Phase 3: Chunk each document with the chosen strategy ---
     documents: list[dict[str, Any]] = []
     paragraph_store: list[dict[str, Any]] = []
     chunk_store: list[dict[str, Any]] = []
     trace_records: list[dict[str, Any]] = []
 
-    for markdown_file in markdown_files:
-        document = parse_markdown_document(markdown_file)
+    for doc_idx, document in enumerate(parsed_documents, start=1):
+        if adaptive and chosen_strategy is not None:
+            print(f"  [{doc_idx}/{len(parsed_documents)}] Chunking {document.source_file} with '{chosen_strategy}' ...")
+            section_chunks = apply_chunking_strategy(document, strategy=chosen_strategy)
+            doc_chunk_count = len(section_chunks)
+        else:
+            section_chunks = []
+            doc_chunk_count = 0
+            for section_index, section in enumerate(document.sections):
+                section_paragraphs = [paragraph for paragraph in document.paragraphs if paragraph.section_index == section.section_index]
+                s_chunks, doc_chunk_count = chunk_section(
+                    document=document,
+                    section=section,
+                    paragraphs=section_paragraphs,
+                    chunk_start_index=doc_chunk_count,
+                    is_last_section=section_index == len(document.sections) - 1,
+                )
+                section_chunks.extend(s_chunks)
 
-        doc_chunk_count = 0
-        for section_index, section in enumerate(document.sections):
-            section_paragraphs = [paragraph for paragraph in document.paragraphs if paragraph.section_index == section.section_index]
-            section_chunks, doc_chunk_count = chunk_section(
-                document=document,
-                section=section,
-                paragraphs=section_paragraphs,
-                chunk_start_index=doc_chunk_count,
-                is_last_section=section_index == len(document.sections) - 1,
-            )
-            chunk_store.extend(chunk.to_chunk_record() for chunk in section_chunks)
-            trace_records.extend(chunk.to_trace_record() for chunk in section_chunks)
+        chunk_store.extend(chunk.to_chunk_record() for chunk in section_chunks)
+        trace_records.extend(chunk.to_trace_record() for chunk in section_chunks)
 
         document_record = document.to_document_record()
         document_record["chunk_count"] = doc_chunk_count
@@ -719,6 +764,6 @@ def resolve_markdown_input_dir(preferred_input: str | Path, root_dir: Path | Non
     return preferred_path
 
 
-def run_markdown_chunking(input_dir: str | Path, output_dir: str | Path) -> dict[str, Any]:
+def run_markdown_chunking(input_dir: str | Path, output_dir: str | Path, adaptive: bool = True) -> dict[str, Any]:
     resolved_input = resolve_markdown_input_dir(input_dir)
-    return build_markdown_stores(resolved_input, output_dir)
+    return build_markdown_stores(resolved_input, output_dir, adaptive=adaptive)

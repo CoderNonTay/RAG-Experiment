@@ -13,6 +13,148 @@ DOT_SPACING_RE = re.compile(r"\s+\.\s*")
 MULTISPACE_RE = re.compile(r"\s+")
 EXTRA_BULLET_RE = re.compile(r"^([.•·])\s*(.*)$")
 
+# --- Tiền xử lý văn bản pháp luật Việt Nam (Nghị định/Luật) ---
+# Văn bản pháp luật VN dùng marker in đậm (**Chương**, **Mục**, **Điều**) thay vì
+# heading markdown (#), nên chunker section-aware không nhận diện được ranh giới điều
+# luật. Bước này chuyển marker → heading và loại bỏ bảng boilerplate (quốc hiệu, chữ ký).
+_ROMAN = r"[IVXLCDM]+"
+LEGAL_CHUONG_RE = re.compile(r"^\*\*\s*(?:Chương|CHƯƠNG)\s+(" + _ROMAN + r"|\d+)\s*\*\*$", re.IGNORECASE)
+LEGAL_MUC_RE = re.compile(r"^\*\*\s*(?:Mục|MỤC)\s+(\d+)\s*\*\*$", re.IGNORECASE)
+LEGAL_DIEU_RE = re.compile(r"^\*\*\s*(?:Điều|ĐIỀU)\s+(\d+)\s*\.?\s*(.*?)\s*\*\*\s*$", re.IGNORECASE)
+LEGAL_DIEU_DETECT_RE = re.compile(r"(?:\*\*\s*)?(?:Điều|ĐIỀU)\s+\d+\s*\.", re.IGNORECASE)
+LEGAL_TABLE_ROW_RE = re.compile(r"^\s*\|")
+LEGAL_BOLD_LINE_RE = re.compile(r"^\*\*(.+?)\*\*$")
+LEGAL_EMPHASIS_RE = re.compile(r"^[*_]+|[*_]+$")
+
+# Plain-line markers (văn bản convert từ docx/pdf qua markitdown thường MẤT in đậm):
+# "Điều 5. Tiêu đề", "Chương I ...", "Mục 2 ..." nằm trần ở đầu dòng. Nhận diện để
+# chuyển thành heading như bản bold, nếu không chunker không bám được ranh giới điều.
+LEGAL_DIEU_PLAIN_RE = re.compile(r"^(?:Điều|ĐIỀU)\s+(\d+)\s*\.\s*(.*?)\s*$")
+LEGAL_CHUONG_PLAIN_RE = re.compile(r"^(?:Chương|CHƯƠNG)\s+(" + _ROMAN + r"|\d+)\b\s*(.*?)\s*$")
+LEGAL_MUC_PLAIN_RE = re.compile(r"^(?:Mục|MỤC)\s+(\d+)\b\s*(.*?)\s*$")
+
+# Ảnh nhúng base64 từ markitdown (![alt](data:image/...;base64,AAAA...)) — rác khổng lồ,
+# xóa sạch (cả phần alt là đường dẫn máy người convert). DOTALL vì payload base64 có thể
+# xuống dòng; non-greedy tới dấu ) đầu tiên đóng ngoặc ảnh.
+BASE64_IMG_RE = re.compile(r"!\[[^\]]*\]\(data:image/[^)]*\)")
+# Boilerplate quốc hiệu / header thông tư VN — lặp ở mọi văn bản, không mang nội dung.
+BOILERPLATE_RES = [
+    re.compile(r"CỘNG\s+HÒA\s+XÃ\s+HỘI\s+CHỦ\s+NGHĨA\s+VIỆT\s+NAM", re.IGNORECASE),
+    re.compile(r"Độc\s+lập\s*[-–]\s*Tự\s+do\s*[-–]\s*Hạnh\s+phúc", re.IGNORECASE),
+    re.compile(r"^_{3,}$"),
+]
+
+
+def _strip_emphasis(text: str) -> str:
+    return LEGAL_EMPHASIS_RE.sub("", text.strip()).strip()
+
+
+def _is_legal_marker(stripped: str) -> bool:
+    return bool(
+        LEGAL_CHUONG_RE.match(stripped)
+        or LEGAL_MUC_RE.match(stripped)
+        or LEGAL_DIEU_RE.match(stripped)
+    )
+
+
+def _next_nonblank_index(lines: list[str], start: int) -> int:
+    j = start
+    while j < len(lines) and not lines[j].strip():
+        j += 1
+    return j
+
+
+def preprocess_legal_markdown(text: str) -> str:
+    """Chuẩn hóa văn bản pháp luật VN: marker in đậm → heading, loại bảng boilerplate.
+
+    Chương → ## (cùng với dòng tiêu đề in hoa kế tiếp nếu có).
+    Mục   → ### (tương tự).
+    Điều  → #### (tiêu đề điều luật nằm cùng dòng).
+    Bỏ qua nếu không phát hiện marker '**Điều N' (không phải văn bản pháp luật).
+    """
+    if not LEGAL_DIEU_DETECT_RE.search(text):
+        return text
+
+    lines = text.splitlines()
+    out: list[str] = []
+    i, n = 0, len(lines)
+
+    def consume_title(after: int) -> tuple[str, int]:
+        # Gộp nhiều dòng tiêu đề in đậm liên tiếp (Chương/Mục thường có dòng tiêu đề
+        # in hoa trải 1-2 dòng) vào heading, tránh để chúng thành chunk mồ côi.
+        titles: list[str] = []
+        j = after
+        while True:
+            j = _next_nonblank_index(lines, j)
+            if j >= n:
+                break
+            candidate = lines[j].strip()
+            bold = LEGAL_BOLD_LINE_RE.match(candidate)
+            if bold and not _is_legal_marker(candidate):
+                titles.append(_strip_emphasis(candidate))
+                j += 1
+                continue
+            break
+        return " ".join(titles).strip(), j
+
+    while i < n:
+        stripped = lines[i].strip()
+
+        if LEGAL_TABLE_ROW_RE.match(stripped):
+            i += 1
+            continue
+
+        m = LEGAL_CHUONG_RE.match(stripped)
+        if m:
+            title, i = consume_title(i + 1)
+            heading = f"## Chương {m.group(1)}" + (f". {title}" if title else "")
+            out.extend(["", heading, ""])
+            continue
+
+        m = LEGAL_MUC_RE.match(stripped)
+        if m:
+            title, i = consume_title(i + 1)
+            heading = f"### Mục {m.group(1)}" + (f". {title}" if title else "")
+            out.extend(["", heading, ""])
+            continue
+
+        m = LEGAL_DIEU_RE.match(stripped)
+        if m:
+            title = m.group(2).strip()
+            heading = f"#### Điều {m.group(1)}." + (f" {title}" if title else "")
+            out.extend(["", heading, ""])
+            i += 1
+            continue
+
+        # Plain markers (mất in đậm sau convert docx/pdf). Chỉ áp khi KHÔNG phải bold-marker
+        # ở trên — Điều plain phải có dấu chấm để tránh nuốt nhầm "Điều 5 của Luật...".
+        m = LEGAL_DIEU_PLAIN_RE.match(stripped)
+        if m:
+            title = m.group(2).strip()
+            heading = f"#### Điều {m.group(1)}." + (f" {title}" if title else "")
+            out.extend(["", heading, ""])
+            i += 1
+            continue
+
+        m = LEGAL_CHUONG_PLAIN_RE.match(stripped)
+        if m and m.group(2).strip():
+            heading = f"## Chương {m.group(1)}. {m.group(2).strip()}"
+            out.extend(["", heading, ""])
+            i += 1
+            continue
+
+        m = LEGAL_MUC_PLAIN_RE.match(stripped)
+        if m and m.group(2).strip():
+            heading = f"### Mục {m.group(1)}. {m.group(2).strip()}"
+            out.extend(["", heading, ""])
+            i += 1
+            continue
+
+        out.append(lines[i])
+        i += 1
+
+    return "\n".join(out)
+
 
 def _normalize_inline_text(text: str) -> tuple[str, list[str]]:
     reasons: list[str] = []
@@ -69,7 +211,30 @@ def clean_markdown_line(line: str) -> tuple[str, list[str]]:
     return cleaned, reasons if cleaned != raw else []
 
 
+def _strip_global_noise(text: str) -> str:
+    """Xóa nhiễu chung cho MỌI file (kể cả phụ lục không có điều luật):
+    ảnh base64 nhúng + dòng boilerplate quốc hiệu/gạch ngang. Chạy trước
+    preprocess_legal_markdown để không bị guard điều-luật bỏ qua.
+    """
+    text = BASE64_IMG_RE.sub("", text)
+    kept: list[str] = []
+    for line in text.splitlines():
+        s = line.strip()
+        if any(rx.search(s) for rx in BOILERPLATE_RES):
+            continue
+        kept.append(line)
+    return "\n".join(kept)
+
+
 def clean_markdown_text(text: str) -> tuple[str, list[dict[str, Any]]]:
+    # Bước 0: xóa nhiễu chung (base64, boilerplate) cho mọi loại file.
+    text = _strip_global_noise(text)
+    # Tiền xử lý văn bản pháp luật VN trước khi làm sạch theo dòng: chuyển marker
+    # in đậm (Chương/Mục/Điều) thành heading markdown để chunker bám đúng ranh giới
+    # điều luật, đồng thời loại bảng boilerplate (quốc hiệu, chữ ký). No-op nếu không
+    # phải văn bản pháp luật.
+    text = preprocess_legal_markdown(text)
+
     lines = text.splitlines()
     cleaned_lines: list[str] = []
     log_entries: list[dict[str, Any]] = []

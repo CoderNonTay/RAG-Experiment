@@ -46,7 +46,8 @@ def main() -> None:
     for community in summary["communities"]:
         top_entities = ", ".join(community["top_entities"])
         print(
-            f"  - {community['community_id']} | label={community['label']} | "
+            f"  - {community['community_id']} | level={community.get('level', 0)} | "
+            f"parent={community.get('parent_community_id') or '-'} | label={community['label']} | "
             f"entities={community['num_entities']} | chunks={community['num_chunks']} | "
             f"edges={community['edge_count']} | top_entities={top_entities}"
         )

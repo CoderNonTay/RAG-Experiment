@@ -84,6 +84,18 @@ def normalize_text(text: str) -> str:
     return text
 
 
+def entity_keys(name: object) -> tuple[str, ...]:
+    """Sinh các khóa khớp thực thể từ một tên (dùng chung cho graph/retrieval).
+
+    Trả về tuple gồm dạng normalized (có khoảng trắng) và dạng compact (bỏ trắng),
+    đã loại trùng. Helper chung để tránh định nghĩa lặp ở nhiều module.
+    """
+    cleaned = str(name or "").strip()
+    normalized = normalize_text(cleaned) or cleaned.casefold()
+    compact = normalized.replace(" ", "")
+    return tuple(dict.fromkeys(key for key in (normalized, compact) if key))
+
+
 def _split_camel_and_acronym(token: str) -> list[str]:
     parts = re.findall(r"[A-Z]+(?=[A-Z][a-z]|\b)|[A-Z]?[a-z]+|[0-9]+", token)
     if not parts:

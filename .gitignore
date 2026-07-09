@@ -28,7 +28,31 @@ ENV/
 *.log
 storage/traces/*.jsonl
 
-# Excluded Project Files
+# Temp probe/debug files in storage root
+storage/_*.txt
+storage/_*.json
+
+# Large data & build artifacts (gửi riêng qua link/zip, không commit)
+storage/
+storage_hotpotqa/
+dataset/
+raw/
+cleaned/
+processed/
+
+# File nén store gửi riêng
+storage_stores_giaothong.zip
+
+# Corpus HotpotQA (ngoài phạm vi demo giao thông)
+cleaned_hotpotqa/
+processed_hotpotqa/
+
+# Embeddings & index nhị phân
+*.npy
+*.faiss
+*.index
+
+#Excluded Project Files
 tests/
 PLAN_Mini_RAG_Lab.md
 CODE_WALKTHROUGH.md

@@ -1,0 +1,127 @@
+[
+  {
+    "type": "comparison",
+    "question": "Were Scott Derrickson and Ed Wood of the same nationality?",
+    "ground_truth": "yes"
+  },
+  {
+    "type": "multihop",
+    "question": "What government position was held by the woman who portrayed Corliss Archer in the film Kiss and Tell?",
+    "ground_truth": "Chief of Protocol"
+  },
+  {
+    "type": "multihop",
+    "question": "What science fantasy young adult series, told in first person, has a set of companion books narrating the stories of enslaved worlds and alien species?",
+    "ground_truth": "Animorphs"
+  },
+  {
+    "type": "comparison",
+    "question": "Are the Laleli Mosque and Esma Sultan Mansion located in the same neighborhood?",
+    "ground_truth": "no"
+  },
+  {
+    "type": "multihop",
+    "question": "The director of the romantic comedy \"Big Stone Gap\" is based in what New York city?",
+    "ground_truth": "Greenwich Village, New York City"
+  },
+  {
+    "type": "multihop",
+    "question": "2014 S/S is the debut album of a South Korean boy group that was formed by who?",
+    "ground_truth": "YG Entertainment"
+  },
+  {
+    "type": "multihop",
+    "question": "Who was known by his stage name Aladin and helped organizations improve their performance as a consultant?",
+    "ground_truth": "Eenasul Fateh"
+  },
+  {
+    "type": "multihop",
+    "question": "The arena where the Lewiston Maineiacs played their home games can seat how many people?",
+    "ground_truth": "3,677 seated"
+  },
+  {
+    "type": "multihop",
+    "question": "Who is older, Annie Morton or Terry Richardson?",
+    "ground_truth": "Terry Richardson"
+  },
+  {
+    "type": "comparison",
+    "question": "Are Local H and For Against both from the United States?",
+    "ground_truth": "yes"
+  },
+  {
+    "type": "multihop",
+    "question": "What is the name of the fight song of the university whose main campus is in Lawrence, Kansas and whose branch campuses are in the Kansas City metropolitan area?",
+    "ground_truth": "Kansas Song"
+  },
+  {
+    "type": "multihop",
+    "question": "What screenwriter with credits for \"Evolution\" co-wrote a film starring Nicolas Cage and Téa Leoni?",
+    "ground_truth": "David Weissman"
+  },
+  {
+    "type": "multihop",
+    "question": "What year did Guns N Roses perform a promo for a movie starring Arnold Schwarzenegger as a former New York Police detective?",
+    "ground_truth": "1999"
+  },
+  {
+    "type": "comparison",
+    "question": "Are Random House Tower and 888 7th Avenue both used for real estate?",
+    "ground_truth": "no"
+  },
+  {
+    "type": "multihop",
+    "question": "The football manager who recruited David Beckham managed Manchester United during what timeframe?",
+    "ground_truth": "from 1986 to 2013"
+  },
+  {
+    "type": "multihop",
+    "question": "Brown State Fishing Lake is in a country that has a population of how many inhabitants ?",
+    "ground_truth": "9,984"
+  },
+  {
+    "type": "multihop",
+    "question": "The Vermont Catamounts men's soccer team currently competes in a conference that was formerly known as what from 1988 to 1996?",
+    "ground_truth": "the North Atlantic Conference"
+  },
+  {
+    "type": "comparison",
+    "question": "Are Giuseppe Verdi and Ambroise Thomas both Opera composers ?",
+    "ground_truth": "yes"
+  },
+  {
+    "type": "multihop",
+    "question": "Roger O. Egeberg was Assistant Secretary for Health and Scientific Affairs during the administration of a president that served during what years?",
+    "ground_truth": "1969 until 1974"
+  },
+  {
+    "type": "comparison",
+    "question": "Which writer was from England, Henry Roth or Robert Erskine Childers?",
+    "ground_truth": "Robert Erskine Childers DSC"
+  },
+  {
+    "type": "multihop",
+    "question": "Which other Mexican Formula One race car driver has held the podium besides the Force India driver born in 1990?",
+    "ground_truth": "Pedro Rodríguez"
+  },
+  {
+    "type": "multihop",
+    "question": "This singer of A Rather Blustery Day also voiced what hedgehog?",
+    "ground_truth": "Sonic"
+  },
+  {
+    "type": "multihop",
+    "question": "Aside from the Apple Remote, what other device can control the program Apple Remote was originally designed to interact with?",
+    "ground_truth": "keyboard function keys"
+  },
+  {
+    "type": "comparison",
+    "question": "Which performance act has a higher instrument to person ratio, Badly Drawn Boy or Wolf Alice?",
+    "ground_truth": "Badly Drawn Boy"
+  },
+  {
+    "type": "multihop",
+    "question": "What was the father of Kasper Schmeichel voted to be by the IFFHS in 1992?",
+    "ground_truth": "World's Best Goalkeeper"
+  }
+]

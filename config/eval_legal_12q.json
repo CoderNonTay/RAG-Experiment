@@ -1,0 +1,62 @@
+[
+  {
+    "type": "local",
+    "question": "Theo Luật, giấy phép lái xe có bao nhiêu điểm và được phục hồi điểm như thế nào?",
+    "ground_truth": "Giấy phép lái xe có 12 điểm, dùng để quản lý việc chấp hành pháp luật về trật tự, an toàn giao thông đường bộ. Nếu giấy phép chưa bị trừ hết điểm và không bị trừ điểm trong thời hạn 12 tháng kể từ ngày bị trừ gần nhất thì được phục hồi đủ 12 điểm. Trường hợp bị trừ hết điểm thì người lái xe không được điều khiển phương tiện; sau ít nhất 06 tháng kể từ ngày bị trừ hết điểm, người đó được tham gia kiểm tra kiến thức pháp luật về trật tự, an toàn giao thông đường bộ, nếu đạt yêu cầu thì được phục hồi đủ 12 điểm."
+  },
+  {
+    "type": "local",
+    "question": "Luật phân biệt dừng xe và đỗ xe khác nhau như thế nào?",
+    "ground_truth": "Dừng xe là trạng thái đứng yên tạm thời của xe trong khoảng thời gian cần thiết đủ để người lên xe, xuống xe, xếp dỡ hàng hóa, kiểm tra kỹ thuật xe hoặc hoạt động khác; khi dừng xe không được tắt máy và không được rời khỏi vị trí lái (trừ một số trường hợp nhưng phải dùng phanh đỗ hoặc biện pháp an toàn khác). Đỗ xe là trạng thái đứng yên của xe không giới hạn thời gian; khi đỗ xe người điều khiển chỉ được rời khỏi xe khi đã sử dụng phanh đỗ xe hoặc thực hiện biện pháp an toàn khác, xe đỗ trên đoạn đường dốc phải đánh lái về phía lề đường và chèn bánh."
+  },
+  {
+    "type": "local",
+    "question": "Người điều khiển ô tô sử dụng còi vào khoảng thời gian nào trong khu đông dân cư thì bị xử phạt, và mức phạt là bao nhiêu?",
+    "ground_truth": "Theo Nghị định, người điều khiển ô tô sử dụng còi trong thời gian từ 22 giờ ngày hôm trước đến 05 giờ ngày hôm sau trong khu đông dân cư hoặc khu vực cơ sở khám bệnh, chữa bệnh (trừ các xe ưu tiên đang đi làm nhiệm vụ) thì bị phạt tiền từ 400.000 đồng đến 600.000 đồng."
+  },
+  {
+    "type": "local",
+    "question": "Khi gặp tín hiệu của xe ưu tiên, người và phương tiện tham gia giao thông khác phải làm gì?",
+    "ground_truth": "Khi có tín hiệu của xe ưu tiên, người và phương tiện tham gia giao thông đường bộ phải giảm tốc độ, đi sát lề đường bên phải hoặc dừng lại để nhường đường, không được gây cản trở. Trạm thu phí phải ưu tiên cho xe ưu tiên qua trạm trong mọi tình huống."
+  },
+  {
+    "type": "global",
+    "question": "Luật Trật tự, an toàn giao thông đường bộ nghiêm cấm những nhóm hành vi nào?",
+    "ground_truth": "Các hành vi bị nghiêm cấm bao gồm: điều khiển xe không có giấy phép lái xe; điều khiển phương tiện mà trong máu hoặc hơi thở có nồng độ cồn; trong cơ thể có chất ma túy hoặc chất kích thích bị cấm; xúc phạm, cản trở, chống đối người thi hành công vụ; đua xe, tổ chức đua xe, lạng lách, đánh võng, rú ga liên tục; dùng tay cầm và sử dụng điện thoại khi đang lái; giao xe cho người không đủ điều kiện điều khiển; đưa xe không bảo đảm an toàn kỹ thuật tham gia giao thông; chở hàng quá khối lượng, quá tải trọng, chở quá số người; vận chuyển hàng cấm, hàng nguy hiểm trái phép; can thiệp, làm sai lệch dữ liệu thiết bị giám sát hành trình; bỏ trốn sau khi gây tai nạn, không cứu giúp người bị nạn; cùng nhiều hành vi gây mất trật tự, an toàn giao thông khác."
+  },
+  {
+    "type": "global",
+    "question": "Nghị định quy định những hình thức xử phạt và biện pháp khắc phục hậu quả nào đối với vi phạm về trật tự, an toàn giao thông đường bộ?",
+    "ground_truth": "Đối với mỗi hành vi vi phạm, cá nhân, tổ chức phải chịu một hình thức xử phạt chính (trong đó có tịch thu phương tiện được sử dụng để vi phạm) và có thể bị áp dụng thêm các hình thức xử phạt bổ sung như: tước quyền sử dụng giấy phép, chứng chỉ hành nghề có thời hạn; đình chỉ hoạt động có thời hạn; tịch thu tang vật, phương tiện vi phạm. Ngoài ra còn áp dụng nhiều biện pháp khắc phục hậu quả như: buộc khôi phục lại tình trạng ban đầu; khắc phục ô nhiễm môi trường; buộc tái xuất phương tiện; nộp lại số lợi bất hợp pháp; tháo dỡ hoặc lắp đặt lại thiết bị theo quy định; khôi phục nhãn hiệu, màu sơn, biển số; nộp lại giấy phép, chứng chỉ bị tẩy xóa, sửa chữa."
+  },
+  {
+    "type": "global",
+    "question": "Người điều khiển phương tiện phải tuân thủ những quy tắc nào khi tham gia giao thông trên đường cao tốc và trong hầm đường bộ?",
+    "ground_truth": "Trên đường cao tốc: trước khi nhập làn phải có tín hiệu xin vào và nhường đường cho xe đang chạy, quan sát bảo đảm khoảng cách an toàn, dùng làn tăng tốc nếu có; khi ra khỏi cao tốc phải chuyển dần sang làn bên phải và dùng làn giảm tốc nếu có; không được chạy ở làn dừng khẩn cấp và phần lề đường; chỉ dừng, đỗ ở nơi quy định, khi gặp sự cố thì dừng ở làn khẩn cấp, bật đèn khẩn cấp và đặt biển cảnh báo về phía sau tối thiểu 150 mét, báo cho cơ quan Cảnh sát giao thông hoặc quản lý đường. Trong hầm đường bộ: xe cơ giới, xe máy chuyên dùng phải bật đèn chiếu gần, xe thô sơ phải bật đèn hoặc có vật phát sáng; không dừng, đỗ xe trong hầm, khi gặp sự cố phải đưa xe vào vị trí dừng khẩn cấp, bật đèn khẩn cấp và đặt biển cảnh báo, báo cho cơ quan có thẩm quyền."
+  },
+  {
+    "type": "global",
+    "question": "Quy định về xe ưu tiên gồm những loại xe nào, thứ tự ưu tiên và quyền của các xe này ra sao?",
+    "ground_truth": "Xe ưu tiên gồm: xe chữa cháy đi làm nhiệm vụ; xe của lực lượng quân sự, công an, kiểm sát đi làm nhiệm vụ khẩn cấp; đoàn xe có xe Cảnh sát giao thông dẫn đường; xe cứu thương đi làm nhiệm vụ cấp cứu; xe hộ đê, xe đi làm nhiệm vụ cứu nạn, cứu hộ, khắc phục thiên tai, dịch bệnh hoặc trong tình trạng khẩn cấp; và đoàn xe tang. Thứ tự ưu tiên từ trên xuống: xe chữa cháy; xe quân sự/công an/kiểm sát nhiệm vụ khẩn cấp và đoàn xe có CSGT dẫn đường; xe cứu thương; xe hộ đê và xe cứu nạn, cứu hộ. Các xe ưu tiên (trừ đoàn xe tang) không bị hạn chế tốc độ, được đi không phụ thuộc tín hiệu đèn giao thông, được đi vào đường ngược chiều và các đường khác có thể đi được, nhưng phải tuân theo hiệu lệnh của người điều khiển giao thông; màu đèn tín hiệu ưu tiên là đỏ, xanh-đỏ hoặc xanh tùy loại xe."
+  },
+  {
+    "type": "multihop",
+    "question": "Pháp luật quy định thế nào về việc điều khiển ô tô khi trong máu hoặc hơi thở có nồng độ cồn, và mức phạt tiền cao nhất đối với ô tô là bao nhiêu?",
+    "ground_truth": "Luật nghiêm cấm điều khiển phương tiện tham gia giao thông đường bộ mà trong máu hoặc hơi thở có nồng độ cồn. Nghị định xử phạt người điều khiển ô tô theo mức cồn: chưa vượt quá 50 miligam/100 mililít máu hoặc 0,25 miligam/1 lít khí thở bị phạt từ 6.000.000 đến 8.000.000 đồng; vượt quá 50 đến 80 miligam/100 mililít máu hoặc vượt quá 0,25 đến 0,4 miligam/1 lít khí thở bị phạt từ 18.000.000 đến 20.000.000 đồng; vượt quá 80 miligam/100 mililít máu hoặc vượt quá 0,4 miligam/1 lít khí thở bị phạt cao nhất từ 30.000.000 đến 40.000.000 đồng."
+  },
+  {
+    "type": "multihop",
+    "question": "Việc dừng, đỗ xe trong hầm đường bộ được quy định ra sao và người điều khiển ô tô vi phạm bị xử phạt như thế nào?",
+    "ground_truth": "Theo Luật, không được dừng xe, đỗ xe trong hầm đường bộ; trường hợp gặp sự cố kỹ thuật hoặc bất khả kháng buộc phải dừng, đỗ thì phải đưa xe vào vị trí dừng, đỗ khẩn cấp, nếu không di chuyển được phải bật đèn khẩn cấp và đặt biển hoặc đèn cảnh báo về phía sau xe, báo cho cơ quan có thẩm quyền. Theo Nghị định, người điều khiển ô tô lùi xe, quay đầu xe trong hầm đường bộ hoặc dừng xe, đỗ xe trong hầm đường bộ không đúng nơi quy định bị phạt tiền từ 2.000.000 đồng đến 3.000.000 đồng."
+  },
+  {
+    "type": "multihop",
+    "question": "Chở trẻ em dưới 10 tuổi trên ô tô được Luật quy định thế nào, và nếu vi phạm thì người điều khiển ô tô bị phạt bao nhiêu?",
+    "ground_truth": "Theo Luật, khi chở trẻ em dưới 10 tuổi và chiều cao dưới 1,35 mét trên xe ô tô thì không được cho trẻ em ngồi cùng hàng ghế với người lái xe (trừ loại xe ô tô chỉ có một hàng ghế), và người lái xe phải sử dụng, hướng dẫn sử dụng thiết bị an toàn phù hợp cho trẻ em. Theo Nghị định, người điều khiển ô tô chở trẻ em dưới 10 tuổi và chiều cao dưới 1,35 mét ngồi cùng hàng ghế với người lái xe (trừ loại xe chỉ có một hàng ghế) bị phạt tiền từ 800.000 đồng đến 1.000.000 đồng."
+  },
+  {
+    "type": "multihop",
+    "question": "Khi xe gặp sự cố buộc phải dừng trên đường cao tốc, người lái phải làm gì theo Luật, và ô tô dừng đỗ sai quy định trên cao tốc bị xử phạt thế nào?",
+    "ground_truth": "Theo Luật, trên đường cao tốc chỉ được dừng, đỗ xe ở nơi quy định; trường hợp gặp sự cố kỹ thuật hoặc bất khả kháng buộc phải dừng thì được dừng ở làn dừng khẩn cấp cùng chiều và phải bật đèn khẩn cấp; nếu xe không vào được làn khẩn cấp thì phải bật đèn khẩn cấp và đặt biển hoặc đèn cảnh báo về phía sau xe khoảng cách tối thiểu 150 mét, nhanh chóng báo cho cơ quan Cảnh sát giao thông hoặc cơ quan quản lý đường cao tốc. Theo Nghị định, người điều khiển ô tô dừng xe, đỗ xe trên đường cao tốc không đúng nơi quy định, hoặc không có báo hiệu bằng đèn khẩn cấp, hoặc không đặt biển cảnh báo về phía sau xe khoảng cách tối thiểu 150 mét khi gặp sự cố, bị phạt tiền từ 12.000.000 đồng đến 14.000.000 đồng."
+  }
+]

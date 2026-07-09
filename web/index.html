@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAG Lab — Trợ lý tra cứu luật giao thông</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232a78d6'/><text x='50' y='68' font-size='52' font-family='system-ui' font-weight='700' text-anchor='middle' fill='white'>R</text></svg>" />
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ══════════ SIDEBAR ══════════ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <div class="brand">
+        <div class="brand-logo">R</div>
+        <div class="brand-text">
+          <div class="brand-name">RAG Lab</div>
+          <div class="brand-sub">Retrieval playground</div>
+        </div>
+      </div>
+      <button class="icon-btn sidebar-close" id="btn-sidebar-close" title="Đóng menu" aria-label="Đóng menu">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <button class="new-chat-btn" id="btn-new-chat">
+      <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      Cuộc trò chuyện mới
+    </button>
+
+    <div class="sidebar-scroll">
+      <section class="setting-group">
+        <h3 class="setting-title">Kho tài liệu</h3>
+        <div class="select-wrap">
+          <select id="sel-corpus" aria-label="Chọn corpus"></select>
+          <svg class="select-caret" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="data-chips" id="data-chips"></div>
+      </section>
+
+      <section class="setting-group">
+        <h3 class="setting-title">Chiến lược truy hồi</h3>
+        <div class="select-wrap">
+          <select id="sel-mode" aria-label="Chọn chế độ retrieval"></select>
+          <svg class="select-caret" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+        </div>
+        <div class="mode-guide" id="mode-guide"></div>
+      </section>
+
+      <section class="setting-group">
+        <label class="toggle-row" for="chk-compare">
+          <div>
+            <div class="toggle-label">So sánh 2 chế độ</div>
+            <div class="toggle-hint">Chạy song song trên cùng câu hỏi</div>
+          </div>
+          <input type="checkbox" id="chk-compare" class="switch" />
+        </label>
+        <div class="compare-b hidden" id="compare-b-wrap">
+          <div class="compare-b-label"><span class="dot dot-b"></span>Chế độ B</div>
+          <div class="select-wrap">
+            <select id="sel-mode-b" aria-label="Chọn chế độ B"></select>
+            <svg class="select-caret" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="setting-group">
+        <div class="slider-head">
+          <h3 class="setting-title">Top-k evidence</h3>
+          <span class="slider-value" id="topk-value">5</span>
+        </div>
+        <input type="range" id="rng-topk" min="1" max="10" value="5" step="1" aria-label="Top-k evidence" />
+        <label class="toggle-row" for="chk-generate" style="margin-top:14px">
+          <div>
+            <div class="toggle-label">Sinh câu trả lời</div>
+            <div class="toggle-hint" id="answer-model-hint">Tổng hợp bằng LLM từ evidence</div>
+          </div>
+          <input type="checkbox" id="chk-generate" class="switch" checked />
+        </label>
+      </section>
+    </div>
+
+    <div class="sidebar-foot">
+      <button class="foot-btn" id="btn-theme" title="Đổi giao diện sáng / tối">
+        <svg viewBox="0 0 24 24" class="icon-moon"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg viewBox="0 0 24 24" class="icon-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <span id="theme-label">Giao diện tối</span>
+      </button>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <!-- ══════════ MAIN ══════════ -->
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn" id="btn-sidebar-open" title="Mở menu" aria-label="Mở menu">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="topbar-title">
+        <span class="topbar-status" id="topbar-status"><span class="status-dot"></span>Sẵn sàng</span>
+        <span class="topbar-mode" id="topbar-mode"></span>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="btn-theme-top" title="Đổi giao diện sáng / tối" aria-label="Đổi theme">
+          <svg viewBox="0 0 24 24" class="icon-moon"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg viewBox="0 0 24 24" class="icon-sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="chat-scroll" id="chat-scroll">
+      <!-- Welcome -->
+      <div class="welcome" id="welcome">
+        <div class="welcome-glyph">
+          <svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>
+        </div>
+        <h1 class="welcome-title">Xin chào 👋</h1>
+        <p class="welcome-sub">Trợ lý tra cứu <strong>luật giao thông đường bộ Việt Nam</strong>.<br/>So sánh 11 chiến lược RAG — GraphRAG, LightRAG, RAPTOR, Dense — trên cùng câu hỏi.</p>
+        <div class="suggestions" id="suggestions"></div>
+      </div>
+      <!-- Messages -->
+      <div class="chat" id="chat"></div>
+    </div>
+
+    <div class="composer-wrap">
+      <form class="composer" id="composer">
+        <textarea id="input" rows="1" placeholder="Hỏi về luật giao thông đường bộ…" aria-label="Nhập câu hỏi"></textarea>
+        <div class="composer-actions">
+          <span class="composer-mode" id="composer-mode"></span>
+          <button type="submit" class="send-btn" id="btn-send" title="Gửi (Enter)" aria-label="Gửi">
+            <svg viewBox="0 0 24 24" class="icon-send"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg>
+            <svg viewBox="0 0 24 24" class="icon-stop"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>
+          </button>
+        </div>
+      </form>
+      <p class="composer-note">Câu trả lời tổng hợp từ evidence truy hồi được — luôn kiểm chứng với văn bản gốc.</p>
+    </div>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

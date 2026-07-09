@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import pickle
 from pathlib import Path
 from typing import Any
@@ -20,11 +21,25 @@ def ensure_dir(path: str | Path) -> Path:
 
 
 def save_json(path: str | Path, data: Any) -> Path:
+    import time
     target = Path(path)
     ensure_dir(target.parent)
-    with target.open("w", encoding="utf-8") as f:
+    temp_path = target.with_suffix(target.suffix + ".tmp")
+    with temp_path.open("w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
+    
+    max_retries = 5
+    for attempt in range(max_retries):
+        try:
+            os.replace(temp_path, target)
+            break
+        except PermissionError as e:
+            if attempt == max_retries - 1:
+                raise e
+            time.sleep(0.2 * (attempt + 1))
     return target
+
+
 
 
 def append_jsonl(path: str | Path, data: Any) -> Path:

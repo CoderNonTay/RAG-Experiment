@@ -1,8 +1,24 @@
 {
-  "backend": "real_llm",
-  "model": "gpt-4o-mini",
-  "max_chunks": 2000,
+  "backends": [
+    "vilao"
+  ],
+  "models": [
+    "occ/claude-sonnet-5"
+  ],
+  "batch_sizes": {
+    "vilao": 80
+  },
+  "max_chunks": 0,
   "retry_on_parse_error": true,
   "temperature": 0,
-  "max_output_tokens": 700
+  "max_output_tokens": 1000,
+  "max_batch_output_tokens": 57000,
+  "batch_output_tokens_per_chunk": 700,
+  "strict_batch_min_size": 0,
+  "strict_batch_fail_fast": false,
+  "batch_min_completion_ratio": 0.0,
+  "gleaning_rounds": 1,
+  "fallback_models": ["ts/gpt-5.4-mini", "op/deepseek/deepseek-v4-pro"],
+  "fallback_attempts_per_model": 2,
+  "fallback_retry_wait_seconds": 30
 }

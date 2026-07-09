@@ -11,6 +11,7 @@ if str(ROOT) not in sys.path:
 
 
 from src.common.utils import project_root
+from src.embedding.embedding_model import resolve_chunk_store_path
 from src.metadata_enrichment.pipeline import enrich_metadata_storage
 
 
@@ -18,8 +19,9 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Enrich chunk metadata with a mock or real LLM backend.")
     parser.add_argument(
         "--input",
-        default="storage/stores/chunk_store.json",
-        help="Path to chunk_store.json or its storage root.",
+        default=None,
+        help="Path to chunk_store.json or its storage root. "
+        "Defaults to the canonical chunk store under the storage layout.",
     )
     parser.add_argument("--output", default="storage", help="Output directory for metadata artifacts.")
     parser.add_argument("--config", default="config/llm_config.json", help="Path to llm_config.json.")
@@ -49,6 +51,22 @@ def parse_args() -> argparse.Namespace:
         action="store_false",
         help="Do not retry if parsing or validation fails.",
     )
+    parser.add_argument(
+        "--backend",
+        default=None,
+        help="Override LLM backend: 'openai', 'ollama', 'vertex', 'mock', or a comma-separated list like 'openai,ollama,vertex'.",
+    )
+    parser.add_argument(
+        "--model",
+        default=None,
+        help="Override model name: e.g. 'gpt-4o-mini', 'gemma4:31b-cloud', 'gemini-2.5-flash', or a comma-separated list.",
+    )
+    parser.add_argument(
+        "--workers",
+        type=int,
+        default=1,
+        help="Number of worker threads for parallel processing (default: 1).",
+    )
     parser.set_defaults(retry_on_parse_error=None)
     return parser.parse_args()
 
@@ -62,21 +80,37 @@ def _resolve_path(raw_path: str) -> Path:
 
 def main() -> None:
     args = parse_args()
-    input_path = _resolve_path(args.input)
+    input_path = _resolve_path(args.input) if args.input else None
     output_dir = _resolve_path(args.output)
     config_path = _resolve_path(args.config)
+
+    config_overrides: dict[str, object] = {}
+    if args.backend:
+        if "," in args.backend:
+            config_overrides["backends"] = [b.strip() for b in args.backend.split(",") if b.strip()]
+        else:
+            config_overrides["backend"] = args.backend.strip()
+            
+    if args.model:
+        if "," in args.model:
+            config_overrides["models"] = [m.strip() for m in args.model.split(",") if m.strip()]
+        else:
+            config_overrides["model"] = args.model.strip()
 
     summary = enrich_metadata_storage(
         input_path=input_path,
         output_dir=output_dir,
         config_path=config_path,
+        config=config_overrides if config_overrides else None,
         retry_on_parse_error=args.retry_on_parse_error,
         max_chunks=args.max_chunks,
         only_missing_relations=args.only_missing_relations,
+        workers=args.workers,
     )
 
+    resolved_input = resolve_chunk_store_path(input_path, output_dir)
     print("Metadata enrichment completed.")
-    print(f"- Input: {input_path}")
+    print(f"- Input: {resolved_input}")
     print(f"- Config: {config_path}")
     print(f"- Output dir: {output_dir}")
     print(f"- Requested backend: {summary['requested_backend']}")
